@@ -1,1 +1,1600 @@
-Hello everybody!
+<!doctype html>
+<html lang="ru" data-theme="archive">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Род Максимовых · Белебей — интерактивная генеалогическая схема</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ============================ ТОКЕНЫ ТЕМ ============================ */
+:root{
+  --f-display:"Cormorant Garamond",Georgia,"Times New Roman",serif;
+  --f-ui:"Manrope",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --f-mono:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;
+  --r:14px; --rail:308px; --drawer:404px; --top:66px;
+  --ease:cubic-bezier(.22,.61,.36,1);
+}
+html[data-theme="archive"]{
+  --bg:#0A151D; --bg2:#123039; --field:#0D1E27; --field2:#102831;
+  --panel:#0F2129; --panel2:#132C36; --edge:#27454F; --edge2:#40697A;
+  --text:#F0E4CB; --text2:#A6BCC6; --text3:#7B95A2;
+  --card:#F4E7CD; --cardEdge:#CDB68C; --cardInk:#241A0F; --cardInk2:#6E5C41;
+  --grid:#17323C; --scrim:rgba(5,12,17,.72);
+  --gold:#F0B44A; --wax:#D93A2B; --blue:#3B82F6; --green:#2FA36B;
+  --magenta:#E0479E; --teal:#17A2A8; --violet:#8E7BD6;
+  --shadow:0 18px 44px rgba(0,0,0,.46);
+}
+html[data-theme="parchment"]{
+  --bg:#EFE2C6; --bg2:#F7EEDC; --field:#F6EEDC; --field2:#EFE3C8;
+  --panel:#FBF4E4; --panel2:#F3E8D0; --edge:#D8C39A; --edge2:#A98A55;
+  --text:#2A2013; --text2:#5E4E36; --text3:#83714F;
+  --card:#FFFBF0; --cardEdge:#C9AE7C; --cardInk:#241A0F; --cardInk2:#6E5C41;
+  --grid:#E2D3B0; --scrim:rgba(60,45,25,.42);
+  --gold:#B8791A; --wax:#C22E20; --blue:#1F5FD0; --green:#1E7A50;
+  --magenta:#C22E86; --teal:#0E7F86; --violet:#6B54B8;
+  --shadow:0 16px 36px rgba(120,95,50,.22);
+}
+html[data-theme="night"]{
+  --bg:#070A10; --bg2:#141B2C; --field:#0A0E17; --field2:#111827;
+  --panel:#0D1220; --panel2:#141C2C; --edge:#232C42; --edge2:#46557A;
+  --text:#E7ECF5; --text2:#A3B0C8; --text3:#77839F;
+  --card:#161F31; --cardEdge:#3A4B6B; --cardInk:#EAF0FA; --cardInk2:#A7B5CE;
+  --grid:#151E2E; --scrim:rgba(2,4,9,.78);
+  --gold:#FFC55C; --wax:#FF5340; --blue:#5B9BFF; --green:#3FCB8E;
+  --magenta:#FF63B4; --teal:#2AC7CE; --violet:#A78BFA;
+  --shadow:0 20px 50px rgba(0,0,0,.6);
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--f-ui);overflow:hidden;-webkit-font-smoothing:antialiased}
+/* ============================ ФОН ============================ */
+.bg{position:fixed;inset:0;z-index:0;overflow:hidden;pointer-events:none}
+.bg .wash{position:absolute;inset:-20%;
+  background:
+    radial-gradient(46% 38% at 18% 12%, color-mix(in srgb,var(--gold) 20%, transparent) 0%, transparent 62%),
+    radial-gradient(40% 44% at 84% 22%, color-mix(in srgb,var(--teal) 22%, transparent) 0%, transparent 64%),
+    radial-gradient(52% 46% at 62% 92%, color-mix(in srgb,var(--wax) 15%, transparent) 0%, transparent 66%),
+    linear-gradient(160deg,var(--bg) 0%,var(--bg2) 52%,var(--bg) 100%);
+  filter:blur(18px);opacity:.85;animation:drift 34s var(--ease) infinite alternate}
+.bg .aurora{position:absolute;width:60vw;height:60vw;border-radius:50%;filter:blur(70px);opacity:.24;mix-blend-mode:screen}
+.bg .a1{left:-14vw;top:-18vw;background:radial-gradient(circle,var(--gold),transparent 66%);animation:float1 28s ease-in-out infinite}
+.bg .a2{right:-18vw;bottom:-22vw;background:radial-gradient(circle,var(--blue),transparent 66%);animation:float2 37s ease-in-out infinite}
+.bg .grain{position:absolute;inset:0;opacity:.34;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3'/><feColorMatrix type='saturate' values='0'/></filter><rect width='180' height='180' filter='url(%23n)' opacity='.5'/></svg>");
+  mix-blend-mode:overlay}
+html[data-grain="low"] .bg .grain{opacity:.16}
+html[data-grain="off"] .bg .grain{display:none}
+html[data-grain="off"] .bg .wash{filter:none}
+.bg .vig{position:absolute;inset:0;background:radial-gradient(120% 90% at 50% 40%,transparent 42%,var(--scrim) 100%);opacity:.55}
+@keyframes drift{to{transform:translate3d(2.5%,-2%,0) scale(1.06)}}
+@keyframes float1{50%{transform:translate3d(8vw,6vh,0) scale(1.15)}}
+@keyframes float2{50%{transform:translate3d(-7vw,-5vh,0) scale(1.1)}}
+/* ============================ СКРОЛЛБАРЫ ============================ */
+*{scrollbar-width:thin;scrollbar-color:var(--gold) color-mix(in srgb,var(--panel) 80%,#000)}
+::-webkit-scrollbar{width:11px;height:11px}
+::-webkit-scrollbar-track{background:color-mix(in srgb,var(--panel) 82%,#000);border-radius:10px}
+::-webkit-scrollbar-thumb{border-radius:10px;border:2px solid transparent;background-clip:padding-box;background:linear-gradient(180deg,var(--gold),var(--wax))}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,var(--gold),var(--magenta))}
+::-webkit-scrollbar-corner{background:transparent}
+/* ============================ ШАПКА ============================ */
+.top{position:fixed;top:0;left:0;right:0;height:var(--top);z-index:90;display:flex;align-items:center;gap:14px;padding:0 16px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--panel) 96%,transparent),color-mix(in srgb,var(--panel) 82%,transparent));
+  backdrop-filter:blur(14px);border-bottom:1px solid var(--edge);
+  box-shadow:0 1px 0 color-mix(in srgb,var(--gold) 34%,transparent),0 12px 30px rgba(0,0,0,.24);
+  animation:dropIn .7s var(--ease) both}
+@keyframes dropIn{from{transform:translateY(-100%);opacity:0}}
+.brand{display:flex;align-items:center;gap:11px;min-width:0}
+.seal{width:38px;height:38px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
+.brand h1{margin:0;font-family:var(--f-display);font-size:22px;font-weight:700;letter-spacing:.3px;line-height:1.05;white-space:nowrap}
+.brand small{display:block;font-family:var(--f-ui);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-top:2px}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--field) 70%,transparent);border:1px solid var(--edge)}
+.tab{appearance:none;border:0;background:transparent;color:var(--text2);font-family:var(--f-ui);font-size:13px;font-weight:600;
+  padding:8px 14px;border-radius:9px;cursor:pointer;transition:.22s var(--ease);white-space:nowrap}
+.tab:hover{color:var(--text);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.tab[aria-selected="true"]{color:#1a1207;background:linear-gradient(140deg,var(--gold),color-mix(in srgb,var(--wax) 55%,var(--gold)));
+  box-shadow:0 6px 16px color-mix(in srgb,var(--gold) 30%,transparent)}
+.search{position:relative;flex:1;max-width:340px;min-width:110px}
+.search input{width:100%;height:38px;border-radius:11px;border:1px solid var(--edge);background:color-mix(in srgb,var(--field) 80%,transparent);
+  color:var(--text);font-family:var(--f-ui);font-size:13px;padding:0 40px 0 34px;outline:none;transition:.2s}
+.search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
+.search svg{position:absolute;left:10px;top:10px;width:17px;height:17px;stroke:var(--text3);fill:none;stroke-width:1.7}
+.search .cnt{position:absolute;right:10px;top:11px;font-size:11px;color:var(--text3);font-variant-numeric:tabular-nums}
+.results{position:absolute;top:44px;left:0;right:0;background:var(--panel);border:1px solid var(--edge2);border-radius:12px;
+  box-shadow:var(--shadow);overflow:hidden;z-index:120;display:none;max-height:320px;overflow-y:auto}
+.results.on{display:block}
+.results button{display:block;width:100%;text-align:left;border:0;background:transparent;color:var(--text);padding:9px 12px;cursor:pointer;
+  font-family:var(--f-ui);font-size:12.5px;border-bottom:1px solid color-mix(in srgb,var(--edge) 60%,transparent)}
+.results button:hover{background:color-mix(in srgb,var(--gold) 14%,transparent)}
+.results span{color:var(--text3);font-size:11px}
+.stats{display:flex;gap:8px;margin-left:auto}
+.stat{padding:5px 11px;border-radius:10px;background:color-mix(in srgb,var(--field) 72%,transparent);border:1px solid var(--edge);text-align:center;min-width:62px}
+.stat b{display:block;font-family:var(--f-display);font-size:19px;line-height:1;color:var(--gold);font-variant-numeric:tabular-nums}
+.stat span{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--text3)}
+.iconbtn{width:38px;height:38px;flex:none;border-radius:11px;border:1px solid var(--edge);background:color-mix(in srgb,var(--field) 72%,transparent);
+  color:var(--text2);cursor:pointer;display:grid;place-items:center;transition:.2s var(--ease)}
+.iconbtn:hover{color:var(--text);border-color:var(--gold);transform:translateY(-1px);box-shadow:0 8px 18px rgba(0,0,0,.28)}
+.iconbtn svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.iconbtn.on{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,transparent)}
+/* ============================ СЦЕНА ============================ */
+.stage{position:fixed;top:var(--top);left:0;right:0;bottom:0;display:flex;z-index:10}
+.rail{width:var(--rail);flex:none;background:linear-gradient(180deg,var(--panel),var(--panel2));border-right:1px solid var(--edge);
+  overflow-y:auto;overflow-x:hidden;padding:14px 14px 26px;animation:slideL .8s .1s var(--ease) both}
+@keyframes slideL{from{transform:translateX(-24px);opacity:0}}
+.grp{margin-bottom:16px;border:1px solid var(--edge);border-radius:var(--r);background:color-mix(in srgb,var(--field) 46%,transparent);overflow:hidden}
+.grp>h3{margin:0;padding:9px 12px;font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--text3);
+  background:color-mix(in srgb,var(--panel2) 92%,transparent);border-bottom:1px solid var(--edge);position:sticky;top:0;z-index:2;backdrop-filter:blur(6px)}
+.grp .body{padding:11px 12px 13px;display:flex;flex-direction:column;gap:11px}
+.ctl{display:flex;flex-direction:column;gap:6px}
+.ctl .lab{display:flex;justify-content:space-between;align-items:baseline;font-size:11.5px;color:var(--text2);font-weight:600}
+.ctl .val{font-family:var(--f-mono);font-size:11px;color:var(--gold);font-variant-numeric:tabular-nums}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:20px;background:transparent;cursor:pointer;margin:0}
+input[type=range]::-webkit-slider-runnable-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--wax));border:1px solid var(--edge)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;margin-top:-6.5px;border-radius:50%;
+  background:radial-gradient(circle at 34% 30%,#fff6e2,var(--gold) 58%,var(--wax));border:1px solid color-mix(in srgb,var(--wax) 60%,#000);
+  box-shadow:0 2px 8px rgba(0,0,0,.45);transition:transform .16s var(--ease)}
+input[type=range]:hover::-webkit-slider-thumb{transform:scale(1.16)}
+input[type=range]:active::-webkit-slider-thumb{transform:scale(.94)}
+input[type=range]::-moz-range-track{height:5px;border-radius:4px;background:linear-gradient(90deg,var(--gold),var(--wax))}
+input[type=range]::-moz-range-thumb{width:15px;height:15px;border-radius:50%;border:1px solid var(--wax);background:radial-gradient(circle at 34% 30%,#fff6e2,var(--gold) 58%,var(--wax))}
+select{width:100%;height:34px;border-radius:9px;border:1px solid var(--edge);background:var(--field);color:var(--text);
+  font-family:var(--f-ui);font-size:12.5px;padding:0 9px;outline:none;cursor:pointer}
+select:focus{border-color:var(--gold)}
+.seg{display:flex;gap:3px;padding:3px;background:var(--field);border:1px solid var(--edge);border-radius:10px}
+.seg button{flex:1;border:0;background:transparent;color:var(--text2);font-family:var(--f-ui);font-size:11.5px;font-weight:600;
+  padding:7px 4px;border-radius:7px;cursor:pointer;transition:.2s}
+.seg button:hover{color:var(--text)}
+.seg button[aria-pressed="true"]{background:linear-gradient(140deg,var(--gold),color-mix(in srgb,var(--wax) 45%,var(--gold)));color:#180F04}
+.sw{display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--text2);cursor:pointer;
+  padding:5px 6px;border-radius:8px;transition:.18s;user-select:none;border:0;background:transparent;font-family:var(--f-ui);width:100%}
+.sw:hover{background:color-mix(in srgb,var(--gold) 9%,transparent);color:var(--text)}
+.sw i{width:36px;height:20px;border-radius:12px;background:var(--edge);position:relative;flex:none;transition:.24s var(--ease);border:1px solid var(--edge2)}
+.sw i::after{content:"";position:absolute;top:2px;left:2px;width:14px;height:14px;border-radius:50%;background:var(--text3);transition:.24s var(--ease)}
+.sw[aria-pressed="true"] i{background:linear-gradient(90deg,var(--green),var(--teal));border-color:transparent}
+.sw[aria-pressed="true"] i::after{left:18px;background:#fff}
+.btn{appearance:none;border:1px solid var(--edge2);background:color-mix(in srgb,var(--field) 70%,transparent);color:var(--text);
+  font-family:var(--f-ui);font-size:12px;font-weight:600;padding:9px 10px;border-radius:10px;cursor:pointer;transition:.2s var(--ease);
+  display:flex;align-items:center;justify-content:center;gap:7px}
+.btn:hover{border-color:var(--gold);transform:translateY(-1px);box-shadow:0 8px 20px rgba(0,0,0,.3);background:color-mix(in srgb,var(--gold) 12%,transparent)}
+.btn:active{transform:translateY(0) scale(.985)}
+.btn svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.btn.gold{background:linear-gradient(140deg,var(--gold),color-mix(in srgb,var(--wax) 50%,var(--gold)));color:#180F04;border-color:transparent}
+.btn.gold:hover{filter:brightness(1.08)}
+.btn.wax{border-color:color-mix(in srgb,var(--wax) 50%,transparent);color:var(--wax)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.note{font-size:10.5px;line-height:1.5;color:var(--text3);margin:0}
+.canvas{position:relative;flex:1;min-width:0;overflow:hidden}
+.view{position:absolute;inset:0;display:none}
+.view.on{display:block}
+#chart{width:100%;height:100%;display:block;cursor:grab;touch-action:none;
+  background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--field2) 90%,transparent),transparent 70%),linear-gradient(180deg,var(--field),var(--field2))}
+#chart.grabbing{cursor:grabbing}
+.corner{position:absolute;width:26px;height:26px;border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);pointer-events:none;opacity:.6}
+.corner.tl{top:12px;left:12px;border-right:0;border-bottom:0}
+.corner.tr{top:12px;right:12px;border-left:0;border-bottom:0}
+.corner.bl{bottom:12px;left:12px;border-right:0;border-top:0}
+.corner.br{bottom:12px;right:12px;border-left:0;border-top:0}
+.hud{position:absolute;top:14px;left:50%;transform:translateX(-50%);display:flex;gap:5px;padding:5px;border-radius:13px;
+  background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--edge2);backdrop-filter:blur(10px);box-shadow:var(--shadow);z-index:12}
+.hud button{width:34px;height:32px;border-radius:9px;border:0;background:transparent;color:var(--text2);cursor:pointer;display:grid;place-items:center;transition:.18s}
+.hud button:hover{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--text)}
+.hud button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.hud .zoomval{min-width:52px;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;color:var(--gold)}
+.hud .sep{width:1px;background:var(--edge);margin:4px 2px}
+.legend{position:absolute;left:14px;bottom:14px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--panel) 92%,transparent);
+  border:1px solid var(--edge2);backdrop-filter:blur(10px);box-shadow:var(--shadow);z-index:12;max-width:252px}
+.legend h4{margin:0 0 7px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);font-weight:700}
+.legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.legend li{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text2)}
+.legend i{width:11px;height:11px;border-radius:3px;flex:none}
+.legend .dash{border:1px dashed var(--wax);background:transparent!important}
+.legend p{margin:7px 0 0;font-size:9.5px;color:var(--text3);line-height:1.45}
+.minimap{position:absolute;right:14px;bottom:14px;width:196px;height:132px;border-radius:12px;overflow:hidden;
+  background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--edge2);box-shadow:var(--shadow);z-index:12;cursor:crosshair}
+.minimap svg{width:100%;height:100%;display:block}
+.minimap .cap{position:absolute;top:5px;left:8px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);pointer-events:none}
+#miniVP{stroke:var(--gold);fill:color-mix(in srgb,var(--gold) 10%,transparent)}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:11;font-size:11.5px;color:var(--text3);
+  background:color-mix(in srgb,var(--panel) 86%,transparent);border:1px solid var(--edge);padding:7px 14px;border-radius:20px;
+  backdrop-filter:blur(8px);pointer-events:none;transition:opacity .5s;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
+.hint.hide{opacity:0}
+/* ---- ХРОНОЛОГИЯ ---- */
+.tl{position:absolute;inset:0;display:grid;grid-template-columns:236px 1fr;grid-template-rows:38px 1fr;background:linear-gradient(180deg,var(--field),var(--field2))}
+.tl .corner-cell{grid-area:1/1;border-right:1px solid var(--edge);border-bottom:1px solid var(--edge);display:flex;align-items:center;
+  padding:0 14px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);background:var(--panel)}
+.tl .axis{grid-area:1/2;overflow:hidden;border-bottom:1px solid var(--edge);background:var(--panel)}
+.tl .names{grid-area:2/1;overflow:hidden;border-right:1px solid var(--edge);background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.tl .body{grid-area:2/2;overflow:auto}
+.tl svg{display:block}
+.tl-tick{stroke:var(--edge2)}
+.tl-ticklabel{fill:var(--text3);font-family:var(--f-mono);font-size:10px}
+.tl-grid{stroke:var(--grid)}
+.tl-era{stroke:var(--wax);stroke-dasharray:4 4;opacity:.5}
+.tl-name{fill:var(--text);font-family:var(--f-display);font-size:14px}
+.tl-name.hit{fill:var(--gold)}
+.tl-years{fill:var(--text3);font-family:var(--f-mono);font-size:9.5px}
+.tl-occ{fill:var(--text3);font-family:var(--f-ui);font-size:10px}
+.tl-rowsel{fill:color-mix(in srgb,var(--gold) 20%,transparent)}
+.tl-eralab{fill:var(--wax);font-family:var(--f-mono);font-size:9px;opacity:.85}
+/* ---- РЕЕСТР ---- */
+.reg{position:absolute;inset:0;display:flex;flex-direction:column;background:linear-gradient(180deg,var(--field),var(--field2))}
+.regbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;padding:12px 16px;border-bottom:1px solid var(--edge);background:color-mix(in srgb,var(--panel) 70%,transparent)}
+.chip{border:1px solid var(--edge2);background:transparent;color:var(--text2);font-family:var(--f-ui);font-size:11.5px;font-weight:600;
+  padding:6px 11px;border-radius:20px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:.2s}
+.chip i{width:9px;height:9px;border-radius:50%}
+.chip:hover{color:var(--text);border-color:var(--gold)}
+.chip[aria-pressed="true"]{background:color-mix(in srgb,var(--gold) 16%,transparent);color:var(--text);border-color:var(--gold)}
+.regwrap{flex:1;overflow:auto;padding:0 4px 20px}
+table{width:100%;border-collapse:collapse;font-size:12.5px}
+thead th{position:sticky;top:0;z-index:3;background:var(--panel);text-align:left;padding:11px 12px;font-size:10px;letter-spacing:.13em;
+  text-transform:uppercase;color:var(--text3);border-bottom:1px solid var(--edge2);cursor:pointer;white-space:nowrap;user-select:none}
+thead th:hover{color:var(--gold)}
+thead th .ar{opacity:.45;font-size:9px}
+tbody tr{cursor:pointer;transition:.15s}
+tbody tr:nth-child(even){background:color-mix(in srgb,var(--panel) 40%,transparent)}
+tbody tr:hover{background:color-mix(in srgb,var(--gold) 13%,transparent)}
+tbody tr.sel{background:color-mix(in srgb,var(--gold) 22%,transparent);box-shadow:inset 3px 0 0 var(--gold)}
+tbody td{padding:9px 12px;border-bottom:1px solid color-mix(in srgb,var(--edge) 60%,transparent);vertical-align:top;color:var(--text2)}
+tbody td.nm{color:var(--text);font-weight:600;font-family:var(--f-display);font-size:15px}
+tbody td .dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;vertical-align:middle}
+tbody td.yr{font-family:var(--f-mono);font-size:11.5px;color:var(--gold);white-space:nowrap}
+.empty{padding:40px;text-align:center;color:var(--text3);font-size:13px}
+/* ---- ДОСЬЕ ---- */
+.drawer{position:absolute;top:0;right:0;bottom:0;width:var(--drawer);max-width:100%;z-index:40;
+  background:linear-gradient(180deg,var(--panel),var(--panel2));border-left:1px solid var(--edge2);box-shadow:-24px 0 60px rgba(0,0,0,.4);
+  transform:translateX(102%);transition:transform .42s var(--ease);display:flex;flex-direction:column}
+.drawer.on{transform:none}
+.dhead{padding:16px 18px 14px;border-bottom:1px solid var(--edge);position:relative;
+  background:linear-gradient(140deg,color-mix(in srgb,var(--gold) 14%,transparent),transparent 70%)}
+.dclose{position:absolute;top:12px;right:12px;width:30px;height:30px;border-radius:9px;border:1px solid var(--edge2);background:var(--panel);color:var(--text2);cursor:pointer;display:grid;place-items:center}
+.dclose:hover{color:var(--wax);border-color:var(--wax)}
+.dclose svg{width:15px;height:15px;stroke:currentColor;stroke-width:2;fill:none;stroke-linecap:round}
+.dmono{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-family:var(--f-display);font-size:20px;font-weight:700;color:#150E04;margin-bottom:10px;box-shadow:0 8px 20px rgba(0,0,0,.3)}
+.dhead h2{margin:0;font-family:var(--f-display);font-size:25px;line-height:1.15;font-weight:700;padding-right:34px}
+.dlife{margin-top:6px;font-family:var(--f-mono);font-size:12px;color:var(--gold)}
+.dtags{display:flex;flex-wrap:wrap;gap:5px;margin-top:9px}
+.tag{font-size:10px;padding:3px 8px;border-radius:20px;border:1px solid var(--edge2);color:var(--text2)}
+.tag.line{border-color:transparent;color:#150E04;font-weight:700}
+.tag.warn{border-color:color-mix(in srgb,var(--wax) 60%,transparent);color:var(--wax)}
+.dbody{flex:1;overflow-y:auto;padding:16px 18px 26px}
+.dsec{margin-bottom:18px}
+.dsec h4{margin:0 0 8px;font-size:9.5px;letter-spacing:.17em;text-transform:uppercase;color:var(--text3);font-weight:700;display:flex;align-items:center;gap:8px}
+.dsec h4::after{content:"";flex:1;height:1px;background:linear-gradient(90deg,var(--edge2),transparent)}
+.dsec p{margin:0 0 9px;font-size:13px;line-height:1.62;color:var(--text2)}
+.dsec p strong{color:var(--text)}
+.facts{list-style:none;margin:0;padding:0}
+.facts li{display:grid;grid-template-columns:92px 1fr;gap:10px;padding:7px 0;border-bottom:1px dashed color-mix(in srgb,var(--edge2) 70%,transparent);font-size:12.2px;line-height:1.5}
+.facts li:last-child{border:0}
+.facts b{font-family:var(--f-mono);font-size:11px;color:var(--gold);font-weight:500}
+.warnbox{border:1px solid color-mix(in srgb,var(--wax) 45%,transparent);background:color-mix(in srgb,var(--wax) 10%,transparent);border-radius:11px;padding:10px 12px;font-size:12px;line-height:1.55;color:var(--text2)}
+.warnbox b{color:var(--wax);display:block;margin-bottom:4px;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+.rel{display:flex;flex-wrap:wrap;gap:6px}
+.rel button{border:1px solid var(--edge2);background:color-mix(in srgb,var(--field) 60%,transparent);color:var(--text2);border-radius:9px;padding:6px 9px;font-family:var(--f-ui);font-size:11.5px;cursor:pointer;text-align:left;transition:.18s;line-height:1.3}
+.rel button:hover{border-color:var(--gold);color:var(--text);transform:translateY(-1px)}
+.rel button span{display:block;font-size:9px;color:var(--text3);letter-spacing:.06em;text-transform:uppercase}
+.srcs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
+.srcs li{font-size:11.5px;line-height:1.5;color:var(--text2);padding-left:14px;position:relative}
+.srcs li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:2px;background:var(--gold);opacity:.8}
+.srcs a{color:var(--blue);text-decoration:none;border-bottom:1px dotted color-mix(in srgb,var(--blue) 60%,transparent)}
+.srcs a:hover{color:var(--gold);border-color:var(--gold)}
+.dfoot{padding:12px 18px;border-top:1px solid var(--edge);display:grid;grid-template-columns:1fr 1fr;gap:8px;background:color-mix(in srgb,var(--panel) 80%,transparent)}
+/* ---- МОДАЛКИ / ТОСТЫ ---- */
+dialog{border:1px solid var(--edge2);border-radius:18px;background:linear-gradient(180deg,var(--panel),var(--panel2));color:var(--text);padding:0;max-width:760px;width:calc(100% - 32px);box-shadow:0 40px 90px rgba(0,0,0,.6)}
+dialog::backdrop{background:var(--scrim);backdrop-filter:blur(4px)}
+.mhead{display:flex;align-items:center;justify-content:space-between;padding:16px 20px;border-bottom:1px solid var(--edge);background:linear-gradient(120deg,color-mix(in srgb,var(--gold) 14%,transparent),transparent)}
+.mhead h3{margin:0;font-family:var(--f-display);font-size:23px}
+.mbody{padding:18px 20px 24px;max-height:min(66vh,620px);overflow-y:auto}
+.mbody h5{margin:16px 0 8px;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+.mbody h5:first-child{margin-top:0}
+.mbody ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.7;color:var(--text2)}
+.mbody code{font-family:var(--f-mono);font-size:11px;color:var(--teal)}
+.mbody a{color:var(--blue);text-decoration:none;border-bottom:1px dotted}
+.mbody a:hover{color:var(--gold)}
+.keys{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:8px}
+.keys div{display:flex;align-items:center;gap:9px;font-size:12px;color:var(--text2)}
+kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1px solid var(--edge2);border-bottom-width:2px;border-radius:6px;padding:3px 7px;color:var(--gold)}
+.toasts{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:200;display:flex;flex-direction:column;gap:8px;align-items:center;pointer-events:none}
+.toast{background:color-mix(in srgb,var(--panel) 96%,transparent);border:1px solid var(--edge2);border-left:3px solid var(--gold);color:var(--text);font-size:12.5px;padding:10px 16px;border-radius:11px;box-shadow:var(--shadow);animation:toastIn .34s var(--ease);max-width:90vw}
+.toast.ok{border-left-color:var(--green)} .toast.bad{border-left-color:var(--wax)}
+@keyframes toastIn{from{transform:translateY(14px);opacity:0}}
+/* ---- КЛАССЫ СХЕМЫ (дублируются в экспорте) ---- */
+.gridpath{stroke:var(--grid);fill:none}
+.edge{fill:none;stroke:var(--edge2);stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.edge.hl{stroke:var(--gold);opacity:1}
+.edge.focus{stroke:var(--blue);opacity:1}
+.junction{fill:var(--edge2)}
+.junction.hl{fill:var(--gold)}
+.mlink{stroke:var(--wax);stroke-width:1.8;fill:none;opacity:.85;stroke-linecap:round}
+.myear{fill:var(--text3);font-family:var(--f-mono);font-size:9.5px}
+.genlab{fill:var(--text3);font-family:var(--f-display);font-size:15px;opacity:.6;letter-spacing:.08em}
+.genline{stroke:var(--grid);stroke-width:1;stroke-dasharray:2 8}
+.node{cursor:pointer}
+.node .card{fill:var(--card);stroke:var(--cardEdge);stroke-width:1;filter:url(#cardShadow)}
+.node.family .card{stroke-dasharray:5 3;stroke:var(--gold)}
+.node.legend .card{stroke-dasharray:4 4;stroke:var(--wax)}
+.node .nm{fill:var(--cardInk);font-family:var(--f-display);font-weight:600}
+.node .yr{fill:var(--cardInk2);font-family:var(--f-mono)}
+.node .oc{fill:var(--cardInk2);font-family:var(--f-ui);opacity:.92}
+.node .badge circle{fill:var(--card);stroke:var(--cardEdge)}
+.node .badge text{fill:var(--cardInk2);font-family:var(--f-ui);font-weight:700;text-anchor:middle}
+.node:hover .card{stroke:var(--gold);stroke-width:2}
+.node:hover .badge circle{stroke:var(--gold);fill:var(--gold)}
+.node:hover .badge text{fill:#180F04}
+.node.star .card{stroke:var(--gold);stroke-width:2.4}
+.node.sel .card{stroke:var(--blue);stroke-width:2.6}
+.node.dim{opacity:.24}
+.node.match .card{stroke:var(--magenta);stroke-width:2.4}
+.node .ring{fill:none;stroke:var(--gold);opacity:0}
+.node .seal{fill:var(--wax)}
+.node .sealt{fill:#FFE9C9;font-family:var(--f-ui);font-weight:700;text-anchor:middle}
+.node.enter{animation:nodeIn .5s var(--ease) both}
+@keyframes nodeIn{from{opacity:0}to{opacity:1}}
+.pulse{fill:none;stroke:var(--gold);pointer-events:none}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+/* ---- АДАПТИВ ---- */
+@media (max-width:1180px){.stats .stat:nth-child(n+3){display:none}.brand small{display:none}}
+@media (max-width:980px){
+  :root{--drawer:100%}
+  .stage{flex-direction:column-reverse}
+  .rail{width:100%;height:40vh;min-height:220px;border-right:0;border-top:1px solid var(--edge2);
+    display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:12px;align-content:start;padding:12px}
+  .grp{margin:0}
+  .canvas{flex:1;min-height:42vh}
+  .drawer{position:fixed;top:var(--top);left:0;right:0;bottom:0;width:100%;height:auto;z-index:80;
+    border-left:0;border-top:1px solid var(--edge2);transform:translateY(102%);border-radius:18px 18px 0 0}
+  .drawer.on{transform:none}
+  .minimap{width:132px;height:92px;right:10px;bottom:10px}
+  .legend{max-width:186px;left:10px;bottom:10px;padding:8px 10px}
+  .legend ul{grid-template-columns:1fr}
+  .legend li:nth-child(n+5){display:none}
+  .hint{display:none}
+  .tl{grid-template-columns:148px 1fr}
+}
+@media (max-width:720px){
+  .top{gap:8px;padding:0 10px}
+  .brand h1{font-size:17px}.seal{width:32px;height:32px}
+  .tabs .tab{padding:7px 9px;font-size:11.5px}
+  .stats{display:none}
+  .search{max-width:none}
+  .hud{top:8px;gap:2px;padding:4px}
+  .hud button{width:30px;height:29px}
+  .hud .zoomval{min-width:42px;font-size:10px}
+}
+</style>
+</head>
+<body>
+<div class="bg" aria-hidden="true">
+  <div class="wash"></div><div class="aurora a1"></div><div class="aurora a2"></div><div class="grain"></div><div class="vig"></div>
+</div>
+
+<header class="top">
+  <div class="brand">
+    <svg class="seal" viewBox="0 0 48 48" aria-hidden="true">
+      <defs><radialGradient id="sg" cx="35%" cy="28%"><stop offset="0" stop-color="#F7C766"/><stop offset="55%" stop-color="#D93A2B"/><stop offset="100%" stop-color="#8E1E14"/></radialGradient></defs>
+      <circle cx="24" cy="24" r="21" fill="url(#sg)"/>
+      <circle cx="24" cy="24" r="17.5" fill="none" stroke="#FFE2B8" stroke-opacity=".55" stroke-width="1"/>
+      <path d="M24 9l3.6 8.2 8.9.9-6.7 6 1.9 8.8L24 28.4l-7.7 4.5 1.9-8.8-6.7-6 8.9-.9z" fill="#FFE9C9" fill-opacity=".92"/>
+      <text x="24" y="41" text-anchor="middle" font-family="Georgia,serif" font-size="7" fill="#FFE2B8" fill-opacity=".8">БЕЛЕБЕЙ</text>
+    </svg>
+    <div><h1>Род Максимовых</h1><small>Схема · 8 поколений · 1731—1995</small></div>
+  </div>
+
+  <div class="tabs" role="tablist" aria-label="Режимы просмотра">
+    <button class="tab" role="tab" data-view="tree" aria-selected="true">Древо</button>
+    <button class="tab" role="tab" data-view="time" aria-selected="false">Хронология</button>
+    <button class="tab" role="tab" data-view="reg" aria-selected="false">Реестр</button>
+  </div>
+
+  <div class="search">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>
+    <input id="q" type="search" placeholder="Поиск: фамилия, год, место…" autocomplete="off" aria-label="Поиск по родословной">
+    <span class="cnt" id="qcnt"></span>
+    <div class="results" id="results" role="listbox"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat"><b id="stPersons">0</b><span>персон</span></div>
+    <div class="stat"><b id="stGen">8</b><span>поколений</span></div>
+    <div class="stat"><b id="stTeach">0</b><span>педагогов</span></div>
+  </div>
+
+  <button class="iconbtn on" id="soundBtn" aria-pressed="true" title="Звук интерфейса">
+    <svg viewBox="0 0 24 24" id="soundIcon"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a9 9 0 010 12"/></svg>
+  </button>
+  <button class="iconbtn" id="srcBtn" title="Источники и архивы"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v15H6.5A2.5 2.5 0 004 20.5z"/><path d="M8 7h7M8 11h7"/></svg></button>
+  <button class="iconbtn" id="helpBtn" title="Управление"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.6 9.2a2.5 2.5 0 114 2.3c-.9.6-1.6 1-1.6 2"/><path d="M12 17h.01"/></svg></button>
+</header>
+
+<main class="stage">
+  <aside class="rail" id="rail" aria-label="Панель настройки схемы">
+    <div class="grp">
+      <h3>Пресеты</h3>
+      <div class="body">
+        <div class="row2">
+          <button class="btn gold" data-preset="line">Прямая линия</button>
+          <button class="btn" data-preset="all">Вся родня</button>
+        </div>
+        <div class="row2">
+          <button class="btn" data-preset="teachers">Учителя</button>
+          <button class="btn" data-preset="star">Фокус: Татьяна</button>
+        </div>
+        <p class="note">Учительская династия преподаёт с 1839 года — от приходского училища Стерлитамака до школы №1 Белебея.</p>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3>Геометрия схемы</h3>
+      <div class="body">
+        <div class="ctl"><div class="lab"><span>Ориентация</span></div>
+          <div class="seg" id="segOrient"><button data-v="v" aria-pressed="true">Сверху вниз</button><button data-v="h" aria-pressed="false">Слева направо</button></div>
+        </div>
+        <div class="ctl"><div class="lab"><span>Детализация карточек</span></div>
+          <select id="cDetail"><option value="full">Полная: имя · годы · занятие</option><option value="life">Имя и годы</option><option value="min">Только имя</option></select>
+        </div>
+        <div class="ctl"><div class="lab"><span>Размер карточек</span><span class="val" id="vScale">1.00×</span></div>
+          <input type="range" id="cScale" min="0.7" max="1.6" step="0.05" value="1"></div>
+        <div class="ctl"><div class="lab"><span>Разнос ветвей</span><span class="val" id="vGapX">36</span></div>
+          <input type="range" id="cGapX" min="12" max="140" step="2" value="36"></div>
+        <div class="ctl"><div class="lab"><span>Шаг поколений</span><span class="val" id="vGapY">104</span></div>
+          <input type="range" id="cGapY" min="60" max="240" step="2" value="104"></div>
+        <div class="ctl"><div class="lab"><span>Глубина поколений</span><span class="val" id="vDepth">8</span></div>
+          <input type="range" id="cDepth" min="2" max="8" step="1" value="8"></div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3>Линии связей</h3>
+      <div class="body">
+        <div class="ctl"><div class="lab"><span>Стиль связей</span></div>
+          <select id="cCurve"><option value="round">Скруглённые ортогональные</option><option value="ortho">Строгие ортогональные</option><option value="bezier">Плавные кривые</option></select>
+        </div>
+        <div class="ctl"><div class="lab"><span>Уровень ветвления</span><span class="val" id="vBus">50%</span></div>
+          <input type="range" id="cBus" min="28" max="76" step="2" value="50"></div>
+        <div class="ctl"><div class="lab"><span>Толщина линий</span><span class="val" id="vStroke">1.8</span></div>
+          <input type="range" id="cStroke" min="0.8" max="4" step="0.2" value="1.8"></div>
+        <div class="ctl"><div class="lab"><span>Радиус скругления</span><span class="val" id="vRadius">14</span></div>
+          <input type="range" id="cRadius" min="0" max="30" step="1" value="14"></div>
+        <button class="sw" id="swJunctions" aria-pressed="true"><span>Узлы ветвления</span><i></i></button>
+        <button class="sw" id="swYears" aria-pressed="true"><span>Годы браков на линиях</span><i></i></button>
+        <p class="note">Ствол выходит из точки брака и идёт строго в зазоре между поколениями — линии не заходят на карточки.</p>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3>Оформление</h3>
+      <div class="body">
+        <div class="ctl"><div class="lab"><span>Палитра</span></div>
+          <div class="seg" id="segTheme"><button data-v="archive" aria-pressed="true">Архив</button><button data-v="parchment" aria-pressed="false">Пергамент</button><button data-v="night" aria-pressed="false">Ночь</button></div>
+        </div>
+        <div class="ctl"><div class="lab"><span>Свечение избранного</span><span class="val" id="vGlow">0.60</span></div>
+          <input type="range" id="cGlow" min="0" max="1" step="0.05" value="0.6"></div>
+        <div class="ctl"><div class="lab"><span>Фактура и качество</span></div>
+          <select id="cGrain"><option value="high">Высокое: зерно + мягкий свет</option><option value="low">Среднее</option><option value="off">Экономное</option></select>
+        </div>
+        <div class="ctl"><div class="lab"><span>Длительность анимации</span><span class="val" id="vAnim">420 мс</span></div>
+          <input type="range" id="cAnim" min="0" max="1000" step="20" value="420"></div>
+        <div class="ctl" style="gap:2px">
+          <button class="sw" id="swSpouses" aria-pressed="true"><span>Супруги</span><i></i></button>
+          <button class="sw" id="swCollateral" aria-pressed="true"><span>Боковые ветви</span><i></i></button>
+          <button class="sw" id="swLegend" aria-pressed="true"><span>Предание о князе</span><i></i></button>
+          <button class="sw" id="swPath" aria-pressed="true"><span>Подсветка прямой линии</span><i></i></button>
+          <button class="sw" id="swGrid" aria-pressed="true"><span>Сетка и метки поколений</span><i></i></button>
+          <button class="sw" id="swPlaces" aria-pressed="false"><span>Места в карточках</span><i></i></button>
+        </div>
+      </div>
+    </div>
+
+    <div class="grp">
+      <h3>Действия</h3>
+      <div class="body">
+        <div class="row2">
+          <button class="btn" id="bExpand"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 15v5h-5M4 4l6 6M20 20l-6-6"/></svg>Развернуть</button>
+          <button class="btn" id="bCollapse"><svg viewBox="0 0 24 24"><path d="M10 4v6H4M14 20v-6h6M4 10l6-6M20 14l-6 6"/></svg>Свернуть</button>
+        </div>
+        <div class="row2">
+          <button class="btn" id="bRandom"><svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="3"/><circle cx="9" cy="9" r="1.2"/><circle cx="15" cy="15" r="1.2"/><circle cx="15" cy="9" r="1.2"/><circle cx="9" cy="15" r="1.2"/></svg>Случайно</button>
+          <button class="btn wax" id="bReset"><svg viewBox="0 0 24 24"><path d="M20 12a8 8 0 11-2.6-5.9"/><path d="M20 4v5h-5"/></svg>Сброс</button>
+        </div>
+        <button class="btn gold" id="bSvg"><svg viewBox="0 0 24 24"><path d="M12 3v12M8 11l4 4 4-4"/><path d="M4 19h16"/></svg>Скачать SVG</button>
+        <div class="row2">
+          <button class="btn" id="bPng"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-6 8"/></svg>PNG 2×</button>
+          <button class="btn" id="bGed"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>GEDCOM</button>
+        </div>
+        <p class="note">Экспорт сохраняет текущую палитру, разворот ветвей и геометрию линий — схема уходит в файл такой, как на экране.</p>
+      </div>
+    </div>
+  </aside>
+
+  <section class="canvas" id="canvas">
+    <div class="view on" id="vTree">
+      <svg id="chart" aria-label="Генеалогическая схема рода Максимовых"></svg>
+      <div class="corner tl"></div><div class="corner tr"></div><div class="corner bl"></div><div class="corner br"></div>
+      <div class="hud">
+        <button id="hOut" title="Отдалить (−)"><svg viewBox="0 0 24 24"><path d="M5 12h14"/></svg></button>
+        <div class="zoomval" id="zoomVal">92%</div>
+        <button id="hIn" title="Приблизить (+)"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+        <div class="sep"></div>
+        <button id="hFit" title="Вся схема (F)"><svg viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
+        <button id="hStar" title="К Татьяне Константиновне (T)"><svg viewBox="0 0 24 24"><path d="M12 4l2.4 5.3 5.6.6-4.2 3.8 1.2 5.6L12 16.6 7 19.3l1.2-5.6L4 9.9l5.6-.6z"/></svg></button>
+        <button id="hOrient" title="Повернуть схему (R)"><svg viewBox="0 0 24 24"><path d="M4 8h12a4 4 0 010 8H8"/><path d="M11 13l-3 3 3 3"/></svg></button>
+      </div>
+      <div class="legend">
+        <h4>Линии рода</h4>
+        <ul id="legendList"></ul>
+        <p>Пунктир — предание или сведения без документа. ★ — Татьяна Константиновна. Кружок под карточкой сворачивает и раскрывает ветвь.</p>
+      </div>
+      <div class="minimap" id="minimap"><span class="cap">Обзор</span><svg id="mini" viewBox="0 0 196 132" preserveAspectRatio="none"></svg></div>
+      <div class="hint" id="hint">Перетаскивание — панорама · колесо — масштаб · клик по карточке — досье · кружок «−/+N» — свернуть и раскрыть ветвь</div>
+    </div>
+
+    <div class="view" id="vTime">
+      <div class="tl">
+        <div class="corner-cell">Персона / годы жизни</div>
+        <div class="axis" id="tlAxis"><svg id="tlAxisSvg" height="38"></svg></div>
+        <div class="names" id="tlNames"><svg id="tlNamesSvg" width="236"></svg></div>
+        <div class="body" id="tlBody"><svg id="tlSvg"></svg></div>
+      </div>
+    </div>
+
+    <div class="view" id="vReg">
+      <div class="reg">
+        <div class="regbar" id="regFilters"></div>
+        <div class="regwrap">
+          <table>
+            <thead><tr>
+              <th data-sort="name">Персона <span class="ar">↕</span></th>
+              <th data-sort="birth">Годы <span class="ar">↕</span></th>
+              <th data-sort="place">Место <span class="ar">↕</span></th>
+              <th data-sort="occ">Занятие <span class="ar">↕</span></th>
+              <th data-sort="gen">Поколение <span class="ar">↕</span></th>
+            </tr></thead>
+            <tbody id="regBody"></tbody>
+          </table>
+          <div class="empty" id="regEmpty" style="display:none">Ничего не найдено — измените запрос или снимите фильтры линий.</div>
+        </div>
+      </div>
+    </div>
+
+    <aside class="drawer" id="drawer" aria-live="polite">
+      <div class="dhead">
+        <button class="dclose" id="dClose" aria-label="Закрыть досье"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+        <div class="dmono" id="dMono">ТМ</div>
+        <h2 id="dName">—</h2>
+        <div class="dlife" id="dLife"></div>
+        <div class="dtags" id="dTags"></div>
+      </div>
+      <div class="dbody" id="dBody"></div>
+      <div class="dfoot">
+        <button class="btn gold" id="dCenter">Показать на схеме</button>
+        <button class="btn" id="dCopy">Копировать справку</button>
+      </div>
+    </aside>
+  </section>
+</main>
+
+<div class="toasts" id="toasts"></div>
+
+<dialog id="srcModal">
+  <div class="mhead"><h3>Источники и архивы</h3><button class="iconbtn" data-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="mbody">
+    <h5>Архивные фонды</h5>
+    <ul>
+      <li><b>НА РБ (Уфа), ф. И-294</b> — Уфимская духовная консистория: <code>оп. 7, д. 588</code> — брак Константина Николаевича и Веры Андреевны, 08.09.1917, №29 (Никольский собор Белебея); <code>оп. 7, д. 589</code> — рождения Милицы (№53) и Златы (№54), 1918; Вероники Борисовны (№77), 1919; <code>оп. 6, д. 95</code> — Стерлитамак, Богородицкая церковь, 1856.</li>
+      <li><b>НА РТ (Казань), ф. 4, оп. 169, д. 22</b> — метрика Екатерины Николаевны, 10.12.1891 / 05.01.1892, Борисоглебская церковь.</li>
+      <li><b>Казань, Георгиевская церковь</b> — МК 1880, №22 (брак Николая Андреевича и Марии Антоновны); 1881, №65; 1882, №64М и №73М.</li>
+      <li><b>ЦГИА СПб</b> — <code>ф. 47, оп. 1, д. 620</code> (Серафима Николаевна, курсы Лохвицкой-Скалон); <code>ф. 871, оп. 1, д. 454</code> (Екатерина Николаевна); <code>ф. 478, оп. 3, д. 4039</code> (Алексей Николаевич).</li>
+      <li><b>ЦА ФСБ РФ</b> — <code>Д. Р-39811, т. 3</code> — дело Звездинского и др., Москва, 1932 (В. Н. Максимов).</li>
+      <li><b>Формулярный список</b> Н. А. Максимова 1854 г. р.; адрес-календари Уфимской губернии 1873 и 1915 гг.; переписи Белебея 1920 и 1922 гг. (Уфа).</li>
+    </ul>
+    <h5>Публикации и семейные материалы</h5>
+    <ul>
+      <li>Генеалогическое древо <b>Никиты Константиновича Максимова</b> (1922—1995) — основа ранних звеньев.</li>
+      <li><a href="https://petrovy.su/t/mh_i500219.html" target="_blank" rel="noopener">petrovy.su — сайт семейной истории Петровых</a>: карточки персон со сканами метрик и формуляров; <a href="https://petrovy.su/t/belebtrip/index.html" target="_blank" rel="noopener">«Экспедиция в Белебей»</a> (2019).</li>
+      <li><a href="https://forum.vgd.ru/2712/97596/340.htm" target="_blank" rel="noopener">Форум ВГД, дневник akpetrov</a> — сведения краеведов Белебея о Т. К. Максимовой.</li>
+      <li>Гущина О. «Ее душа была открыта для всех. Улица названа ее именем» // Белебеевские известия. — 1999. — 7 дек.; указатель <a href="https://belebeycbs.ru/wp-content/uploads/2020/12/uchitelyami-slavitsya-nash-kraj.pdf" target="_blank" rel="noopener">«Учителями славится наш край»</a>, Белебей, 2010.</li>
+      <li><a href="https://reg-inet.ru/news/11603" target="_blank" rel="noopener">60-летие музея «Первая средняя»</a> (2026): музей основан в 1966 году по идее Т. К. Максимовой.</li>
+      <li><a href="https://ru.wikipedia.org/wiki/Максимов,_Владимир_Николаевич" target="_blank" rel="noopener">В. Н. Максимов</a> — архитектор; база «Новомученики и исповедники Русской Православной Церкви XX века» (ПСТБИ).</li>
+    </ul>
+    <h5>Как читать линии</h5>
+    <ul>
+      <li>Красная линия между карточками — брак; год рядом с ней — дата венчания по метрике.</li>
+      <li>Ствол потомков выходит из середины линии брака (у одиночной карточки — из кружка под ней) и идёт в свободном зазоре между поколениями.</li>
+      <li>Сплошная рамка — документ; золотой пунктир — семейное древо без документа; красный пунктир — предание.</li>
+    </ul>
+  </div>
+</dialog>
+
+<dialog id="helpModal">
+  <div class="mhead"><h3>Управление</h3><button class="iconbtn" data-close><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+  <div class="mbody">
+    <div class="keys">
+      <div><kbd>Перетаскивание</kbd> панорама</div><div><kbd>Колесо</kbd> / <kbd>щипок</kbd> масштаб</div>
+      <div><kbd>+</kbd><kbd>−</kbd> масштаб</div><div><kbd>F</kbd> вся схема</div>
+      <div><kbd>T</kbd> к Татьяне Константиновне</div><div><kbd>R</kbd> поворот схемы</div>
+      <div><kbd>E</kbd> развернуть всё</div><div><kbd>/</kbd> поиск</div>
+      <div><kbd>Enter</kbd> первый результат</div><div><kbd>Esc</kbd> закрыть досье</div>
+      <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> режимы</div><div><kbd>Клик по кружку</kbd> ветвь</div>
+    </div>
+  </div>
+</dialog>
+
+<script>
+(function(){
+"use strict";
+/* ==================================================================
+   1. ДАННЫЕ
+   ================================================================== */
+const LN={
+  maksimov:{c:'#E8A33D',n:'Максимовы'}, sanin:{c:'#3B82F6',n:'Санины'},
+  pechnikov:{c:'#2FA36B',n:'Печниковы'}, petrov:{c:'#E0479E',n:'Петровы'},
+  allied:{c:'#17A2A8',n:'Свойские фамилии'}, married:{c:'#8E7BD6',n:'Вступившие в род'},
+  legend:{c:'#D93A2B',n:'Предание'}
+};
+const PEOPLE=[
+{id:'maksim',n:'князь Максим',sx:'m',ln:'legend',ev:'legend',oc:'родоначальник по преданию',
+ bio:['Семейное предание: фамилия Максимовых происходит от князя Максима из деревни Большие Нагаево.','Никита Константинович Максимов вспоминал, что в детстве в Белебее соседи подчёркивали: он не просто Максимов, а «из тех самых Максимовых, что происходят от князя».'],
+ wr:['Звено не подтверждено документами. Проверка — ревизские сказки и писцовые книги по Больших Нагаево.'],sr:[{t:'Генеалогическое древо Н. К. Максимова'}]},
+{id:'vasiliy',n:'Василий Максимов',sx:'m',b:'1731',ln:'legend',ev:'family',fa:'maksim',oc:'—',
+ bio:['Родоначальник документально прослеживаемой части рода по семейному древу.'],wr:['Год рождения известен только из семейного древа.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'ivan_v',n:'Иван Васильевич Максимов',sx:'m',b:'1772',ln:'maksimov',ev:'family',fa:'vasiliy',oc:'унтер-офицер',sp:[{id:'natalya'}],
+ bio:['Унтер-офицер; отец Андрея Ивановича — первого учителя в роду.'],wr:['Звено по семейному древу, метрика не найдена.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'natalya',n:'Наталья Николаевна Максимова',sx:'f',ln:'married',ev:'family',sp:[{id:'ivan_v'}],oc:'—',
+ bio:['Супруга Ивана Васильевича Максимова, мать Андрея Ивановича и Татьяны Ивановны.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'tatiana_iv',n:'Татьяна Ивановна Максимова',sx:'f',b:'1828',ln:'maksimov',ev:'family',fa:'ivan_v',mo:'natalya',oc:'—',
+ bio:['Сестра Андрея Ивановича Максимова — тёзка главной героини схемы спустя 91 год.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'andrey',n:'Андрей Иванович Максимов',sx:'m',b:'1818',ln:'maksimov',ev:'doc',fa:'ivan_v',mo:'natalya',oc:'коллежский асессор, учитель',teacher:true,sp:[{id:'maria_p'}],
+ bio:['Основатель учительской династии. В конце августа 1839 года смотритель народных училищ Софотеров привёз в Стерлитамак девятнадцатилетнего учителя А. И. Максимова: комната-класс на 20–30 мальчиков, за стенкой — жильё самого педагога.',
+ 'Преподавал все дисциплины один 34 года — с августа 1839 по 23 мая 1873, до закрытия приходского училища; затем ещё четыре года в двухклассном городском училище и помощником классного наставника мужской прогимназии. В 1860-е вместе с купцами стал основателем кирпичного завода.',
+ 'Жалованье позволило выучить детей: сына — в Уфимской гимназии, дочерей Марию и Нину — в Казанской. Вышел в отставку в чине коллежского секретаря; в метриках 1881—1882 гг. именуется коллежским асессором.'],
+ ft:[{d:'1839',t:'начало службы в Стерлитамакском приходском училище'},{d:'1854—1864',t:'через училище прошли 343 мальчика'},{d:'1856',t:'чин коллежского регистратора'},{d:'21.12.1865',t:'медаль в память войны 1853—1856 гг.'},{d:'23.05.1873',t:'закрытие училища'},{d:'1873—1877',t:'городское училище и мужская прогимназия'}],
+ sr:[{t:'НА РБ. Ф. И-294. Оп. 6. Д. 95 (МК Стерлитамака, 1856)'},{t:'Адрес-календарь Уфимской губ. 1873, с. 55'},{t:'Список чиновников Казанского учебного округа, 1868, с. 316'},{t:'Ю. Сидоренко. Мужское приходское училище Стерлитамака'}]},
+{id:'maria_p',n:'Мария Павловна Максимова',sx:'f',b:'1825',d:'1903',dd:'после',ln:'married',ev:'doc',fa:'pavel_sr',mo:'susanna',sp:[{id:'andrey'}],oc:'жена учителя',
+ bio:['Жена Андрея Ивановича, мать десяти детей. Фотографирована около 1900—1903 гг.; на обороте снимка: «жена Андрея Ивановича Максимова, учителя стерлитамакского народного училища, нашего прадеда».'],
+ sr:[{t:'НА РБ. Ф. И-294. Оп. 6. Д. 95. Л. 67об—68'},{t:'Семейный фотоархив'}]},
+{id:'pavel_sr',n:'Павел (отец Марии Павловны)',sx:'m',ln:'married',ev:'family',off:true,sp:[{id:'susanna'}],oc:'—',bio:['Тесть Андрея Ивановича Максимова. Имя известно по отчеству дочери.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'susanna',n:'Сусанна Григорьевна Максимова',sx:'f',b:'1800',bd:'ок.',d:'1903',dd:'ок.',ln:'married',ev:'family',off:true,sp:[{id:'pavel_sr'}],oc:'—',
+ bio:['Прапрабабушка Татьяны Константиновны по линии Марии Павловны. Сфотографирована в 1900—1902 гг.'],
+ wr:['Подпись на фотографии расходится с древом: указан муж «Иван ?» и роль матери Андрея Ивановича. Требуется сверка по метрикам.'],sr:[{t:'Семейный фотоархив'}]},
+{id:'yakov',n:'Яков Андреевич Максимов',sx:'m',ln:'maksimov',ev:'family',fa:'andrey',mo:'maria_p',sp:[{id:'izabella'}],oc:'—',bio:['Старший из известных сыновей Андрея Ивановича.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'izabella',n:'Изабелла Максимова',sx:'f',ln:'married',ev:'family',sp:[{id:'yakov'}],oc:'—',bio:['Супруга Якова Андреевича Максимова.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'ivan_ya',n:'Иван Яковлевич Максимов',sx:'m',ln:'maksimov',ev:'family',fa:'yakov',mo:'izabella',oc:'—',bio:['Внук Андрея Ивановича по линии Якова.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'anna_ya',n:'Анна Яковлевна Максимова',sx:'f',d:'1940',ln:'maksimov',ev:'family',fa:'yakov',oc:'—',bio:['Дочь Якова Андреевича; умерла в 1940 году.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'nina_a',n:'Нина Андреевна Максимова',sx:'f',ln:'maksimov',ev:'family',fa:'andrey',mo:'maria_p',oc:'—',bio:['Училась в Казанской гимназии — отец оплатил обучение дочери из учительского жалованья.'],sr:[{t:'Ю. Сидоренко. Мужское приходское училище Стерлитамака'}]},
+{id:'nadezhda_a',n:'Надежда Андреевна Максимова',sx:'f',ln:'maksimov',ev:'family',fa:'andrey',mo:'maria_p',oc:'—',bio:['Дочь Андрея Ивановича и Марии Павловны.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'petr_a',n:'Пётр Андреевич Максимов',sx:'m',ln:'maksimov',ev:'family',fa:'andrey',mo:'maria_p',oc:'—',bio:['Сын Андрея Ивановича; отец Алексея, Екатерины и Марии Петровых.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'alexey_p',n:'Алексей Петрович Максимов',sx:'m',ln:'maksimov',ev:'family',fa:'petr_a',oc:'—',bio:['Внук Андрея Ивановича по линии Петра.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'ekaterina_p',n:'Екатерина Петровна Максимова',sx:'f',ln:'maksimov',ev:'family',fa:'petr_a',oc:'—',bio:['Внучка Андрея Ивановича по линии Петра.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'maria_petr',n:'Мария Петровна Максимова',sx:'f',ln:'maksimov',ev:'family',fa:'petr_a',oc:'—',bio:['Внучка Андрея Ивановича по линии Петра.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'nikolay',n:'Николай Андреевич Максимов',sx:'m',b:'28.06.1854',bp:'Стерлитамак',d:'23.02.1924',dp:'Белебей',ln:'maksimov',ev:'doc',fa:'andrey',mo:'maria_p',
+ oc:'статский советник, учитель математики',teacher:true,sp:[{id:'maria_ant',d:'27.04.1880',p:'Казань'}],
+ bio:['Дед Татьяны Константиновны. Окончил Уфимскую гимназию и физико-математический факультет Казанского университета (1877). По семейному преданию окончил три факультета и был известен друзьям под именем «Сократ».',
+ 'Преподавал математику в Казанской татарской учительской школе и учительской семинарии, дважды исполнял обязанности директора семинарии, служил в исполнительной комиссии Казанского учебного округа, ревизором училищ Ташкентской железной дороги в Оренбурге, затем в Златоустовской женской гимназии.',
+ 'С 1913 года — в Белебее: преподаватель математики и физики реального училища, после революции — профтехшколы II ступени и заведующий центральным физическим кабинетом. Дома занимался с внучкой Ириной, давая ей ускоренный гимназический курс.'],
+ ft:[{d:'16.05.1877',t:'окончание физмата Казанского университета'},{d:'1877—1892',t:'Казанская татарская учительская школа'},{d:'1888',t:'орден св. Станислава 3 ст.'},{d:'1889',t:'чин статского советника'},{d:'1892—1897',t:'Казанская учительская семинария'},{d:'1894 / 1901',t:'ордена св. Анны 3 и 2 ст.'},{d:'1906—1912',t:'Оренбург, ревизор училищ Ташкентской ж. д.'},{d:'1913—1919',t:'Белебеевское реальное училище'},{d:'1920—1924',t:'профтехшкола II ступени'}],
+ wr:['В семейном древе и подписи к фотографии — «1856—1926». Метрика и формулярный список дают 28.06.1854 — 23.02.1924.'],
+ sr:[{t:'Формулярный список Н. А. Максимова, 1854 г. р.'},{t:'Казань, Георгиевская церковь, МК 1880, №22'},{t:'Адрес-календарь Уфимской губ. 1915, с. 98—99'},{t:'Воспоминания Н. К. Смирновой «Последний урок»'}]},
+{id:'praskovya',n:'Прасковья Андреевна Охримовская',sx:'f',b:'26.09.1856',bp:'Стерлитамак',ln:'allied',ev:'doc',fa:'andrey',mo:'maria_p',maiden:'Максимова',oc:'—',sp:[{id:'vasily_ohr',d:'08.11.1881',p:'Казань'}],
+ bio:['Сестра Николая Андреевича. Крещена 30 сентября 1856 года в Богородицкой церкви Стерлитамака; венчана 8 ноября 1881 года в Казани. Поручителем по жениху был её брат Николай.'],
+ sr:[{t:'НА РБ. Ф. И-294. Оп. 6. Д. 95. Л. 67об—68'},{t:'Казань, Георгиевская церковь, МК 1881, №65'}]},
+{id:'vasily_ohr',n:'Василий Филиппович Охримовский',sx:'m',ln:'married',ev:'doc',sp:[{id:'praskovya',d:'08.11.1881',p:'Казань'}],oc:'бывший студент Казанского университета',
+ bio:['Медицинский факультет Казанского университета; поручитель на свадьбе Николая Андреевича и Марии Антоновны (1880), крёстный Владимира Николаевича (1882).'],sr:[{t:'Казань, Георгиевская церковь, МК 1880—1882'}]},
+{id:'vitaly',n:'Виталий Васильевич Охримовский',sx:'m',b:'24.10.1882',bp:'Казань',ln:'allied',ev:'doc',fa:'vasily_ohr',mo:'praskovya',oc:'—',
+ bio:['Крещён 24 октября 1882 года; восприемники — отставной титулярный советник Андрей Иванович Максимов и его дочь Мария.'],sr:[{t:'Казань, Георгиевская церковь, МК 1882, №73М'}]},
+{id:'pavel_a',n:'Павел Андреевич Максимов',sx:'m',b:'14.12.1858',d:'1925',dp:'Белебей',ln:'maksimov',ev:'doc',fa:'andrey',mo:'maria_p',oc:'секретарь Белебеевской земской управы',sp:[{id:'yulia'}],
+ bio:['Родной брат Николая Андреевича. Служил в Белебеевском земстве; по сведениям потомков — секретарь управы, ведал здравоохранением.',
+ 'Братья Павел и Николай — садоводы-любители, переписывались с И. В. Мичуриным. В 1906—1907 годах Мичурин приезжал к ним в Белебей и посадил деревья на усадьбах по улице Чапаева, 39 и 41. Голубая ель жива до сих пор и считается памятником природы.'],
+ ft:[{d:'1906—1907',t:'приезд И. В. Мичурина к братьям Максимовым'},{d:'Чапаева, 39 и 41',t:'дома братьев с мансардами, сохранились'}],
+ sr:[{t:'Древо Н. К. Максимова'},{t:'Сведения А. И. Сизова'},{t:'А. Петров. Экспедиция в Белебей, 2019'}]},
+{id:'yulia',n:'Юлия Петровна Максимова',sx:'f',ln:'married',ev:'family',maiden:'Сухачева',fa:'petr_suh',sp:[{id:'pavel_a'}],oc:'—',
+ bio:['Дочь Петра Владимировича Сухачева (1828—1902), надворного советника, учителя Стерлитамакского городского училища — коллеги Андрея Ивановича.'],sr:[{t:'Древо Н. К. Максимова'},{t:'Адрес-календарь Уфимской губ. 1873'}]},
+{id:'petr_suh',n:'Пётр Владимирович Сухачев',sx:'m',b:'1828',d:'1902',ln:'married',ev:'doc',off:true,oc:'надворный советник, учитель',teacher:true,
+ bio:['Учитель Стерлитамакского городского училища, непосредственный начальник Андрея Ивановича Максимова в 1873 году. Отец Юлии Петровны.'],sr:[{t:'Адрес-календарь Уфимской губ. 1873, с. 55'}]},
+{id:'vasiliy_a',n:'Василий Андреевич Максимов',sx:'m',b:'12.12.1862',ln:'maksimov',ev:'family',fa:'andrey',mo:'maria_p',oc:'—',bio:['Сын Андрея Ивановича.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'ivan_a',n:'Иван Андреевич Максимов',sx:'m',b:'30.01.1864',ln:'maksimov',ev:'doc',fa:'andrey',mo:'maria_p',oc:'обер-офицерский сын',
+ bio:['Поручитель на свадьбе сестры Прасковьи в Казани, 8 ноября 1881 года — в метрике назван «обер-офицерский сын».'],sr:[{t:'Казань, Георгиевская церковь, МК 1881, №65'}]},
+{id:'maria_a',n:'Мария Андреевна Максимова',sx:'f',b:'24.03.1866',ln:'maksimov',ev:'doc',fa:'andrey',mo:'maria_p',oc:'начальница женской прогимназии',teacher:true,
+ bio:['Продолжательница учительской линии: Казанская гимназия, в 1908 году — начальница женской прогимназии в Стерлитамаке, в 1925-м — учительница 6-й советской школы в Уфе.'],sr:[{t:'Казань, Георгиевская церковь, МК 1882, №73М'},{t:'Пенсионное дело М. А. Максимовой'}]},
+{id:'maria_ant',n:'Мария Антоновна Максимова',sx:'f',b:'01.04.1861',bp:'Казань',d:'1943',dp:'Кратово',ln:'sanin',ev:'doc',maiden:'Санина',fa:'anton_sanin',mo:'anna_zh',sp:[{id:'nikolay',d:'27.04.1880',p:'Казань'}],oc:'—',
+ bio:['Бабушка Татьяны Константиновны. Дочь казанского мещанина (купца) Антона Матвеевича Санина и Анны Николаевны Журавлёвой. Крещена 9 апреля 1861 года в Вознесенской церкви Казани.',
+ 'Венчана 27 апреля 1880 года в Георгиевской церкви с преподавателем Казанской учительской школы Николаем Андреевичем Максимовым. Последние годы жила в Кратове у детей; похоронена на Старом Раменском кладбище.'],
+ sr:[{t:'Метрика о рождении, 1861'},{t:'Казань, Георгиевская церковь, МК 1880, №22'},{t:'Семейный фотоархив'}]},
+{id:'anton_sanin',n:'Антон Матвеевич Санин',sx:'m',ln:'sanin',ev:'doc',off:true,oc:'казанский купец, мещанин',bio:['Отец Марии Антоновны. Купеческий род Саниных связан с Самарой; линия ждёт отдельного исследования.'],sr:[{t:'Казань, Георгиевская церковь, МК 1880, №22'}]},
+{id:'anna_zh',n:'Анна Николаевна Санина',sx:'f',ln:'sanin',ev:'family',off:true,maiden:'Журавлева',sp:[{id:'anton_sanin'}],oc:'—',bio:['Мать Марии Антоновны. В семье сохранялось предание о родстве с прп. Пафнутием Боровским.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'vladimir_n',n:'Владимир Николаевич Максимов',sx:'m',b:'09.09.1882',bp:'Казань',d:'17.12.1942',dp:'Кратово',ln:'maksimov',ev:'doc',fa:'nikolay',mo:'maria_ant',oc:'архитектор, церковный зодчий',sp:[{id:'anna_smirnova'}],
+ bio:['Дядя Татьяны Константиновны. Казанское художественное училище (1904), Петербургская Академия художеств (1912). Ещё студентом был приглашён А. В. Щусевым помощником по восстановлении храма св. Василия в Овруче.',
+ 'Участвовал в возведении Фёдоровского собора в Царском Селе, где самостоятельно устроил нижний «пещерный» храм прп. Серафима Саровского (освящён 27.11.1912 в присутствии царской семьи). По заказу императрицы построил церковь в Массандре под Ялтой (1916); возвёл комплексы казарм Конвоя и Сводного полка.',
+ 'После 1921 года жил в Кратове, отказался работать на новую власть, детей учил дома. Арестован 14 апреля 1932 года, 7 июля приговорён к 3 годам ИТЛ по делу Звездинского; лагерь под Кемью, досрочно освобождён 22 февраля 1933 года.'],
+ ft:[{d:'1912',t:'пещерный храм прп. Серафима Саровского, Царское Село'},{d:'1916',t:'храм в Массандре'},{d:'1925',t:'дом на две семьи в Кратове'},{d:'14.04.1932',t:'арест'},{d:'07.07.1932',t:'3 года ИТЛ'},{d:'22.02.1933',t:'досрочное освобождение'}],
+ wr:['Сайт семьи указывает дату смерти 16.11.1942; Википедия и база ПСТБИ — 17.12.1942.'],
+ sr:[{t:'ЦА ФСБ РФ. Д. Р-39811, т. 3'},{t:'База ПСТБИ «Новомученики и исповедники»'},{t:'А. Ф. Крашенинников. Новая юность. 1993. №2',u:'https://ru.wikipedia.org/wiki/Максимов,_Владимир_Николаевич'}]},
+{id:'anna_smirnova',n:'Анна Александровна Максимова',sx:'f',ln:'married',ev:'doc',maiden:'Смирнова',sp:[{id:'vladimir_n'}],oc:'домашняя учительница детей',teacher:true,
+ bio:['Супруга архитектора. В 1919 году в Сибири заболела сыпным тифом в тяжелейшей форме и, по семейному преданию, выжила после ночной молитвы мужа. Обучала детей дома.'],sr:[{t:'База ПСТБИ, воспоминания З. В. Максимовой'}]},
+{id:'irina_v',n:'Ирина Владимировна Смирнова',sx:'f',b:'14.06.1906',ln:'allied',ev:'doc',fa:'vladimir_n',mo:'anna_smirnova',maiden:'Максимова',oc:'—',
+ bio:['Занималась с дедом Николаем Андреевичем, ускоренно завершая гимназический курс. Ей принадлежит рассказ «Последний урок» о деде.'],sr:[{t:'Воспоминания Н. К. Смирновой'}]},
+{id:'elena_v',n:'Елена Владимировна Максимова',sx:'f',b:'28.07.1908',ln:'maksimov',ev:'doc',fa:'vladimir_n',mo:'anna_smirnova',oc:'—',bio:['Дочь архитектора В. Н. Максимова.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'arseniy',n:'Арсений Владимирович Максимов',sx:'m',b:'25.07.1912',ln:'maksimov',ev:'doc',fa:'vladimir_n',mo:'anna_smirnova',oc:'—',bio:['По семейному преданию, крёстным отцом мальчика стал император Николай II.'],sr:[{t:'База ПСТБИ'}]},
+{id:'zlata',n:'Злата Владимировна Максимова',sx:'f',b:'05.06.1918',bp:'Белебей',ln:'maksimov',ev:'doc',fa:'vladimir_n',mo:'anna_smirnova',oc:'—',
+ bio:['Родилась в Белебее 5 июня 1918 года, крещена 19-го в Никольском соборе — за два дня до крестин двоюродной сестры Милицы.'],sr:[{t:'НА РБ. Ф. И-294. Оп. 7. Д. 589, №54Ж'}]},
+{id:'konstantin',n:'Константин Николаевич Максимов',sx:'m',b:'17.07.1885',bp:'Казань',d:'1927',dp:'Белебей',ln:'maksimov',ev:'doc',fa:'nikolay',mo:'maria_ant',
+ oc:'штабс-капитан 103-го пехотного запасного полка',sp:[{id:'vera',d:'08.09.1917',p:'Белебей, Никольский собор'}],
+ bio:['Отец Татьяны Константиновны. В метрике о браке 8 сентября 1917 года — штабс-капитан 103-го пехотного запасного полка, православный, первым браком, 32 года.',
+ 'Умер рано, в 1927 году в Белебее, оставив троих детей. В воспоминаниях школьного музея назван «младшим офицером флота» — расхождение с документом.'],
+ wr:['Род войск: метрика — пехота; музейные воспоминания — флот.'],sr:[{t:'НА РБ. Ф. И-294. Оп. 7. Д. 588. Л. 182об—183, №29'}]},
+{id:'vera',n:'Вера Андреевна Максимова',sx:'f',b:'1893',bp:'Белебей',ln:'pechnikov',ev:'doc',maiden:'Печникова',fa:'pechnikov_a',sp:[{id:'konstantin',d:'08.09.1917',p:'Белебей, Никольский собор'}],oc:'—',
+ bio:['Мать Татьяны Константиновны. В метрике — «города Белебея гражданка девица Вера Андреева Печникова, православная, первым браком, 24 года».',
+ 'После смерти мужа в 1927 году растила троих детей. Сестра Надежда Андреевна стала восприемницей Милицы в 1918 году.'],sr:[{t:'НА РБ. Ф. И-294. Оп. 7. Д. 588, №29; Д. 589, №53Ж'}]},
+{id:'pechnikov_a',n:'Андрей Печников',sx:'m',ln:'pechnikov',ev:'family',off:true,oc:'белебеевский гражданин',
+ bio:['Отец Веры и Надежды Печниковых. Имя восстановлено по отчеству дочерей; линия Печниковых — ближайшая задача исследования.'],
+ wr:['Имя и сословие требуют подтверждения по метрикам Никольского собора и переписям 1920/1922 гг.'],sr:[{t:'НА РБ. Ф. И-294. Оп. 7'}]},
+{id:'nadezhda_p',n:'Надежда Андреевна Печникова',sx:'f',ln:'pechnikov',ev:'doc',off:true,fa:'pechnikov_a',oc:'—',bio:['Сестра Веры Андреевны; восприемница Милицы Константиновны при крещении 19 июня 1918 года.'],sr:[{t:'НА РБ. Ф. И-294. Оп. 7. Д. 589, №53Ж'}]},
+{id:'militsa',n:'Милица Константиновна Максимова',sx:'f',b:'17.06.1918',bp:'Белебей',ln:'maksimov',ev:'doc',fa:'konstantin',mo:'vera',oc:'—',
+ bio:['Старшая сестра Татьяны. Рождена 17 июня 1918 года, крещена 19-го в Никольском соборе Белебея. Восприемники: Владимир Николаевич Максимов и девица Надежда Андреевна Печникова.'],
+ wr:['Дальнейшая судьба не установлена.'],sr:[{t:'НА РБ. Ф. И-294. Оп. 7. Д. 589, №53Ж'}]},
+{id:'tatyana',n:'Татьяна Константиновна Максимова',sx:'f',b:'12.12.1919',bp:'Белебей',d:'24.08.1983',dp:'Белебей',ln:'maksimov',ev:'doc',fa:'konstantin',mo:'vera',
+ oc:'учитель истории, заслуженный учитель школы РСФСР',teacher:true,star:true,
+ bio:['Заслуженный учитель школы РСФСР, педагог-новатор, почётный гражданин Белебея. Всю трудовую жизнь — с 1942 по 1983 год — проработала в средней школе №1, в которой сама училась: школа занимает старое здание бывшей женской гимназии.',
+ 'В 1966 году предложила создать школьный музей и стала «старшим другом» ребят-следопытов. Собранные ими рассказы о судьбах людей до сих пор считаются лучшими экспонатами музея «Первая средняя»; в 2026 году музей отметил 60-летие.',
+ 'Её попечением у школы создан мемориал выпускникам, павшим в Великой Отечественной войне: монумент, символические могилы с землёй с мест гибели, берёзовая аллея. В личном архиве — «Записки пионервожатой» и переписка 1966—1980 годов.',
+ 'Детей не было. Её имя носит улица Белебея, а с 1984 года газета «Белебеевские известия» вручает литературную премию имени Т. К. Максимовой.'],
+ ft:[{d:'12.12.1919',t:'родилась в Белебее'},{d:'1941',t:'три курса истфака Башкирского пединститута'},{d:'1942—1983',t:'средняя школа №1 Белебея'},{d:'11.05.1963',t:'звание «Заслуженный учитель школы РСФСР»'},{d:'1966',t:'основание музея «Первая средняя»'},{d:'17.12.1981',t:'почётный гражданин Белебея, решение №25-420'},{d:'24.08.1983',t:'скончалась в Белебее'},{d:'1984',t:'учреждена премия её имени'}],
+ sr:[{t:'Указ Президиума Верховного Совета РСФСР от 11.05.1963',u:'https://petrovy.su/t/mh_i500219.html'},
+ {t:'Решение исполкома от 17.12.1981 №25-420',u:'https://petrovy.su/t/belebej/index.html'},
+ {t:'Гущина О. // Белебеевские известия. 1999. 7 дек.',u:'https://belebeycbs.ru/wp-content/uploads/2020/12/uchitelyami-slavitsya-nash-kraj.pdf'},
+ {t:'60-летие музея «Первая средняя», 2026',u:'https://reg-inet.ru/news/11603'},
+ {t:'Сведения краеведов школы №1',u:'https://forum.vgd.ru/2712/97596/340.htm'}]},
+{id:'alexey_k',n:'Алексей Константинович Максимов',sx:'m',b:'1920',bd:'после',bp:'Белебей',ln:'maksimov',ev:'family',fa:'konstantin',mo:'vera',oc:'—',
+ bio:['Младший брат Татьяны Константиновны. Краеведы Белебея полагали, что потомков у него нет; в семейной базе указан сын Сергей.'],
+ wr:['Расхождение: база даёт сына Сергея Алексеевича, краеведы считали ветвь бездетной.'],sr:[{t:'Древо Н. К. Максимова'},{t:'Форум ВГД'}]},
+{id:'sergey',n:'Сергей Алексеевич Максимов',sx:'m',ln:'maksimov',ev:'family',fa:'alexey_k',oc:'—',bio:['Указан в семейной базе как сын Алексея Константиновича.'],wr:['Сведения не подтверждены; ветвь спорная.'],sr:[{t:'Семейная база Петровых'}]},
+{id:'alexey_n',n:'Алексей Николаевич Максимов',sx:'m',b:'12.05.1888',bp:'Казань',d:'1914',dp:'Франция',ln:'maksimov',ev:'doc',fa:'nikolay',mo:'maria_ant',oc:'военный лётчик-испытатель',
+ bio:['Дядя Татьяны Константиновны. Офицер, лётчик-испытатель; погиб во Франции в 1914 году, до начала Первой мировой войны. Личное дело студента сохранилось в Петроградском политехническом институте.'],sr:[{t:'ЦГИА СПб. Ф. 478. Оп. 3. Д. 4039'}]},
+{id:'ekaterina',n:'Екатерина Николаевна Максимова',sx:'f',b:'10.12.1891',bp:'Казань',d:'1932',dp:'Кратово',ln:'maksimov',ev:'doc',fa:'nikolay',mo:'maria_ant',oc:'архитектор-конструктивист',sp:[{id:'sergey_sin'}],
+ bio:['Тётя Татьяны Константиновны, одна из первых российских женщин-архитекторов. Казанская гимназия, 2-я женская гимназия Оренбурга (1910), затем Высшие женские политехнические курсы в Петрограде.',
+ 'Участвовала в проектировании Казанского вокзала; как работнику Наркомата путей сообщения ей выделили участок в Кратове. Вместе с братом Владимиром спроектировала дом на две семьи (1925); в те годы была кормильцем семьи брата.',
+ 'Последняя её работа — фабрика-кухня в Самаре (1932), здание в плане в форме серпа и молота, памятник конструктивизма.'],
+ ft:[{d:'1910',t:'переезд в Петроград, политехнические курсы'},{d:'1925',t:'дом на две семьи в Кратове'},{d:'1932',t:'фабрика-кухня в Самаре'}],
+ sr:[{t:'НА РТ. Ф. 4. Оп. 169. Д. 22. Л. 482об—483'},{t:'ЦГИА СПб. Ф. 871. Оп. 1. Д. 454'},{t:'Российский архив искусств',u:'https://russianartarchive.net/ru/catalogue/person/PMNZF'}]},
+{id:'sergey_sin',n:'Сергей Николаевич Синицын',sx:'m',b:'1888',ln:'married',ev:'family',sp:[{id:'ekaterina'}],oc:'—',bio:['Супруг Екатерины Николаевны Максимовой.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'nikita',n:'Никита Константинович Максимов',sx:'m',b:'02.02.1922',bp:'Санкт-Петербург',d:'12.07.1995',dp:'Кратово',ln:'maksimov',ev:'doc',fa:'sergey_sin',mo:'ekaterina',oc:'составитель семейного древа',sp:[{id:'nina_maslova',d:'1946'}],
+ bio:['Двоюродный брат Татьяны Константиновны, автор генеалогического древа Максимовых, на котором держится значительная часть этой схемы. Кавалер ордена Красной Звезды. Похоронен в Раменском.'],
+ wr:['В базе записан сыном Екатерины Николаевны и Сергея Николаевича Синицына, но носит отчество Константинович — требует уточнения.'],
+ sr:[{t:'Генеалогическое древо Н. К. Максимова'},{t:'Сайт семейной истории Петровых',u:'https://petrovy.su/t/mh_i500146.html'}]},
+{id:'nina_maslova',n:'Нина Ильинична Максимова',sx:'f',b:'1925',d:'1988',ln:'married',ev:'family',maiden:'Маслова',sp:[{id:'nikita',d:'1946'}],oc:'—',bio:['Дочь Ильи и Антонины Павловны Масловых; супруга Никиты Константиновича с 1946 года.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'pavel_n',n:'Павел Никитич Максимов',sx:'m',b:'23.10.1947',ln:'maksimov',ev:'family',fa:'nikita',mo:'nina_maslova',oc:'—',bio:['Сын составителя древа.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'ekaterina_n',n:'Екатерина Никитична Максимова',sx:'f',b:'24.09.1951',ln:'maksimov',ev:'family',fa:'nikita',mo:'nina_maslova',oc:'—',bio:['Дочь составителя древа.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'serafima',n:'Серафима Николаевна Петрова',sx:'f',b:'17.07.1895',bp:'Казань',d:'16.02.1977',dp:'Красноярск',ln:'maksimov',ev:'doc',fa:'nikolay',mo:'maria_ant',maiden:'Максимова',oc:'учительница немецкого языка',teacher:true,
+ sp:[{id:'leonid',d:'1919—1923'},{id:'slovtsov',d:'20.06.1939',p:'Емельяновский р-н'}],
+ bio:['Тётя Татьяны Константиновны. Оренбургская 2-я женская гимназия (1906—1912), дополнительный 8-й класс в Златоусте, Высшие женские естественнонаучные курсы М. А. Лохвицкой-Скалон в Петрограде (1913—1917).',
+ 'В 1917—1920 годах вернулась в Белебей, где в 1924 году родился сын Владимир. Затем Крым, Кратово, Красноярский край, Душанбе, Улан-Удэ, Красноярск — всюду учительницей немецкого языка. В обе войны работала медсестрой и переводчиком.'],
+ ft:[{d:'1913—1917',t:'курсы Лохвицкой-Скалон, Петроград'},{d:'23.07.1924',t:'рождение сына Владимира в Белебее'},{d:'1938—1954',t:'учитель немецкого: Душанбе, Улан-Удэ, Красноярск'}],
+ sr:[{t:'ЦГИА СПб. Ф. 47. Оп. 1. Д. 620'},{t:'Трудовая книжка С. Н. Петровой'}]},
+{id:'leonid',n:'Леонид Владимирович Петров',sx:'m',b:'11.02.1902',d:'1940',dp:'Москва',ln:'petrov',ev:'doc',sp:[{id:'serafima',d:'1919—1923'}],oc:'письмоводитель, бухгалтер',
+ bio:['Юнкерское училище в Петербурге; по семейному рассказу, участвовал в обороне Зимнего дворца в октябре 1917 года. В 1924 году — письмоводитель в Белебее. В 1937 исключён из партии «за сокрытие сведений о социальном происхождении».'],
+ sr:[{t:'ЦГАМ. Ф. 2125. Оп. 1. Д. 1401—1402'},{t:'Актовая запись о рождении сына, ЗАГС Белебея, 1924'}]},
+{id:'slovtsov',n:'Пётр Иванович Словцов',sx:'m',ln:'petrov',ev:'doc',sp:[{id:'serafima',d:'20.06.1939',p:'Емельяновский р-н'}],oc:'—',bio:['Второй супруг Серафимы Николаевны; брак заключён 20 июня 1939 года.'],sr:[{t:'Свидетельство о браке'}]},
+{id:'vladimir_p',n:'Владимир Леонидович Петров',sx:'m',b:'23.07.1924',bp:'Белебей',ln:'petrov',ev:'doc',fa:'leonid',mo:'serafima',oc:'—',
+ bio:['Двоюродный брат Татьяны Константиновны, родился в Белебее. В актовой записи указан адрес семьи и возраст отца — 23 года.'],sr:[{t:'Актовая запись о рождении, ЗАГС Белебея, 23.07.1924'}]},
+{id:'boris_p',n:'Борис Леонидович Петров',sx:'m',b:'16.11.1927',bp:'Феодосия',d:'13.04.2000',dp:'Красноярск',ln:'petrov',ev:'doc',fa:'leonid',mo:'serafima',oc:'машинист',
+ bio:['Младший двоюродный брат Татьяны Константиновны; окончил железнодорожное училище в Душанбе, работал машинистом.'],sr:[{t:'Семейный архив Петровых'}]},
+{id:'vladimir_pav',n:'Владимир Павлович Максимов',sx:'m',ln:'maksimov',ev:'family',fa:'pavel_a',mo:'yulia',oc:'—',bio:['Сын Павла Андреевича; отец Маргариты, Людмилы и Владимира.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'margarita',n:'Маргарита Владимировна Максимова',sx:'f',b:'1911',d:'1935',ln:'maksimov',ev:'family',fa:'vladimir_pav',oc:'—',bio:['Умерла в 24 года.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'lyudmila',n:'Людмила Владимировна Татаринцева',sx:'f',b:'1913',ln:'allied',ev:'family',fa:'vladimir_pav',maiden:'Максимова',oc:'—',bio:['В замужестве Татаринцева.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'vladimir_vl',n:'Владимир Владимирович Максимов',sx:'m',b:'1916',d:'1983',ln:'maksimov',ev:'family',fa:'vladimir_pav',oc:'—',bio:['Умер в один год с Татьяной Константиновной.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'nikolay_pav',n:'Николай Павлович Максимов',sx:'m',ln:'maksimov',ev:'family',fa:'pavel_a',mo:'yulia',oc:'—',bio:['Сын Павла Андреевича.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'veronika_pav',n:'Вероника Павловна Максимова',sx:'f',ln:'maksimov',ev:'family',fa:'pavel_a',mo:'yulia',oc:'—',bio:['Дочь Павла Андреевича.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'maria_pav',n:'Мария Павловна Максимова',sx:'f',b:'1884—1893',d:'1966',dp:'Ростов-на-Дону',ln:'maksimov',ev:'family',fa:'pavel_a',mo:'yulia',oc:'—',
+ bio:['Жила в Белебее, после смерти мужа — в Кишинёве у сестры Ольги Орнатской; умерла в Ростове в 1966 году в возрасте 82 лет.'],sr:[{t:'Сведения А. И. Сизова'}]},
+{id:'boris_pav',n:'Борис Павлович Максимов',sx:'m',b:'1887',d:'1929',ln:'maksimov',ev:'doc',fa:'pavel_a',mo:'yulia',oc:'инженер-строитель',sp:[{id:'evdokia',d:'1912'}],
+ bio:['Инженер-строитель, окончил Казанский университет в 1908 году. Строил императорскую резиденцию в Байрам-Али, участвовал в возведении Султан-Бентской плотины на Мургабе; в 1913 году взял подряд на мост через Бию в Бийске.',
+ 'Мобилизован в 1914-м, в 1918-м — в армию Колчака вместе с Владимиром Николаевичем. После Гражданской войны направлен на строительство Чирчикской ГЭС, работал начальником ирригационного участка Ташводхоза. Скоропостижно скончался в 1929 году.'],
+ sr:[{t:'Древо Н. К. Максимова'},{t:'Сведения А. И. Сизова'}]},
+{id:'evdokia',n:'Евдокия Михайловна Максимова',sx:'f',b:'1888',bp:'Верный (Алма-Ата)',d:'1987',ln:'married',ev:'doc',maiden:'Игнатьева',sp:[{id:'boris_pav',d:'1912'}],oc:'секретарь Ташводхоза',
+ bio:['Дочь Михаила Семёновича и Полины Алексеевны Игнатьевых. После смерти мужа работала секретарём в Ташводхозе, растила двух дочерей.'],sr:[{t:'НА РБ. Ф. И-294. Оп. 7. Д. 589, №77Ж'}]},
+{id:'olga_pav',n:'Ольга Павловна Орнатская',sx:'f',b:'1890',d:'1967',ln:'allied',ev:'family',fa:'pavel_a',mo:'yulia',maiden:'Максимова',sp:[{id:'ornat'}],oc:'—',bio:['Жила в Кишинёве; у неё гостила овдовевшая сестра Мария.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'ornat',n:'Н. В. Орнатский',sx:'m',ln:'married',ev:'family',sp:[{id:'olga_pav'}],oc:'—',bio:['Супруг Ольги Павловны.'],sr:[{t:'Древо Н. К. Максимова'}]},
+{id:'iya',n:'Ия Борисовна Демихова',sx:'f',b:'1913',bp:'Бийск',d:'1982',ln:'allied',ev:'family',fa:'boris_pav',mo:'evdokia',maiden:'Максимова',oc:'—',bio:['Родилась в Бийске, куда отец взял подряд на строительство моста через Бию.'],sr:[{t:'Сведения А. И. Сизова'}]},
+{id:'veronika_b',n:'Вероника Борисовна Максимова',sx:'f',b:'01.08.1919',bp:'Белебей',ln:'maksimov',ev:'doc',fa:'boris_pav',mo:'evdokia',oc:'—',
+ bio:['В метрике Никольского собора Белебея — Виринея (Вероника), рождена 1 августа 1919 года, крещена 18-го.'],wr:['Древо даёт годы 1915—1918, метрика — рождение в августе 1919.'],sr:[{t:'НА РБ. Ф. И-294. Оп. 7. Д. 589, №77Ж'}]},
+{id:'tatiana_b',n:'Татьяна Борисовна Сизова',sx:'f',b:'1922',bp:'Ташкент',d:'1975',ln:'allied',ev:'doc',fa:'boris_pav',mo:'evdokia',maiden:'Максимова',sp:[{id:'ivan_sizov'}],oc:'—',
+ bio:['Тёзка Татьяны Константиновны по двоюродной линии; родилась в Ташкенте, где отец строил Чирчикскую ГЭС.'],sr:[{t:'Сведения А. И. Сизова'}]},
+{id:'ivan_sizov',n:'Иван Дмитриевич Сизов',sx:'m',ln:'married',ev:'family',sp:[{id:'tatiana_b'}],oc:'—',bio:['Супруг Татьяны Борисовны.'],sr:[{t:'Сведения А. И. Сизова'}]},
+{id:'natalia_siz',n:'Наталья Ивановна Шаркова',sx:'f',b:'02.07.1947',ln:'allied',ev:'family',fa:'ivan_sizov',mo:'tatiana_b',maiden:'Сизова',oc:'—',bio:['Дочь Татьяны Борисовны Сизовой.'],sr:[{t:'Сведения А. И. Сизова'}]},
+{id:'alexandr_siz',n:'Александр Иванович Сизов',sx:'m',b:'1951',ln:'allied',ev:'family',fa:'ivan_sizov',mo:'tatiana_b',oc:'доцент, к. т. н.',bio:['Хранитель сведений о ветви Бориса Павловича Максимова.'],sr:[{t:'Сведения А. И. Сизова'}]}
+];
+
+/* ==================================================================
+   2. ИНДЕКСЫ
+   ================================================================== */
+const BY=new Map(PEOPLE.map(p=>[p.id,p]));
+const CH=new Map();
+PEOPLE.forEach(p=>{[p.fa,p.mo].forEach(par=>{if(par&&BY.has(par)){if(!CH.has(par))CH.set(par,[]);CH.get(par).push(p);}});});
+const yr=s=>{if(!s)return null;const m=String(s).match(/\d{4}/);return m?+m[0]:null;};
+CH.forEach(a=>a.sort((x,y)=>(yr(x.b)||9999)-(yr(y.b)||9999)));
+const kidsAll=id=>(CH.get(id)||[]).filter(k=>!k.off);
+const GEN={};
+(function(){const walk=(id,g)=>{if(GEN[id]!==undefined)return;GEN[id]=g;(CH.get(id)||[]).forEach(c=>walk(c.id,g+1));};walk('maksim',0);
+ PEOPLE.forEach(p=>{if(GEN[p.id]===undefined){const k=(CH.get(p.id)||[])[0];GEN[p.id]=k&&GEN[k.id]!==undefined?GEN[k.id]-1:(p.sp&&GEN[p.sp[0].id]!==undefined?GEN[p.sp[0].id]:0);}});})();
+function ancestors(id){const out=[];let c=BY.get(id),g=0;
+  while(c&&g++<40){out.push(c.id);const nx=c.fa&&BY.has(c.fa)?c.fa:(c.mo&&BY.has(c.mo)?c.mo:null);c=nx?BY.get(nx):null;}return out;}
+const STAR='tatyana',PATH=ancestors(STAR);
+function descendants(id,acc){acc=acc||new Set();(CH.get(id)||[]).forEach(c=>{if(!acc.has(c.id)){acc.add(c.id);descendants(c.id,acc);}});return acc;}
+const TEACHERS=PEOPLE.filter(p=>p.teacher).map(p=>p.id);
+const lifeTxt=p=>{const b=p.b?(p.bd?p.bd+' ':'')+p.b:'',d=p.d?(p.dd?p.dd+' ':'')+p.d:'';
+  if(!b&&!d)return 'годы неизвестны';return (b||'?')+' — '+(d||(p.b?'…':'?'));};
+const shortLife=p=>{const b=yr(p.b),d=yr(p.d);if(!b&&!d)return '—';return (b||'?')+'–'+(d||'');};
+const colorOf=p=>LN[p.ln]?LN[p.ln].c:'#8E7BD6';
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ROMAN=['I','II','III','IV','V','VI','VII','VIII','IX'];
+
+/* ==================================================================
+   3. СОСТОЯНИЕ
+   ================================================================== */
+const DEF={view:'tree',theme:'archive',orient:'v',detail:'full',scale:1,gapX:36,gapY:104,depth:8,curve:'round',bus:.5,
+  stroke:1.8,radius:14,junctions:true,myears:true,glow:.6,grain:'high',anim:420,spouses:true,collateral:true,legendOn:true,
+  pathHL:true,grid:true,places:false,sound:true,k:.92,tx:0,ty:0,query:'',teacherHL:false,sortKey:'birth',sortDir:1};
+const S=Object.assign({},DEF);
+const DEFAULT_COLLAPSED=['yakov','petr_a','praskovya','pavel_a','vladimir_n','ekaterina','serafima','alexey_k'];
+S.collapsed=new Set(DEFAULT_COLLAPSED);
+S.lineFilter=new Set(Object.keys(LN));
+S.selected=null;
+const cur=new Map();          // {x,y,w,h} — полные прямоугольники, из них считаются якоря
+let LAY=null,nodeEls=new Map(),edgeEls=[],linkEls=[],labelEls=[],dotEls=[],raf=0,anim=null,viewTween=null;
+
+/* ==================================================================
+   4. ЗВУК / ТОСТЫ
+   ================================================================== */
+const Snd={ctx:null,
+  ensure(){if(!S.sound)return null;if(!this.ctx){try{this.ctx=new (window.AudioContext||window.webkitAudioContext)();}catch(e){return null;}}
+    if(this.ctx.state==='suspended')this.ctx.resume();return this.ctx;},
+  tick(f){const c=this.ensure();if(!c)return;const t=c.currentTime,o=c.createOscillator(),g=c.createGain(),bp=c.createBiquadFilter();
+    bp.type='bandpass';bp.frequency.value=f||1500;bp.Q.value=1.2;o.type='triangle';o.frequency.setValueAtTime(f||1500,t);
+    o.frequency.exponentialRampToValueAtTime((f||1500)*.55,t+.06);g.gain.setValueAtTime(.0001,t);
+    g.gain.exponentialRampToValueAtTime(.05,t+.006);g.gain.exponentialRampToValueAtTime(.0001,t+.11);
+    o.connect(bp);bp.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.13);},
+  chime(){const c=this.ensure();if(!c)return;const t=c.currentTime;[660,990].forEach((f,i)=>{const o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+i*.05);g.gain.exponentialRampToValueAtTime(.035,t+i*.05+.02);
+    g.gain.exponentialRampToValueAtTime(.0001,t+i*.05+.5);o.connect(g);g.connect(c.destination);o.start(t+i*.05);o.stop(t+i*.05+.55);});}};
+function toast(msg,kind){const el=document.createElement('div');el.className='toast'+(kind?' '+kind:'');el.textContent=msg;
+  $('#toasts').appendChild(el);setTimeout(()=>{el.style.transition='opacity .4s,transform .4s';el.style.opacity='0';el.style.transform='translateY(10px)';
+    setTimeout(()=>el.remove(),420);},2600);}
+
+/* ==================================================================
+   5. РАЗМЕТКА
+   ================================================================== */
+const meas=document.createElement('canvas').getContext('2d');
+function wrap(text,maxW,font,maxLines){meas.font=font;const words=String(text).split(' ');const lines=[];let line='',used=0;
+  for(let i=0;i<words.length;i++){const w=words[i],t=line?line+' '+w:w;
+    if(meas.measureText(t).width<=maxW||!line){line=t;used=i+1;}
+    else{lines.push(line);line=w;used=i+1;if(lines.length===maxLines-1)break;}}
+  if(line)lines.push(line);
+  if(lines.length>maxLines)lines.length=maxLines;
+  if(used<words.length){let last=lines[lines.length-1];
+    while(meas.measureText(last+'…').width>maxW&&last.length>2)last=last.slice(0,-1);
+    lines[lines.length-1]=last.replace(/[\s,]+$/,'')+'…';}
+  return lines;}
+const cardW=()=>Math.round(212*S.scale);
+const cardH=()=>Math.round((S.detail==='min'?48:S.detail==='life'?68:92)*S.scale);
+const badgeR=()=>Math.max(8,9.5*S.scale);
+const hasKids=id=>kidsAll(id).length>0;
+function kidList(p,rel){
+  if(S.collapsed.has(p.id))return [];
+  if(rel+1>=S.depth)return [];
+  let ks=kidsAll(p.id);
+  if(!S.collateral)ks=ks.filter(k=>PATH.indexOf(k.id)>=0);
+  return ks;}
+function buildLayout(){
+  const cw=cardW(),ch=cardH(),spGap=Math.round(16*S.scale),gx=S.gapX,gy=S.gapY,horiz=S.orient==='h';
+  const seen=new Set(),rootId=S.legendOn?'maksim':'ivan_v';
+  function unit(p,rel){
+    seen.add(p.id);
+    const sps=S.spouses?(p.sp||[]).map(s=>BY.get(s.id)).filter(x=>x&&!seen.has(x.id)&&!x.off):[];
+    sps.forEach(s=>seen.add(s.id));
+    const kids=kidList(p,rel).filter(k=>!seen.has(k.id)).map(k=>unit(k,rel+1));
+    const n=1+sps.length;
+    return {p,sps,kids,rel,blockCross:(horiz?ch:cw)*n+spGap*(n-1),sub:0,cross:0};
+  }
+  const root=unit(BY.get(rootId),0);
+  const crossUnit=horiz?ch:cw,depthStep=(horiz?cw:ch)+gy;
+  (function measure(u){u.kids.forEach(measure);
+    const total=u.kids.reduce((a,k)=>a+k.sub,0)+gx*Math.max(0,u.kids.length-1);
+    u.sub=Math.max(u.blockCross,total);})(root);
+  const rects=new Map(),units=[],links=[],edges=[],depthOf=new Map();
+  (function place(u,start){
+    u.cross=start+(u.sub-u.blockCross)/2;
+    const total=u.kids.reduce((a,k)=>a+k.sub,0)+gx*Math.max(0,u.kids.length-1);
+    let c=start+(u.sub-total)/2;
+    [u.p].concat(u.sps).forEach((m,i)=>{
+      const off=u.cross+i*(crossUnit+spGap);
+      rects.set(m.id,{x:horiz?u.rel*depthStep:off,y:horiz?off:u.rel*depthStep,w:cw,h:ch,main:i===0,owner:u.p.id});
+      depthOf.set(m.id,u.rel);});
+    units.push(u);
+    if(u.sps.length){const rec=(u.p.sp||[]).find(s=>s.id===u.sps[0].id);
+      links.push({a:u.p.id,b:u.sps[0].id,year:rec&&rec.d?rec.d:''});}
+    u.kids.forEach(k=>{edges.push({from:u.p.id,to:k.p.id,sp:u.sps.length?u.sps[0].id:null,siblings:u.kids.length});
+      place(k,c);c+=k.sub+gx;});
+  })(root,0);
+  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
+  rects.forEach(r=>{x0=Math.min(x0,r.x);y0=Math.min(y0,r.y);x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h);});
+  if(!rects.size){x0=y0=0;x1=y1=100;}
+  return {rects,units,links,edges,depthOf,bbox:{x0,y0,x1,y1},depthStep,cw,ch,horiz,spGap,gx,gy,rootGen:GEN[rootId]||0};
+}
+
+/* ---------- ГЕОМЕТРИЯ ЛИНИЙ ----------
+   Ствол всегда покидает пару через свободный зазор между карточками,
+   затем идёт в межпоколенный зазор; горизонтальная шина строго между рядами. */
+function trunkAnchor(p,sp){
+  const h=LAY.horiz;
+  if(sp){ // точка на линии брака — ровно посередине зазора между карточками
+    return h?{x:p.x+p.w/2,y:(p.y+p.h+sp.y)/2}
+            :{x:(p.x+p.w+sp.x)/2,y:p.y+p.h/2};
+  }
+  const off=hasKids(p.owner||'')?badgeR():0;
+  return h?{x:p.x+p.w+off,y:p.y+p.h/2}:{x:p.x+p.w/2,y:p.y+p.h+off};
+}
+function childAnchor(c){return LAY.horiz?{x:c.x,y:c.y+c.h/2}:{x:c.x+c.w/2,y:c.y};}
+function routeEdge(p,sp,c,siblings){
+  const A=trunkAnchor(p,sp),B=childAnchor(c),h=LAY.horiz;
+  const gap=h?(c.x-(p.x+p.w)):(c.y-(p.y+p.h));
+  const safeGap=Math.max(10,gap);
+  const release=h?{x:Math.max(A.x+4,p.x+p.w+clamp(safeGap*.22,8,22)),y:A.y}
+                 :{x:A.x,y:Math.max(A.y+4,p.y+p.h+clamp(safeGap*.22,8,22))};
+  const busCoord=h?p.x+p.w+safeGap*S.bus:p.y+p.h+safeGap*S.bus;
+  const bus=h?clamp(busCoord,release.x+4,c.x-8):clamp(busCoord,release.y+4,c.y-8);
+  const trunk=h?`M${A.x},${A.y} H${release.x}`:`M${A.x},${A.y} V${release.y}`;
+  if(S.curve==='bezier'){
+    if(h){const dx=B.x-release.x;return trunk+` C${release.x+dx*.55},${release.y} ${B.x-dx*.55},${B.y} ${B.x},${B.y}`;}
+    const dy=B.y-release.y;return trunk+` C${release.x},${release.y+dy*.55} ${B.x},${B.y-dy*.55} ${B.x},${B.y}`;
+  }
+  const dx=h?Math.abs(B.y-release.y):Math.abs(B.x-release.x);
+  const span=h?Math.min(Math.abs(bus-release.x),Math.abs(B.x-bus)):Math.min(Math.abs(bus-release.y),Math.abs(B.y-bus));
+  const r=S.curve==='ortho'?0:Math.max(0,Math.min(S.radius,dx/2,span));
+  if(h){
+    const sg=Math.sign(B.y-release.y)||1;
+    if(r<0.5||dx<1)return `M${A.x},${A.y} H${bus} V${B.y} H${B.x}`;
+    return `M${A.x},${A.y} H${bus-r} Q${bus},${release.y} ${bus},${release.y+sg*r} V${B.y-sg*r} Q${bus},${B.y} ${bus+r},${B.y} H${B.x}`;
+  }
+  const sg=Math.sign(B.x-release.x)||1;
+  if(r<0.5||dx<1)return `M${A.x},${A.y} V${bus} H${B.x} V${B.y}`;
+  return `M${A.x},${A.y} V${bus-r} Q${release.x},${bus} ${release.x+sg*r},${bus} H${B.x-sg*r} Q${B.x},${bus} ${B.x},${bus+r} V${B.y}`;
+}
+function junctionPoint(p,sp){
+  const A=trunkAnchor(p,sp),h=LAY.horiz;
+  return h?{x:p.x+p.w+Math.max(10,LAY.gy)*S.bus,y:A.y}:{x:A.x,y:p.y+p.h+Math.max(10,LAY.gy)*S.bus};
+}
+function marriageGeom(a,b){
+  const h=LAY.horiz;
+  if(h){const x=a.x+a.w/2;return {d:`M${x},${a.y+a.h} V${b.y}`,lx:x+8,ly:(a.y+a.h+b.y)/2+3};}
+  const y=a.y+a.h/2;return {d:`M${a.x+a.w},${y} H${b.x}`,lx:(a.x+a.w+b.x)/2,ly:a.y+a.h+15};
+}
+function nodeInner(p,w,h,id){
+  const s=S.scale,pad=Math.round(15*s),fsN=+(15*s).toFixed(1),fsY=+(11*s).toFixed(1),fsO=+(10.5*s).toFixed(1);
+  const lines=wrap(p.n,w-pad-12,`600 ${fsN}px "Cormorant Garamond",Georgia,serif`,2);
+  let out=`<rect class="card" x="0" y="0" width="${w}" height="${h}" rx="${10*s}"/>`+
+          `<rect x="0" y="0" width="${4.5*s}" height="${h}" rx="${2.2*s}" fill="${colorOf(p)}"/>`+
+          `<rect class="ring" x="${-4*s}" y="${-4*s}" width="${w+8*s}" height="${h+8*s}" rx="${13*s}" stroke-width="${1.4*s}"/>`;
+  const top=S.detail==='min'?(h/2-(lines.length-1)*fsN*.57+fsN*.34):20*s;
+  lines.forEach((t,i)=>{out+=`<text class="nm" x="${pad}" y="${(top+i*fsN*1.14).toFixed(1)}" font-size="${fsN}">${esc(t)}</text>`;});
+  if(S.detail!=='min'){
+    const yrs=shortLife(p)+(S.places&&p.bp?' · '+p.bp:'');
+    out+=`<text class="yr" x="${pad}" y="${(h-(S.detail==='full'?31:14)*s).toFixed(1)}" font-size="${fsY}">${esc(yrs)}</text>`;}
+  if(S.detail==='full'){
+    const oc=wrap(p.oc==='—'?(p.ln==='legend'?'предание':'—'):p.oc,w-pad-12,`${fsO}px "Manrope",system-ui,sans-serif`,1)[0]||'';
+    out+=`<text class="oc" x="${pad}" y="${(h-13*s).toFixed(1)}" font-size="${fsO}">${esc(oc)}</text>`;}
+  if(p.star)out+=`<circle class="seal" cx="${w-17*s}" cy="${17*s}" r="${9.5*s}"/><text class="sealt" x="${w-17*s}" y="${21*s}" font-size="${11*s}">★</text>`;
+  if(hasKids(id)){
+    const open=LAY?kidList(p,LAY.depthOf.get(id)||0).length>0:false;
+    const bx=LAY&&LAY.horiz?w:w/2,by=LAY&&LAY.horiz?h/2:h,R=badgeR();
+    const label=open?'−':'+'+descendants(id).size;
+    out+=`<g class="badge" data-act="toggle" transform="translate(${bx},${by})"><circle r="${R}" stroke-width="1.2"/>`+
+         `<text y="${3.6*s}" font-size="${(open?12:9.5)*s}">${esc(label)}</text></g>`;}
+  return out;}
+
+/* ==================================================================
+   6. РЕНДЕР
+   ================================================================== */
+const chart=$('#chart');
+chart.innerHTML=`<defs>
+  <filter id="cardShadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".30"/></filter>
+  <filter id="glowF" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+  <pattern id="gridP" width="46" height="46" patternUnits="userSpaceOnUse"><path class="gridpath" d="M46 0H0V46" stroke-width="1"/></pattern>
+</defs>
+<rect id="gridRect" x="0" y="0" width="100%" height="100%" fill="url(#gridP)" opacity=".55"/>
+<g id="viewport"><g id="gens"></g><g id="edges"></g><g id="links"></g><g id="dots"></g><g id="nodes"></g><g id="labels"></g><g id="fx"></g></g>`;
+const VP=$('#viewport'),GN=$('#gens'),EN=$('#edges'),LK=$('#links'),DT=$('#dots'),NN=$('#nodes'),LB=$('#labels'),FX=$('#fx');
+const svgEl=n=>document.createElementNS('http://www.w3.org/2000/svg',n);
+function render(animate){
+  LAY=buildLayout();
+  const keep=new Set();
+  LAY.rects.forEach((r,id)=>{
+    keep.add(id);const p=BY.get(id);let g=nodeEls.get(id);
+    if(!g){g=svgEl('g');g.dataset.id=id;g.dataset.enter='1';NN.appendChild(g);nodeEls.set(id,g);
+      cur.set(id,{x:r.x,y:r.y,w:r.w,h:r.h});
+      g.style.animationDelay=Math.min(600,(LAY.depthOf.get(id)||0)*55)+'ms';
+      setTimeout(()=>{delete g.dataset.enter;g.classList.remove('enter');},760);}
+    const sig=[r.w,r.h,S.detail,S.places,kidList(p,LAY.depthOf.get(id)||0).length>0,S.collapsed.has(id)].join('|');
+    if(g.dataset.sig!==sig){g.innerHTML=nodeInner(p,r.w,r.h,id);g.dataset.sig=sig;}
+    const c=cur.get(id);if(c){c.w=r.w;c.h=r.h;}
+  });
+  nodeEls.forEach((g,id)=>{if(!keep.has(id)){g.remove();nodeEls.delete(id);cur.delete(id);}});
+  EN.innerHTML='';LK.innerHTML='';DT.innerHTML='';LB.innerHTML='';
+  edgeEls=[];linkEls=[];labelEls=[];dotEls=[];
+  LAY.edges.forEach(e=>{const el=svgEl('path');el.setAttribute('class','edge');EN.appendChild(el);edgeEls.push({el,e});});
+  LAY.links.forEach(l=>{const el=svgEl('path');el.setAttribute('class','mlink');LK.appendChild(el);linkEls.push({el,l});
+    if(l.year&&S.myears){const t=svgEl('text');t.setAttribute('class','myear');
+      t.textContent=(l.year.match(/\d{4}/)||[l.year])[0];LB.appendChild(t);labelEls.push({el:t,l});}});
+  if(S.junctions)LAY.units.forEach(u=>{if(u.kids.length>1){const c=svgEl('circle');c.setAttribute('class','junction');c.setAttribute('r',Math.max(2,S.stroke+0.6));
+    DT.appendChild(c);dotEls.push({el:c,u});}});
+  GN.innerHTML='';
+  if(S.grid){const b=LAY.bbox;
+    for(let d=0;d<S.depth;d++){
+      const pos=d*LAY.depthStep,t=svgEl('text');t.setAttribute('class','genlab');
+      t.textContent=ROMAN[LAY.rootGen+d]||(LAY.rootGen+d+1);
+      if(LAY.horiz){t.setAttribute('x',pos+LAY.cw/2-6);t.setAttribute('y',b.y0-28);}
+      else{t.setAttribute('x',b.x0-48);t.setAttribute('y',pos+LAY.ch/2+5);}
+      GN.appendChild(t);
+      const ln=svgEl('line');ln.setAttribute('class','genline');
+      if(LAY.horiz){ln.setAttribute('x1',pos-16);ln.setAttribute('x2',pos-16);ln.setAttribute('y1',b.y0-18);ln.setAttribute('y2',b.y1+18);}
+      else{ln.setAttribute('x1',b.x0-26);ln.setAttribute('x2',b.x1+26);ln.setAttribute('y1',pos-20);ln.setAttribute('y2',pos-20);}
+      GN.appendChild(ln);}}
+  $('#gridRect').style.display=S.grid?'':'none';
+  applyClasses();
+  const from=new Map();LAY.rects.forEach((r,id)=>{const c=cur.get(id);from.set(id,c?{x:c.x,y:c.y}:{x:r.x,y:r.y});});
+  anim={from,to:LAY.rects,t0:performance.now(),dur:(animate===false||reduced)?0:S.anim};
+  loop();drawMini();
+}
+function applyClasses(){
+  const q=S.query.trim().toLowerCase(),selPath=S.selected?ancestors(S.selected):[];
+  nodeEls.forEach((g,id)=>{
+    const p=BY.get(id);let cls='node';
+    if(p.ev==='legend')cls+=' legend';else if(p.ev==='family')cls+=' family';
+    if(p.star)cls+=' star';
+    if(g.dataset.enter==='1')cls+=' enter';
+    if(S.selected===id)cls+=' sel';
+    const hit=q&&(p.n.toLowerCase().includes(q)||(p.oc||'').toLowerCase().includes(q)||(p.bp||'').toLowerCase().includes(q)||String(p.b||'').includes(q));
+    if(q)cls+=hit?' match':' dim';
+    if(S.teacherHL)cls+=p.teacher?' match':' dim';
+    g.setAttribute('class',cls);
+    const ring=g.querySelector('.ring');
+    if(ring){const glow=(p.star||S.selected===id)?S.glow:0;ring.style.opacity=String(glow*.9);
+      ring.setAttribute('filter',glow>0?'url(#glowF)':'');}
+  });
+  edgeEls.forEach(o=>{const e=o.e;let c='edge';
+    if(S.pathHL&&PATH.indexOf(e.from)>=0&&PATH.indexOf(e.to)>=0)c+=' hl';
+    if(S.selected&&selPath.indexOf(e.from)>=0&&selPath.indexOf(e.to)>=0)c+=' focus';
+    o.el.setAttribute('class',c);
+    o.el.setAttribute('stroke-width',String(c.indexOf('hl')>=0||c.indexOf('focus')>=0?S.stroke+1.1:S.stroke));});
+  dotEls.forEach(o=>{const on=S.pathHL&&PATH.indexOf(o.u.p.id)>=0;
+    o.el.setAttribute('class','junction'+(on?' hl':''));});
+}
+function applyPositions(){
+  if(!LAY)return;
+  nodeEls.forEach((g,id)=>{const r=cur.get(id);if(r)g.setAttribute('transform',`translate(${r.x.toFixed(2)},${r.y.toFixed(2)})`);});
+  edgeEls.forEach(o=>{const p=cur.get(o.e.from),c=cur.get(o.e.to),sp=o.e.sp?cur.get(o.e.sp):null;
+    if(!p||!c){o.el.setAttribute('d','');return;}
+    o.el.setAttribute('d',routeEdge(p,sp,c,o.e.siblings));});
+  linkEls.forEach(o=>{const a=cur.get(o.l.a),b=cur.get(o.l.b);if(!a||!b){o.el.setAttribute('d','');return;}
+    o.el.setAttribute('d',marriageGeom(a,b).d);});
+  labelEls.forEach(o=>{const a=cur.get(o.l.a),b=cur.get(o.l.b);if(!a||!b)return;const g=marriageGeom(a,b);
+    o.el.setAttribute('x',g.lx.toFixed(1));o.el.setAttribute('y',g.ly.toFixed(1));
+    o.el.setAttribute('text-anchor',LAY.horiz?'start':'middle');});
+  dotEls.forEach(o=>{const p=cur.get(o.u.p.id),sp=o.u.sps.length?cur.get(o.u.sps[0].id):null;if(!p)return;
+    const j=junctionPoint(p,sp);o.el.setAttribute('cx',j.x.toFixed(1));o.el.setAttribute('cy',j.y.toFixed(1));});
+  VP.setAttribute('transform',`translate(${S.tx.toFixed(2)},${S.ty.toFixed(2)}) scale(${S.k.toFixed(4)})`);
+  $('#zoomVal').textContent=Math.round(S.k*100)+'%';
+  miniViewport();
+}
+function loop(){if(!raf)raf=requestAnimationFrame(frame);}
+function frame(now){
+  raf=0;let busy=false;
+  if(anim){const t=anim.dur<=0?1:Math.min(1,(now-anim.t0)/anim.dur),e=1-Math.pow(1-t,3);
+    anim.to.forEach((r,id)=>{const f=anim.from.get(id)||r;cur.set(id,{x:f.x+(r.x-f.x)*e,y:f.y+(r.y-f.y)*e,w:r.w,h:r.h});});
+    if(t<1)busy=true;else anim=null;}
+  if(viewTween){const t=viewTween.dur<=0?1:Math.min(1,(now-viewTween.t0)/viewTween.dur),e=1-Math.pow(1-t,3);
+    S.tx=viewTween.f.tx+(viewTween.t.tx-viewTween.f.tx)*e;S.ty=viewTween.f.ty+(viewTween.t.ty-viewTween.f.ty)*e;
+    S.k=viewTween.f.k+(viewTween.t.k-viewTween.f.k)*e;
+    if(t<1)busy=true;else viewTween=null;}
+  applyPositions();
+  if(busy)loop();
+}
+function setView(tx,ty,k,animate){
+  const t={tx,ty,k:clamp(k,.12,2.6)};
+  if(animate===false||reduced){S.tx=t.tx;S.ty=t.ty;S.k=t.k;viewTween=null;applyPositions();return;}
+  viewTween={f:{tx:S.tx,ty:S.ty,k:S.k},t,t0:performance.now(),dur:Math.max(220,S.anim)};loop();}
+function fit(animate){if(!LAY)return;const b=LAY.bbox,W=chart.clientWidth||900,H=chart.clientHeight||600,pad=80;
+  const k=clamp(Math.min((W-pad*2)/Math.max(1,b.x1-b.x0),(H-pad*2)/Math.max(1,b.y1-b.y0)),.12,1.5);
+  setView(W/2-(b.x0+b.x1)/2*k,H/2-(b.y0+b.y1)/2*k,k,animate);}
+function centerOn(id,k,anchorY){const r=LAY&&LAY.rects.get(id);if(!r)return false;
+  const W=chart.clientWidth||900,H=chart.clientHeight||600,kk=k||Math.max(S.k,.85);
+  setView(W/2-(r.x+r.w/2)*kk,H*(anchorY||.5)-(r.y+r.h/2)*kk,kk,true);return true;}
+function pulse(id){const r=cur.get(id);if(!r)return;const c=svgEl('rect');
+  c.setAttribute('class','pulse');c.setAttribute('x',r.x-6);c.setAttribute('y',r.y-6);
+  c.setAttribute('width',r.w+12);c.setAttribute('height',r.h+12);c.setAttribute('rx',14);c.setAttribute('stroke-width',2);
+  FX.appendChild(c);const t0=performance.now();
+  (function step(t){const p=Math.min(1,(t-t0)/700);c.style.opacity=String(1-p);c.setAttribute('stroke-width',String(2+p*8));
+    if(p<1)requestAnimationFrame(step);else c.remove();})(t0);}
+
+/* ==================================================================
+   7. МИНИКАРТА
+   ================================================================== */
+const mini=$('#mini');let miniMap=null;
+function drawMini(){if(!LAY)return;const b=LAY.bbox,pad=30,W=196,H=132;
+  const sc=Math.min((W-12)/Math.max(1,b.x1-b.x0+pad*2),(H-12)/Math.max(1,b.y1-b.y0+pad*2));
+  const ox=6-(b.x0-pad)*sc,oy=6-(b.y0-pad)*sc;miniMap={sc,ox,oy};
+  let s='';LAY.rects.forEach((r,id)=>{const p=BY.get(id);
+    s+=`<rect x="${(r.x*sc+ox).toFixed(1)}" y="${(r.y*sc+oy).toFixed(1)}" width="${Math.max(2,r.w*sc).toFixed(1)}" height="${Math.max(1.6,r.h*sc).toFixed(1)}" rx="1" fill="${colorOf(p)}" opacity="${p.star?1:.62}"/>`;});
+  s+='<rect id="miniVP" stroke-width="1.4" rx="2"/>';mini.innerHTML=s;miniViewport();}
+function miniViewport(){if(!miniMap)return;const el=mini.querySelector('#miniVP');if(!el)return;
+  const W=chart.clientWidth||900,H=chart.clientHeight||600,{sc,ox,oy}=miniMap;
+  el.setAttribute('x',((-S.tx/S.k)*sc+ox).toFixed(1));el.setAttribute('y',((-S.ty/S.k)*sc+oy).toFixed(1));
+  el.setAttribute('width',Math.max(3,(W/S.k)*sc).toFixed(1));el.setAttribute('height',Math.max(3,(H/S.k)*sc).toFixed(1));}
+$('#minimap').addEventListener('pointerdown',e=>{
+  e.preventDefault();
+  const move=ev=>{if(!miniMap)return;const r=$('#minimap').getBoundingClientRect();
+    const px=(ev.clientX-r.left)/r.width*196,py=(ev.clientY-r.top)/r.height*132;
+    S.tx=(chart.clientWidth||900)/2-((px-miniMap.ox)/miniMap.sc)*S.k;
+    S.ty=(chart.clientHeight||600)/2-((py-miniMap.oy)/miniMap.sc)*S.k;viewTween=null;applyPositions();};
+  move(e);const up=()=>{window.removeEventListener('pointermove',move);window.removeEventListener('pointerup',up);};
+  window.addEventListener('pointermove',move);window.addEventListener('pointerup',up);});
+
+/* ==================================================================
+   8. ВЗАИМОДЕЙСТВИЕ
+   ================================================================== */
+const ptrs=new Map();let panning=false,moved=false,last=null,pinch=null;
+chart.addEventListener('pointerdown',e=>{
+  chart.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===1){panning=true;moved=false;last={x:e.clientX,y:e.clientY};chart.classList.add('grabbing');}
+  if(ptrs.size===2){const a=Array.from(ptrs.values());pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1,k:S.k};panning=false;}
+  $('#hint').classList.add('hide');});
+chart.addEventListener('pointermove',e=>{
+  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(ptrs.size===2&&pinch){const a=Array.from(ptrs.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y)||1;
+    const r=chart.getBoundingClientRect();zoomAt((a[0].x+a[1].x)/2-r.left,(a[0].y+a[1].y)/2-r.top,(pinch.k*d/pinch.d)/S.k);moved=true;return;}
+  if(panning&&last){const dx=e.clientX-last.x,dy=e.clientY-last.y;
+    if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
+    S.tx+=dx;S.ty+=dy;last={x:e.clientX,y:e.clientY};viewTween=null;applyPositions();}});
+function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;if(!ptrs.size){panning=false;chart.classList.remove('grabbing');last=null;}}
+chart.addEventListener('pointerup',e=>{
+  const wasMoved=moved;endPtr(e);if(wasMoved)return;
+  const g=e.target.closest?e.target.closest('.node'):null;if(!g)return;
+  if(e.target.closest('[data-act="toggle"]')){toggleBranch(g.dataset.id);return;}
+  selectPerson(g.dataset.id,true);});
+chart.addEventListener('pointercancel',endPtr);
+chart.addEventListener('wheel',e=>{e.preventDefault();const r=chart.getBoundingClientRect();
+  zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.0016));$('#hint').classList.add('hide');},{passive:false});
+function zoomAt(cx,cy,f){const k=clamp(S.k*f,.12,2.6),r=k/S.k;
+  S.tx=cx-(cx-S.tx)*r;S.ty=cy-(cy-S.ty)*r;S.k=k;viewTween=null;applyPositions();}
+function toggleBranch(id){
+  const rel=LAY&&LAY.depthOf.has(id)?LAY.depthOf.get(id):0;
+  const open=kidList(BY.get(id),rel).length>0;
+  if(open){S.collapsed.add(id);}
+  else{S.collapsed.delete(id);if(rel+2>S.depth){S.depth=Math.min(8,rel+2);syncUI();}}
+  Snd.tick(open?900:1300);render(true);}
+
+/* ==================================================================
+   9. ДОСЬЕ
+   ================================================================== */
+function kinship(id){
+  if(id===STAR)return 'центральный персонаж схемы';
+  const p=BY.get(id);
+  const chain=a=>{const m=new Map();let c=BY.get(a),d=0,g=0;while(c&&g++<40){m.set(c.id,d++);const n=c.fa||c.mo;c=n?BY.get(n):null;}return m;};
+  const A=chain(id),B=chain(STAR);let lca=null;
+  A.forEach((d,k)=>{if(B.has(k)&&(lca===null||d+B.get(k)<A.get(lca)+B.get(lca)))lca=k;});
+  if(lca===null&&p.sp&&p.sp.length){const rel=kinship(p.sp[0].id);
+    return rel==='центральный персонаж схемы'?'супруг(а) центральной персоны':'по браку: '+rel;}
+  if(lca===null)return 'родство не установлено';
+  const d1=A.get(lca),d2=B.get(lca),m=p.sx==='m';
+  if(d1===0)return d2===1?(m?'отец':'мать'):d2===2?(m?'дед':'бабушка'):d2===3?(m?'прадед':'прабабушка'):'предок в '+d2+' поколении';
+  if(d2===0)return 'прямой потомок';
+  if(d1===1&&d2===1)return m?'брат':'сестра';
+  if(d1===1&&d2===2)return m?'дядя (брат отца)':'тётя (сестра отца)';
+  if(d1===2&&d2===1)return m?'племянник':'племянница';
+  if(d1===2&&d2===2)return m?'двоюродный брат':'двоюродная сестра';
+  if(d1===2&&d2===3)return m?'двоюродный дядя':'двоюродная тётя';
+  if(d1===3&&d2===2)return m?'двоюродный племянник':'двоюродная племянница';
+  if(d1===3&&d2===3)return m?'троюродный брат':'троюродная сестра';
+  return 'родня по линии «'+(BY.get(lca)?BY.get(lca).n:'—')+'»';}
+const relBtn=(id,cap)=>{const p=BY.get(id);return p?`<button data-goto="${id}"><span>${esc(cap)}</span>${esc(p.n)}</button>`:'';};
+function selectPerson(id,center){
+  const p=BY.get(id);if(!p)return;
+  S.selected=id;Snd.tick(1700);
+  $('#dMono').textContent=p.n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
+  $('#dMono').style.background=`linear-gradient(140deg,${colorOf(p)},color-mix(in srgb,${colorOf(p)} 45%, #D93A2B))`;
+  $('#dName').textContent=p.n;
+  $('#dLife').textContent=lifeTxt(p)+(p.bp?' · '+p.bp:'')+(p.dp?' → '+p.dp:'');
+  let tags=`<span class="tag line" style="background:${colorOf(p)}">${LN[p.ln].n}</span><span class="tag">${esc(kinship(id))}</span>`+
+    `<span class="tag">поколение ${(GEN[id]||0)+1}</span>`;
+  if(p.ev==='legend')tags+='<span class="tag warn">предание</span>';
+  if(p.ev==='family')tags+='<span class="tag warn">без документа</span>';
+  if(p.teacher)tags+='<span class="tag" style="border-color:var(--green);color:var(--green)">педагог</span>';
+  $('#dTags').innerHTML=tags;
+  let h='';
+  if(p.oc&&p.oc!=='—')h+=`<div class="dsec"><h4>Занятие</h4><p><strong>${esc(p.oc)}</strong>${p.maiden?' · в девичестве '+esc(p.maiden):''}</p></div>`;
+  h+='<div class="dsec"><h4>Биография</h4>'+(p.bio||[]).map(t=>`<p>${esc(t)}</p>`).join('')+'</div>';
+  if(p.ft&&p.ft.length)h+='<div class="dsec"><h4>Хроника</h4><ul class="facts">'+p.ft.map(f=>`<li><b>${esc(f.d)}</b><span>${esc(f.t)}</span></li>`).join('')+'</ul></div>';
+  if(p.wr&&p.wr.length)h+='<div class="dsec"><div class="warnbox"><b>Требует проверки</b>'+p.wr.map(esc).join('<br>')+'</div></div>';
+  let rel='';
+  if(p.fa)rel+=relBtn(p.fa,'отец');if(p.mo)rel+=relBtn(p.mo,'мать');
+  (p.sp||[]).forEach(s=>rel+=relBtn(s.id,'супруг(а)'+(s.d?' · '+s.d:'')));
+  (CH.get(id)||[]).forEach(k=>rel+=relBtn(k.id,'ребёнок'));
+  PEOPLE.filter(x=>x.id!==id&&((p.fa&&x.fa===p.fa)||(p.mo&&x.mo===p.mo))).slice(0,8).forEach(s=>rel+=relBtn(s.id,'брат/сестра'));
+  if(rel)h+='<div class="dsec"><h4>Связи</h4><div class="rel">'+rel+'</div></div>';
+  const anc=ancestors(id).slice(1,7);
+  if(anc.length)h+='<div class="dsec"><h4>Восходящая линия</h4><p style="font-size:12px">'+anc.map(a=>esc(BY.get(a).n)).join(' ← ')+'</p></div>';
+  if(p.sr&&p.sr.length)h+='<div class="dsec"><h4>Источники</h4><ul class="srcs">'+p.sr.map(s=>
+    `<li>${s.u?`<a href="${s.u}" target="_blank" rel="noopener">${esc(s.t)}</a>`:esc(s.t)}</li>`).join('')+'</ul></div>';
+  $('#dBody').innerHTML=h;$('#dBody').scrollTop=0;$('#drawer').classList.add('on');
+  $$('#regBody tr').forEach(tr=>tr.classList.toggle('sel',tr.dataset.id===id));
+  applyClasses();if(S.view==='time')drawTimeline();
+  if(center&&S.view==='tree'&&centerOn(id,Math.max(S.k,.85)))pulse(id);
+}
+$('#dClose').addEventListener('click',()=>{$('#drawer').classList.remove('on');S.selected=null;applyClasses();
+  $$('#regBody tr').forEach(t=>t.classList.remove('sel'));if(S.view==='time')drawTimeline();});
+$('#dBody').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(!b)return;
+  const id=b.dataset.goto,p=BY.get(id);
+  if(p.off){selectPerson(id,false);toast('Персона вне схемы: линия вступившего рода');return;}
+  gotoPerson(id);});
+$('#dCenter').addEventListener('click',()=>{if(S.selected)gotoPerson(S.selected);});
+$('#dCopy').addEventListener('click',()=>{const p=BY.get(S.selected);if(!p)return;
+  const txt=[p.n,lifeTxt(p)+(p.bp?' · '+p.bp:'')+(p.dp?' → '+p.dp:''),p.oc&&p.oc!=='—'?p.oc:'',kinship(p.id),
+    ...(p.bio||[]),'Источники: '+(p.sr||[]).map(s=>s.t).join('; ')].filter(Boolean).join('\n');
+  if(navigator.clipboard)navigator.clipboard.writeText(txt).then(()=>toast('Справка скопирована','ok'),()=>toast('Буфер обмена недоступен','bad'));
+  else toast('Буфер обмена недоступен','bad');});
+
+/* ==================================================================
+   10. ХРОНОЛОГИЯ
+   ================================================================== */
+function drawTimeline(){
+  const rows=PEOPLE.filter(p=>yr(p.b)||yr(p.d)).sort((a,b)=>(yr(a.b)||yr(a.d)||0)-(yr(b.b)||yr(b.d)||0));
+  const q=S.query.trim().toLowerCase(),px=Math.max(1.6,3.1*S.scale),y0=1700,y1=2005;
+  const W=(y1-y0)*px+60,rowH=30,H=rows.length*rowH+16,X=y=>(y-y0)*px+24;
+  const narrow=window.innerWidth<980?148:236;
+  const axis=$('#tlAxisSvg');axis.setAttribute('width',W);
+  let a='';for(let y=1700;y<=2000;y+=25)a+=`<line class="tl-tick" x1="${X(y)}" y1="22" x2="${X(y)}" y2="38"/><text class="tl-ticklabel" x="${X(y)+4}" y="16">${y}</text>`;
+  a+=`<text class="tl-eralab" x="${X(1917)+4}" y="33">1917</text><text class="tl-eralab" x="${X(1941)+4}" y="33">1941</text>`;
+  axis.innerHTML=a;
+  const nm=$('#tlNamesSvg');nm.setAttribute('height',H);nm.setAttribute('width',narrow);
+  const maxChars=narrow<200?17:26;
+  let n='';rows.forEach((p,i)=>{const y=i*rowH+8,hit=q&&p.n.toLowerCase().includes(q);
+    n+=`<g data-tl="${p.id}" style="cursor:pointer">`+
+      (S.selected===p.id?`<rect class="tl-rowsel" x="0" y="${y-6}" width="${narrow}" height="${rowH-2}"/>`:'')+
+      `<circle cx="14" cy="${y+9}" r="4" fill="${colorOf(p)}"/>`+
+      `<text class="tl-name${hit?' hit':''}" x="26" y="${y+8}">${esc(p.n.length>maxChars?p.n.slice(0,maxChars-1)+'…':p.n)}</text>`+
+      `<text class="tl-years" x="26" y="${y+20}">${esc(shortLife(p))}</text></g>`;});
+  nm.innerHTML=n;
+  const sv=$('#tlSvg');sv.setAttribute('width',W);sv.setAttribute('height',H);
+  let s='';for(let y=1700;y<=2000;y+=25)s+=`<line class="tl-grid" x1="${X(y)}" y1="0" x2="${X(y)}" y2="${H}"/>`;
+  s+=`<line class="tl-era" x1="${X(1917)}" y1="0" x2="${X(1917)}" y2="${H}"/><line class="tl-era" x1="${X(1941)}" y1="0" x2="${X(1941)}" y2="${H}"/>`;
+  rows.forEach((p,i)=>{const y=i*rowH+8,b=yr(p.b),d=yr(p.d);
+    const x1=X(b||d),x2=X(d||Math.min(y1,(b||d)+70)),w=Math.max(6,x2-x1),dim=q&&!p.n.toLowerCase().includes(q);
+    s+=`<g data-tl="${p.id}" style="cursor:pointer" opacity="${dim?.25:1}">`+
+      `<rect x="${x1}" y="${y}" width="${w}" height="15" rx="7" fill="${colorOf(p)}" opacity="${p.ev==='doc'?.92:.5}"${p.ev!=='doc'?` stroke="${colorOf(p)}" stroke-dasharray="4 3"`:''}/>`+
+      (p.star?`<circle cx="${x1-9}" cy="${y+7.5}" r="5" fill="${colorOf(p)}"/>`:'')+
+      `<text class="tl-occ" x="${x2+8}" y="${y+12}">${esc(p.oc&&p.oc!=='—'?p.oc:'')}</text></g>`;});
+  sv.innerHTML=s;
+  const body=$('#tlBody');
+  body.onscroll=function(){$('#tlNames').scrollTop=this.scrollTop;$('#tlAxis').scrollLeft=this.scrollLeft;};
+  const click=e=>{const g=e.target.closest('[data-tl]');if(g)selectPerson(g.dataset.tl,false);};
+  sv.onclick=click;nm.onclick=click;
+}
+
+/* ==================================================================
+   11. РЕЕСТР
+   ================================================================== */
+function drawFilters(){
+  const box=$('#regFilters');box.innerHTML='';
+  Object.keys(LN).forEach(k=>{const b=document.createElement('button');b.className='chip';b.setAttribute('aria-pressed',String(S.lineFilter.has(k)));
+    b.innerHTML=`<i style="background:${LN[k].c}"></i>${LN[k].n}`;
+    b.onclick=()=>{if(S.lineFilter.has(k))S.lineFilter.delete(k);else S.lineFilter.add(k);drawFilters();drawRegistry();Snd.tick(1200);};
+    box.appendChild(b);});
+  const info=document.createElement('span');info.className='note';info.style.marginLeft='auto';info.textContent='Клик по строке — досье персоны';
+  box.appendChild(info);}
+function drawRegistry(){
+  const q=S.query.trim().toLowerCase();
+  const rows=PEOPLE.filter(p=>S.lineFilter.has(p.ln)).filter(p=>!q||p.n.toLowerCase().includes(q)||(p.oc||'').toLowerCase().includes(q)||
+    (p.bp||'').toLowerCase().includes(q)||(p.dp||'').toLowerCase().includes(q)||String(p.b||'').includes(q));
+  const k=S.sortKey,dir=S.sortDir;
+  rows.sort((a,b)=>{
+    if(k==='name')return a.n.localeCompare(b.n,'ru')*dir;
+    if(k==='place')return (a.bp||'я').localeCompare(b.bp||'я','ru')*dir;
+    if(k==='occ')return (a.oc||'').localeCompare(b.oc||'','ru')*dir;
+    if(k==='gen')return ((GEN[a.id]||0)-(GEN[b.id]||0))*dir;
+    return ((yr(a.b)||9999)-(yr(b.b)||9999))*dir;});
+  const tb=$('#regBody');
+  tb.innerHTML=rows.map(p=>`<tr data-id="${p.id}" class="${S.selected===p.id?'sel':''}">
+    <td class="nm"><span class="dot" style="background:${colorOf(p)}"></span>${esc(p.n)}${p.star?' ★':''}</td>
+    <td class="yr">${esc(lifeTxt(p))}</td><td>${esc([p.bp,p.dp].filter(Boolean).join(' → ')||'—')}</td>
+    <td>${esc(p.oc&&p.oc!=='—'?p.oc:'—')}${p.ev!=='doc'?' <span style="color:var(--wax)">·</span>':''}</td>
+    <td>${(GEN[p.id]||0)+1}</td></tr>`).join('');
+  $('#regEmpty').style.display=rows.length?'none':'block';
+  tb.onclick=e=>{const tr=e.target.closest('tr');if(tr)selectPerson(tr.dataset.id,false);};}
+$$('thead th').forEach(th=>th.addEventListener('click',()=>{
+  const k=th.dataset.sort;if(S.sortKey===k)S.sortDir*=-1;else{S.sortKey=k;S.sortDir=1;}
+  $$('thead th .ar').forEach(a=>a.textContent='↕');th.querySelector('.ar').textContent=S.sortDir>0?'↑':'↓';
+  drawRegistry();Snd.tick(1300);}));
+
+/* ==================================================================
+   12. ПОИСК / РЕЖИМЫ
+   ================================================================== */
+function matches(q){return PEOPLE.filter(p=>p.n.toLowerCase().includes(q)||(p.oc||'').toLowerCase().includes(q)||
+  (p.bp||'').toLowerCase().includes(q)||(p.dp||'').toLowerCase().includes(q)||String(p.b||'').includes(q));}
+function searchUpdate(){
+  const q=S.query.trim().toLowerCase(),hits=q?matches(q):[];
+  $('#qcnt').textContent=q?String(hits.length):'';
+  const box=$('#results');
+  if(q&&hits.length){box.classList.add('on');
+    box.innerHTML=hits.slice(0,8).map(p=>`<button data-hit="${p.id}"><b>${esc(p.n)}</b> <span>${esc(shortLife(p))} · ${esc(p.bp||p.oc||'')}</span></button>`).join('');}
+  else box.classList.remove('on');
+  applyClasses();if(S.view==='reg')drawRegistry();if(S.view==='time')drawTimeline();
+  return hits;}
+$('#q').addEventListener('input',e=>{S.query=e.target.value;searchUpdate();});
+$('#q').addEventListener('keydown',e=>{
+  if(e.key==='Enter'){const h=searchUpdate();if(h[0])gotoPerson(h[0].id);e.preventDefault();}
+  if(e.key==='Escape'){e.target.value='';S.query='';searchUpdate();e.target.blur();}});
+$('#results').addEventListener('click',e=>{const b=e.target.closest('[data-hit]');if(b)gotoPerson(b.dataset.hit);});
+document.addEventListener('click',e=>{if(!e.target.closest('.search'))$('#results').classList.remove('on');});
+function gotoPerson(id){
+  $('#results').classList.remove('on');
+  const p=BY.get(id);if(!p)return;
+  if(p.off){selectPerson(id,false);toast('Персона вне схемы — показана в досье');return;}
+  ancestors(id).forEach(a=>S.collapsed.delete(a));
+  if(!S.collateral&&PATH.indexOf(id)<0)S.collateral=true;
+  if((GEN[id]||0)+1>S.depth)S.depth=Math.min(8,(GEN[id]||0)+1);
+  syncUI();
+  if(S.view!=='tree')switchView('tree');
+  render(true);
+  setTimeout(()=>{selectPerson(id,true);},70);}
+function switchView(v){
+  S.view=v;Snd.tick(900);
+  $$('.tab').forEach(t=>t.setAttribute('aria-selected',String(t.dataset.view===v)));
+  $('#vTree').classList.toggle('on',v==='tree');$('#vTime').classList.toggle('on',v==='time');$('#vReg').classList.toggle('on',v==='reg');
+  if(v==='time')drawTimeline();
+  if(v==='reg'){drawFilters();drawRegistry();}
+  if(v==='tree'){applyPositions();drawMini();}}
+$$('.tab').forEach(t=>t.addEventListener('click',()=>switchView(t.dataset.view)));
+
+/* ==================================================================
+   13. КОНТРОЛЫ
+   ================================================================== */
+function syncUI(){
+  $('#cScale').value=S.scale;$('#vScale').textContent=S.scale.toFixed(2)+'×';
+  $('#cGapX').value=S.gapX;$('#vGapX').textContent=S.gapX;
+  $('#cGapY').value=S.gapY;$('#vGapY').textContent=S.gapY;
+  $('#cDepth').value=S.depth;$('#vDepth').textContent=S.depth;
+  $('#cBus').value=Math.round(S.bus*100);$('#vBus').textContent=Math.round(S.bus*100)+'%';
+  $('#cStroke').value=S.stroke;$('#vStroke').textContent=S.stroke.toFixed(1);
+  $('#cRadius').value=S.radius;$('#vRadius').textContent=S.radius;
+  $('#cGlow').value=S.glow;$('#vGlow').textContent=S.glow.toFixed(2);
+  $('#cAnim').value=S.anim;$('#vAnim').textContent=S.anim+' мс';
+  $('#cDetail').value=S.detail;$('#cCurve').value=S.curve;$('#cGrain').value=S.grain;
+  $$('#segOrient button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.orient)));
+  $$('#segTheme button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===S.theme)));
+  const sw={swSpouses:'spouses',swCollateral:'collateral',swLegend:'legendOn',swPath:'pathHL',swGrid:'grid',swPlaces:'places',swJunctions:'junctions',swYears:'myears'};
+  Object.keys(sw).forEach(id=>$('#'+id).setAttribute('aria-pressed',String(S[sw[id]])));
+  document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.grain=S.grain;
+  $('#soundBtn').classList.toggle('on',S.sound);$('#soundBtn').setAttribute('aria-pressed',String(S.sound));
+  $('#soundIcon').innerHTML=S.sound?'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a9 9 0 010 12"/>'
+    :'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/>';}
+const relayout=a=>{render(a!==false);if(S.view==='time')drawTimeline();};
+function bindRange(id,key,label,fmt,after){
+  $('#'+id).addEventListener('input',e=>{
+    S[key]=parseFloat(e.target.value);
+    if(label)$('#'+label).textContent=fmt(S[key]);
+    if(after)after();else relayout();});}
+bindRange('cScale','scale','vScale',v=>v.toFixed(2)+'×');
+bindRange('cGapX','gapX','vGapX',v=>v);
+bindRange('cGapY','gapY','vGapY',v=>v);
+bindRange('cDepth','depth','vDepth',v=>v);
+bindRange('cBus','bus','vBus',v=>Math.round(v*100)+'%',()=>{render(false);});
+bindRange('cStroke','stroke','vStroke',v=>v.toFixed(1),()=>{applyClasses();applyPositions();});
+bindRange('cRadius','radius','vRadius',v=>v,()=>{render(false);});
+bindRange('cGlow','glow','vGlow',v=>v.toFixed(2),()=>applyClasses());
+bindRange('cAnim','anim','vAnim',v=>v+' мс',()=>{});
+$('#cBus').addEventListener('input',e=>{S.bus=parseFloat(e.target.value)/100;$('#vBus').textContent=Math.round(S.bus*100)+'%';render(false);});
+$('#cDetail').addEventListener('change',e=>{S.detail=e.target.value;relayout();});
+$('#cCurve').addEventListener('change',e=>{S.curve=e.target.value;render(false);Snd.tick(1150);});
+$('#cGrain').addEventListener('change',e=>{S.grain=e.target.value;document.documentElement.dataset.grain=S.grain;});
+$$('#segOrient button').forEach(b=>b.addEventListener('click',()=>{S.orient=b.dataset.v;syncUI();relayout();setTimeout(()=>fit(true),50);Snd.tick(1000);}));
+$$('#segTheme button').forEach(b=>b.addEventListener('click',()=>{S.theme=b.dataset.v;syncUI();Snd.tick(760);
+  drawMini();if(S.view==='time')drawTimeline();toast('Палитра: '+b.textContent);}));
+const SW={swSpouses:'spouses',swCollateral:'collateral',swLegend:'legendOn',swPath:'pathHL',swGrid:'grid',swPlaces:'places',swJunctions:'junctions',swYears:'myears'};
+Object.keys(SW).forEach(id=>$('#'+id).addEventListener('click',()=>{
+  const k=SW[id];S[k]=!S[k];syncUI();Snd.tick(S[k]?1400:900);
+  if(k==='pathHL'){applyClasses();}
+  else if(k==='junctions'||k==='myears'||k==='grid'){render(false);}
+  else relayout();}));
+$('#soundBtn').addEventListener('click',()=>{S.sound=!S.sound;syncUI();if(S.sound){Snd.ensure();Snd.chime();}
+  toast(S.sound?'Звук интерфейса включён':'Звук выключен');});
+$('#hIn').addEventListener('click',()=>zoomAt(chart.clientWidth/2,chart.clientHeight/2,1.2));
+$('#hOut').addEventListener('click',()=>zoomAt(chart.clientWidth/2,chart.clientHeight/2,1/1.2));
+$('#hFit').addEventListener('click',()=>{fit(true);Snd.tick(1000);});
+$('#hStar').addEventListener('click',focusStar);
+$('#hOrient').addEventListener('click',()=>{S.orient=S.orient==='v'?'h':'v';syncUI();relayout();setTimeout(()=>fit(true),50);});
+function focusStar(){
+  ancestors(STAR).forEach(a=>S.collapsed.delete(a));
+  S.collateral=true;S.depth=8;syncUI();
+  if(S.view!=='tree')switchView('tree');
+  render(true);
+  setTimeout(()=>{centerOn(STAR,Math.max(.9,S.k),.6);selectPerson(STAR,false);pulse(STAR);Snd.chime();},80);}
+$('#bExpand').addEventListener('click',()=>{S.collapsed.clear();S.depth=8;syncUI();relayout();setTimeout(()=>fit(true),60);toast('Все ветви развёрнуты');});
+$('#bCollapse').addEventListener('click',()=>{
+  S.collapsed=new Set(PEOPLE.filter(p=>hasKids(p.id)&&(GEN[p.id]||0)>=3&&PATH.indexOf(p.id)<0).map(p=>p.id));
+  relayout();setTimeout(()=>fit(true),60);toast('Боковые ветви свёрнуты');});
+$('#bRandom').addEventListener('click',()=>{const pool=PEOPLE.filter(p=>!p.off),p=pool[Math.floor(Math.random()*pool.length)];
+  gotoPerson(p.id);toast('Случайная персона: '+p.n);});
+$('#bReset').addEventListener('click',()=>{
+  Object.assign(S,DEF);S.collapsed=new Set(DEFAULT_COLLAPSED);S.lineFilter=new Set(Object.keys(LN));
+  S.selected=null;S.teacherHL=false;S.query='';$('#q').value='';
+  $('#drawer').classList.remove('on');syncUI();searchUpdate();drawFilters();drawRegistry();render(true);
+  setTimeout(()=>centerOn(STAR,.92,.62),90);Snd.chime();toast('Настройки сброшены','ok');});
+$$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
+  const p=b.dataset.preset;
+  if(p==='line'){S.collateral=false;S.collapsed.clear();S.depth=8;S.teacherHL=false;syncUI();relayout();setTimeout(()=>fit(true),60);
+    toast('Прямая линия: 7 поколений к Татьяне Константиновне');}
+  if(p==='all'){S.collateral=true;S.collapsed.clear();S.depth=8;S.teacherHL=false;syncUI();relayout();setTimeout(()=>fit(true),60);
+    toast('Показаны все ветви рода');}
+  if(p==='teachers'){S.teacherHL=!S.teacherHL;S.collapsed.clear();S.collateral=true;S.depth=8;syncUI();relayout();applyClasses();
+    toast(S.teacherHL?'Учительская династия: '+TEACHERS.length+' педагогов с 1839 года':'Подсветка педагогов снята');}
+  if(p==='star')focusStar();}));
+$('#srcBtn').addEventListener('click',()=>{$('#srcModal').showModal();Snd.tick(800);});
+$('#helpBtn').addEventListener('click',()=>{$('#helpModal').showModal();Snd.tick(800);});
+$$('[data-close]').forEach(b=>b.addEventListener('click',()=>b.closest('dialog').close()));
+$$('dialog').forEach(d=>d.addEventListener('click',e=>{if(e.target===d)d.close();}));
+window.addEventListener('keydown',e=>{
+  if(e.target.tagName==='INPUT'||e.target.tagName==='SELECT'){if(e.key==='Escape')e.target.blur();return;}
+  const k=e.key.toLowerCase();
+  if(k==='/'){e.preventDefault();$('#q').focus();}
+  if(k==='f')fit(true);
+  if(k==='t')focusStar();
+  if(k==='r'){S.orient=S.orient==='v'?'h':'v';syncUI();relayout();setTimeout(()=>fit(true),50);}
+  if(k==='e'){S.collapsed.clear();S.depth=8;syncUI();relayout();setTimeout(()=>fit(true),60);}
+  if(k==='+'||k==='=')zoomAt(chart.clientWidth/2,chart.clientHeight/2,1.2);
+  if(k==='-')zoomAt(chart.clientWidth/2,chart.clientHeight/2,1/1.2);
+  if(k==='escape'){$('#drawer').classList.remove('on');S.selected=null;applyClasses();}
+  if(k==='1')switchView('tree');if(k==='2')switchView('time');if(k==='3')switchView('reg');
+  if(['arrowleft','arrowright','arrowup','arrowdown'].indexOf(k)>=0){e.preventDefault();const d=60;
+    if(k==='arrowleft')S.tx+=d;if(k==='arrowright')S.tx-=d;if(k==='arrowup')S.ty+=d;if(k==='arrowdown')S.ty-=d;
+    viewTween=null;applyPositions();}});
+let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>{applyPositions();drawMini();if(S.view==='time')drawTimeline();},140);});
+
+/* ==================================================================
+   14. ЭКСПОРТ (из ustalенной геометрии, линии пересчитываются тем же роутером)
+   ================================================================== */
+function themeVals(){const cs=getComputedStyle(document.documentElement),g=n=>cs.getPropertyValue(n).trim();
+  return {card:g('--card'),cardEdge:g('--cardEdge'),cardInk:g('--cardInk'),cardInk2:g('--cardInk2'),edge:g('--edge2'),
+    grid:g('--grid'),text:g('--text'),text2:g('--text2'),text3:g('--text3'),gold:g('--gold'),wax:g('--wax'),
+    blue:g('--blue'),field:g('--field'),field2:g('--field2')};}
+function exportSVG(){
+  const T=themeVals(),R=LAY.rects,b=LAY.bbox,pad=70,headH=112,footH=96;
+  const contentW=b.x1-b.x0+pad*2+80,contentH=b.y1-b.y0+pad*2;
+  const W=Math.max(980,Math.ceil(contentW)),H=Math.ceil(contentH+headH+footH);
+  const ox=pad+50-b.x0+(W-contentW)/2,oy=pad+headH-b.y0;
+  let edges='',links='',labels='',dots='',nodes='',gens='';
+  LAY.edges.forEach(e=>{const p=R.get(e.from),c=R.get(e.to),sp=e.sp?R.get(e.sp):null;if(!p||!c)return;
+    const hl=S.pathHL&&PATH.indexOf(e.from)>=0&&PATH.indexOf(e.to)>=0;
+    const fo=S.selected&&ancestors(S.selected).indexOf(e.from)>=0&&ancestors(S.selected).indexOf(e.to)>=0;
+    edges+=`<path class="edge${hl?' hl':''}${fo?' focus':''}" stroke-width="${hl||fo?S.stroke+1.1:S.stroke}" d="${routeEdge(p,sp,c,e.siblings)}"/>`;});
+  LAY.links.forEach(l=>{const a=R.get(l.a),bb=R.get(l.b);if(!a||!bb)return;const g=marriageGeom(a,bb);
+    links+=`<path class="mlink" d="${g.d}"/>`;
+    if(l.year&&S.myears)labels+=`<text class="myear" x="${g.lx}" y="${g.ly}" text-anchor="${LAY.horiz?'start':'middle'}">${esc((l.year.match(/\d{4}/)||[l.year])[0])}</text>`;});
+  if(S.junctions)LAY.units.forEach(u=>{if(u.kids.length>1){const p=R.get(u.p.id),sp=u.sps.length?R.get(u.sps[0].id):null;if(!p)return;
+    const j=junctionPoint(p,sp),hl=S.pathHL&&PATH.indexOf(u.p.id)>=0;
+    dots+=`<circle class="junction${hl?' hl':''}" cx="${j.x}" cy="${j.y}" r="${Math.max(2,S.stroke+.6)}"/>`;}});
+  const q=S.query.trim().toLowerCase();
+  LAY.rects.forEach((r,id)=>{const p=BY.get(id);
+    let cls='node'+(p.ev==='legend'?' legend':p.ev==='family'?' family':'')+(p.star?' star':'')+(S.selected===id?' sel':'');
+    const hit=q&&(p.n.toLowerCase().includes(q)||(p.oc||'').toLowerCase().includes(q));
+    if(q)cls+=hit?' match':' dim';
+    if(S.teacherHL)cls+=p.teacher?' match':' dim';
+    nodes+=`<g class="${cls}" transform="translate(${r.x},${r.y})">${nodeInner(p,r.w,r.h,id)}</g>`;});
+  if(S.grid)GN.querySelectorAll('text').forEach(t=>{gens+=`<text class="genlab" x="${t.getAttribute('x')}" y="${t.getAttribute('y')}">${esc(t.textContent)}</text>`;});
+  const css=`
+  .card{fill:${T.card};stroke:${T.cardEdge};stroke-width:1}
+  .node.family .card{stroke-dasharray:5 3;stroke:${T.gold}}
+  .node.legend .card{stroke-dasharray:4 4;stroke:${T.wax}}
+  .node.star .card{stroke:${T.gold};stroke-width:2.4}
+  .node.sel .card{stroke:${T.blue};stroke-width:2.6}
+  .node.match .card{stroke:#E0479E;stroke-width:2.4}
+  .node.dim{opacity:.24}
+  .nm{fill:${T.cardInk};font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
+  .yr{fill:${T.cardInk2};font-family:ui-monospace,Menlo,Consolas,monospace}
+  .oc{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;opacity:.92}
+  .badge circle{fill:${T.card};stroke:${T.cardEdge}}
+  .badge text{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;font-weight:700;text-anchor:middle}
+  .ring{fill:none;stroke:${T.gold};opacity:${S.glow*.55}}
+  .seal{fill:${T.wax}}.sealt{fill:#FFE9C9;font-family:"Manrope",sans-serif;font-weight:700;text-anchor:middle}
+  .edge{fill:none;stroke:${T.edge};stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+  .edge.hl{stroke:${T.gold};opacity:1}.edge.focus{stroke:${T.blue};opacity:1}
+  .junction{fill:${T.edge}}.junction.hl{fill:${T.gold}}
+  .mlink{stroke:${T.wax};stroke-width:1.8;fill:none;opacity:.85;stroke-linecap:round}
+  .myear{fill:${T.text3};font-family:ui-monospace,Menlo,Consolas,monospace;font-size:9.5px}
+  .genlab{fill:${T.text3};font-family:Georgia,serif;font-size:15px;opacity:.6}
+  .ttl{fill:${T.text};font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700}
+  .sub{fill:${T.text3};font-family:"Manrope",system-ui,sans-serif;font-size:12px}
+  .lg{fill:${T.text2};font-family:"Manrope",system-ui,sans-serif;font-size:11px}`;
+  let leg='',lx=pad,ly=H-52;
+  Object.keys(LN).forEach(k=>{const w=Math.max(112,LN[k].n.length*7.4+40);
+    if(lx+w>W-pad){lx=pad;ly+=20;}
+    leg+=`<rect x="${lx}" y="${ly-9}" width="11" height="11" rx="3" fill="${LN[k].c}"/><text class="lg" x="${lx+17}" y="${ly}">${esc(LN[k].n)}</text>`;
+    lx+=w;});
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+<defs><linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.field}"/><stop offset="1" stop-color="${T.field2}"/></linearGradient></defs>
+<style>${css}</style>
+<rect width="${W}" height="${H}" fill="url(#bgG)"/>
+<rect x="18" y="18" width="${W-36}" height="${H-36}" fill="none" stroke="${T.gold}" stroke-opacity=".35"/>
+<text class="ttl" x="${pad}" y="62">Род Максимовых · Белебей</text>
+<text class="sub" x="${pad}" y="84">${S.collateral?'Все ветви':'Прямая линия'} · поколений: ${S.depth} · персон на схеме: ${LAY.rects.size} · палитра «${S.theme==='archive'?'Архив':S.theme==='parchment'?'Пергамент':'Ночь'}»</text>
+<text class="sub" x="${pad}" y="102">★ Татьяна Константиновна Максимова (12.12.1919 — 24.08.1983), заслуженный учитель школы РСФСР, почётный гражданин Белебея</text>
+<g transform="translate(${ox},${oy})">${gens}${edges}${links}${dots}${nodes}${labels}</g>
+${leg}
+<text class="sub" x="${pad}" y="${H-20}">Пунктир — предание или сведения без документа. Источники: НА РБ ф. И-294; НА РТ ф. 4; ЦГИА СПб; древо Н. К. Максимова; petrovy.su</text>
+</svg>`;}
+function download(name,data,type){const blob=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'});
+  const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.appendChild(a);a.click();
+  setTimeout(()=>{URL.revokeObjectURL(url);a.remove();},1500);}
+$('#bSvg').addEventListener('click',()=>{try{download('maksimovy-belebey.svg',exportSVG(),'image/svg+xml;charset=utf-8');
+  Snd.chime();toast('SVG сохранён в текущем виде','ok');}catch(e){toast('Не удалось собрать SVG','bad');}});
+$('#bPng').addEventListener('click',()=>{
+  let svg;try{svg=exportSVG();}catch(e){toast('Ошибка экспорта','bad');return;}
+  const url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'})),img=new Image();
+  img.onload=()=>{try{
+      const sc=2,c=document.createElement('canvas');
+      c.width=Math.min(9000,img.width*sc);c.height=Math.min(9000,img.height*sc);
+      const ctx=c.getContext('2d');ctx.fillStyle=themeVals().field;ctx.fillRect(0,0,c.width,c.height);
+      ctx.drawImage(img,0,0,c.width,c.height);
+      c.toBlob(b=>{if(b){download('maksimovy-belebey@2x.png',b);Snd.chime();toast('PNG 2× сохранён','ok');}
+        else{download('maksimovy-belebey.svg',svg,'image/svg+xml');toast('PNG недоступен — сохранён SVG','bad');}},'image/png');
+    }catch(err){download('maksimovy-belebey.svg',svg,'image/svg+xml');toast('PNG недоступен — сохранён SVG','bad');}
+    URL.revokeObjectURL(url);};
+  img.onerror=()=>{URL.revokeObjectURL(url);download('maksimovy-belebey.svg',svg,'image/svg+xml');toast('PNG недоступен — сохранён SVG','bad');};
+  img.src=url;});
+$('#bGed').addEventListener('click',()=>{
+  const fams=new Map();
+  PEOPLE.forEach(p=>{if(!p.fa&&!p.mo)return;const key=[p.fa||'',p.mo||''].join('|');
+    if(!fams.has(key))fams.set(key,{h:p.fa,w:p.mo,c:[]});fams.get(key).c.push(p.id);});
+  const famIds=new Map();let i=1;fams.forEach((f,k)=>famIds.set(k,'F'+(i++)));
+  const idIdx=new Map(PEOPLE.map((p,ix)=>[p.id,'I'+(ix+1)]));
+  let out='0 HEAD\n1 SOUR Rod Maksimovyh Belebey\n1 GEDC\n2 VERS 5.5.1\n2 FORM LINEAGE-LINKED\n1 CHAR UTF-8\n';
+  PEOPLE.forEach((p,ix)=>{
+    out+=`0 @I${ix+1}@ INDI\n1 NAME ${p.n.replace(/ /g,' /')}\n1 SEX ${p.sx==='m'?'M':'F'}\n`;
+    if(p.b)out+=`1 BIRT\n2 DATE ${p.b}\n`+(p.bp?`2 PLAC ${p.bp}\n`:'');
+    if(p.d)out+=`1 DEAT\n2 DATE ${p.d}\n`+(p.dp?`2 PLAC ${p.dp}\n`:'');
+    if(p.oc&&p.oc!=='—')out+=`1 OCCU ${p.oc}\n`;
+    const key=[p.fa||'',p.mo||''].join('|');
+    if((p.fa||p.mo)&&famIds.has(key))out+=`1 FAMC @${famIds.get(key)}@\n`;
+    fams.forEach((f,k)=>{if(f.h===p.id||f.w===p.id)out+=`1 FAMS @${famIds.get(k)}@\n`;});
+    if(p.bio&&p.bio.length)out+=`1 NOTE ${p.bio.join(' ')}\n`;
+    if(p.sr&&p.sr.length)out+=`1 SOUR ${p.sr.map(s=>s.t).join('; ')}\n`;});
+  fams.forEach((f,k)=>{out+=`0 @${famIds.get(k)}@ FAM\n`;
+    if(f.h)out+=`1 HUSB @${idIdx.get(f.h)}@\n`;if(f.w)out+=`1 WIFE @${idIdx.get(f.w)}@\n`;
+    f.c.forEach(c=>out+=`1 CHIL @${idIdx.get(c)}@\n`);
+    const hp=f.h?BY.get(f.h):null,m=hp&&hp.sp?hp.sp.find(s=>s.id===f.w):null;
+    if(m&&m.d)out+=`1 MARR\n2 DATE ${m.d}\n`+(m.p?`2 PLAC ${m.p}\n`:'');});
+  out+='0 TRLR\n';
+  download('maksimovy-belebey.ged',out);Snd.chime();toast('GEDCOM 5.5.1 сохранён','ok');});
+
+/* ==================================================================
+   15. СТАРТ
+   ================================================================== */
+function countUp(el,to){let v=0;const step=Math.max(1,Math.round(to/26));
+  const t=setInterval(()=>{v+=step;if(v>=to){v=to;clearInterval(t);}el.textContent=v;},22);}
+(function init(){
+  $('#cBus').value=50;
+  syncUI();
+  $('#legendList').innerHTML=Object.keys(LN).map(k=>`<li><i style="background:${LN[k].c}"${k==='legend'?' class="dash"':''}></i>${LN[k].n}</li>`).join('');
+  drawFilters();render(false);
+  countUp($('#stPersons'),PEOPLE.length);countUp($('#stTeach'),TEACHERS.length);
+  centerOn(STAR,window.innerWidth<980?.62:.92,.62);
+  applyPositions();drawRegistry();drawTimeline();
+  setTimeout(()=>pulse(STAR),750);
+  setTimeout(()=>$('#hint').classList.add('hide'),12000);
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{nodeEls.forEach(g=>{delete g.dataset.sig;});render(false);applyPositions();});
+})();
+})();
+</script>
+</body>
+</html>
