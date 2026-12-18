@@ -88,11 +88,11 @@ html[data-grain="off"] .bg .wash{filter:none}
 .seal{width:38px;height:38px;flex:none;filter:drop-shadow(0 4px 10px rgba(0,0,0,.4))}
 .brand h1{margin:0;font-family:var(--f-display);font-size:22px;font-weight:700;letter-spacing:.3px;line-height:1.05;white-space:nowrap}
 .brand small{display:block;font-family:var(--f-ui);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);margin-top:2px}
-.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--field) 70%,transparent);border:1px solid var(--edge)}
+.tabs{display:flex;gap:4px;padding:4px;border-radius:12px;background:color-mix(in srgb,var(--field) 70%,transparent);border:1px solid var(--edge);flex:none}
 .tab{appearance:none;border:0;background:transparent;color:var(--text2);font-family:var(--f-ui);font-size:13px;font-weight:600;padding:8px 14px;border-radius:9px;cursor:pointer;transition:.22s var(--ease);white-space:nowrap}
 .tab:hover{color:var(--text);background:color-mix(in srgb,var(--gold) 12%,transparent)}
 .tab[aria-selected="true"]{color:#1a1207;background:linear-gradient(140deg,var(--gold),color-mix(in srgb,var(--wax) 55%,var(--gold)));box-shadow:0 6px 16px color-mix(in srgb,var(--gold) 30%,transparent)}
-.search{position:relative;flex:1;max-width:340px;min-width:120px}
+.search{position:relative;flex:1;max-width:340px;min-width:110px}
 .search input{width:100%;height:38px;border-radius:11px;border:1px solid var(--edge);background:color-mix(in srgb,var(--field) 80%,transparent);color:var(--text);font-family:var(--f-ui);font-size:13px;padding:0 34px;outline:none;transition:.2s}
 .search input:focus{border-color:var(--gold);box-shadow:0 0 0 3px color-mix(in srgb,var(--gold) 20%,transparent)}
 .search svg{position:absolute;left:10px;top:10px;width:17px;height:17px;stroke:var(--text3);fill:none;stroke-width:1.7}
@@ -172,11 +172,11 @@ select:focus{border-color:var(--gold)}
 .legend i{width:11px;height:11px;border-radius:3px;flex:none}
 .legend .dash{border:1px dashed var(--wax);background:transparent!important}
 .legend p{margin:7px 0 0;font-size:9.5px;color:var(--text3);line-height:1.45}
-.minimap{position:absolute;right:14px;bottom:14px;width:196px;height:132px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--edge2);box-shadow:var(--shadow);z-index:12;cursor:crosshair;transition:right .42s var(--ease)}
+.minimap{position:absolute;right:14px;bottom:14px;width:196px;height:132px;border-radius:12px;overflow:hidden;background:color-mix(in srgb,var(--panel) 92%,transparent);border:1px solid var(--edge2);box-shadow:var(--shadow);z-index:12;cursor:crosshair;transition:right .42s var(--ease),opacity .3s}
 .minimap svg{width:100%;height:100%;display:block}
 .minimap .cap{position:absolute;top:5px;left:8px;font-size:8.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--text3);pointer-events:none}
 .canvas.dopen .minimap{right:calc(var(--drawer) + 14px)}
-.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:11;font-size:11.5px;color:var(--text3);background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--edge);padding:7px 14px;border-radius:20px;backdrop-filter:blur(8px);pointer-events:none;transition:opacity .5s;white-space:nowrap}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);z-index:11;font-size:11.5px;color:var(--text3);background:color-mix(in srgb,var(--panel) 82%,transparent);border:1px solid var(--edge);padding:7px 14px;border-radius:20px;backdrop-filter:blur(8px);pointer-events:none;transition:opacity .5s;white-space:nowrap;max-width:92%;overflow:hidden;text-overflow:ellipsis}
 .hint.hide{opacity:0}
 .tl{position:absolute;inset:0;display:grid;grid-template-columns:236px 1fr;grid-template-rows:38px 1fr;background:linear-gradient(180deg,var(--field),var(--field2))}
 .tl .corner-cell{grid-area:1/1;border-right:1px solid var(--edge);border-bottom:1px solid var(--edge);display:flex;align-items:center;padding:0 14px;font-size:10px;letter-spacing:.15em;text-transform:uppercase;color:var(--text3);background:var(--panel)}
@@ -278,8 +278,7 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
 .node .yr{fill:var(--cardInk2);font-family:var(--f-mono);pointer-events:none}
 .node .oc{fill:var(--cardInk2);font-family:var(--f-ui);opacity:.9;pointer-events:none}
 .node .stripe{pointer-events:none}
-/* переключатель ветви: всегда кликабелен, не зависит от :hover */
-.node .badge{opacity:.5;pointer-events:auto;cursor:pointer;transition:opacity .16s var(--ease)}
+.node .badge{opacity:.62;pointer-events:auto;cursor:pointer;transition:opacity .16s var(--ease)}
 .node .badge.has-hidden{opacity:1}
 .node .badge .hit{fill:rgba(0,0,0,0);stroke:none;pointer-events:all}
 .node .badge .disc{fill:var(--card);stroke:var(--cardEdge);stroke-width:1.2;pointer-events:none}
@@ -305,14 +304,13 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
 @media (max-width:980px){
   :root{--rail:100%;--drawer:100%}
   .stage{flex-direction:column-reverse}
-  .rail{width:100%;height:40vh;min-height:230px;border-right:0;border-top:1px solid var(--edge2);display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;align-content:start;padding:12px}
+  .rail{width:100%;height:38vh;min-height:210px;border-right:0;border-top:1px solid var(--edge2);display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:12px;align-content:start;padding:12px}
   .grp{margin:0}
-  .canvas{flex:1;min-height:44vh}
-  .drawer{width:100%;top:auto;height:72vh;border-left:0;border-top:1px solid var(--edge2);transform:translateY(102%);border-radius:18px 18px 0 0}
+  .canvas{flex:1;min-height:0}
+  .drawer{width:100%;height:100%;border-left:0;border-top:1px solid var(--edge2);transform:translateY(102%);border-radius:18px 18px 0 0}
   .drawer.on{transform:none}
   .minimap{width:132px;height:92px;right:10px;bottom:10px}
-  .canvas.dopen .minimap{right:10px;bottom:auto;top:54px}
-  .canvas.dopen .legend{opacity:0;pointer-events:none}
+  .canvas.dopen .minimap,.canvas.dopen .legend{opacity:0;pointer-events:none}
   .legend{max-width:190px;left:10px;bottom:10px;padding:8px 10px}
   .legend ul{grid-template-columns:1fr}
   .legend li:nth-child(n+5){display:none}
@@ -321,13 +319,24 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
   .node .badge{opacity:1}
 }
 @media (max-width:720px){
-  .top{gap:8px;padding:0 10px}
+  :root{--top:104px}
+  .top{flex-wrap:wrap;align-content:center;gap:8px;padding:8px 10px}
   .brand h1{font-size:17px}.seal{width:32px;height:32px}
+  .brand small{display:none}
   .tabs .tab{padding:7px 9px;font-size:11.5px}
   .stats{display:none}
-  .search{max-width:none}
+  .search{order:5;flex-basis:100%;max-width:none;min-width:0}
+  .results{top:42px}
   .hud{top:8px;gap:2px;padding:4px}
   .hud button{width:30px;height:29px}
+  .hud .zoomval{min-width:44px}
+}
+@media (max-width:560px){
+  .brand div{display:none}
+  .tabs .tab{padding:6px 7px;font-size:11px}
+  .iconbtn{width:32px;height:32px;border-radius:9px}
+  .iconbtn svg{width:16px;height:16px}
+  .seal{width:28px;height:28px}
 }
 </style>
 </head>
@@ -880,7 +889,7 @@ const Snd={ctx:null,
     g.gain.exponentialRampToValueAtTime(.0001,t+i*.05+.5);o.connect(g);g.connect(c.destination);o.start(t+i*.05);o.stop(t+i*.05+.55);});}};
 function toast(msg,kind){const el=document.createElement('div');el.className='toast'+(kind?' '+kind:'');el.textContent=msg;
   $('#toasts').appendChild(el);setTimeout(()=>{el.style.transition='opacity .4s,transform .4s';el.style.opacity='0';el.style.transform='translateY(10px)';
-    setTimeout(()=>el.remove(),420);},2600);}
+    setTimeout(()=>el.remove(),420);},2400);}
 
 /* ==================================================================
    5. РАЗМЕТКА
@@ -1045,9 +1054,9 @@ function nodeInner(p,w,h,badge){
     const fs=(badge.r*(label.length>2?.86:1.1)).toFixed(1);
     const tip=hid?'Раскрыть ветвь: скрыто '+badge.hidden+' чел.':'Свернуть ветвь';
     out+=`<g class="badge${hid?' has-hidden':''}" data-act="toggle" data-node="${p.id}" `+
-         `transform="translate(${badge.lx.toFixed(2)},${badge.ly.toFixed(2)})" role="button" tabindex="-1" aria-label="${esc(tip)}">`+
+         `transform="translate(${badge.lx.toFixed(2)},${badge.ly.toFixed(2)})" role="button" aria-label="${esc(tip)}">`+
          `<title>${esc(tip)}</title>`+
-         `<circle class="hit" r="${(badge.r+5).toFixed(2)}"/>`+
+         `<circle class="hit" r="${(badge.r+4).toFixed(2)}"/>`+
          `<circle class="disc" r="${badge.r.toFixed(2)}"/>`+
          `<text class="gly" y="${(badge.r*.36).toFixed(2)}" font-size="${fs}">${esc(label)}</text></g>`;}
   return out;}
@@ -1055,6 +1064,12 @@ function nodeInner(p,w,h,badge){
 /* ==================================================================
    6. РЕНДЕР
    ================================================================== */
+function themeVals(){const cs=getComputedStyle(document.documentElement),g=n=>cs.getPropertyValue(n).trim();
+  return {card:g('--card'),cardEdge:g('--cardEdge'),cardInk:g('--cardInk'),cardInk2:g('--cardInk2'),
+    edge:g('--edge2'),grid:g('--grid'),text:g('--text'),text2:g('--text2'),text3:g('--text3'),
+    gold:g('--gold'),wax:g('--wax'),blue:g('--blue'),magenta:g('--magenta'),field:g('--field'),field2:g('--field2'),panel:g('--panel')};}
+let PAL=themeVals();
+function refreshPal(){PAL=themeVals();const gp=document.getElementById('gridPath');if(gp)gp.setAttribute('stroke',PAL.grid);}
 function defsMarkup(gridColor){
   let grads='';Object.keys(LN).forEach(k=>{grads+=
     `<linearGradient id="st-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${LN[k].c}"/>`+
@@ -1065,9 +1080,9 @@ function defsMarkup(gridColor){
   <filter id="glowF" x="-60%" y="-60%" width="220%" height="220%">
     <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <pattern id="gridP" width="46" height="46" patternUnits="userSpaceOnUse">
-    <path d="M46 0H0V46" fill="none" stroke="${gridColor}" stroke-width="1"/></pattern></defs>`;}
+    <path id="gridPath" d="M46 0H0V46" fill="none" stroke="${gridColor}" stroke-width="1"/></pattern></defs>`;}
 const chart=$('#chart');
-chart.innerHTML=defsMarkup('var(--grid)')+
+chart.innerHTML=defsMarkup(PAL.grid)+
 `<rect id="gridRect" x="0" y="0" width="100%" height="100%" fill="url(#gridP)" opacity=".5" pointer-events="none"/>
 <g id="viewport"><g id="gens"></g><g id="edges"></g><g id="nodes"></g><g id="fx"></g></g>`;
 const VP=$('#viewport'),GN=$('#gens'),EN=$('#edges'),NN=$('#nodes'),FX=$('#fx');
@@ -1096,8 +1111,10 @@ function render(animate){
       const t=mk('text',{y:3.4*S.scale,'font-size':(9*S.scale).toFixed(1)});t.textContent=l.year;chip.appendChild(t);
       EN.appendChild(chip);edgeEls.push({kind:'chip',el:chip,l});}});
   GN.innerHTML='';
-  if(S.grid){const b=LAY.bbox,roman=['I','II','III','IV','V','VI','VII','VIII'],go=LAY.gy*.62;
-    for(let d=0;d<S.depth;d++){
+  if(S.grid){
+    const b=LAY.bbox,roman=['I','II','III','IV','V','VI','VII','VIII'],go=LAY.gy*.62;
+    const gens=new Set();LAY.rects.forEach((r,id)=>gens.add(GEN[id]||0));
+    gens.forEach(d=>{
       const pos=d*LAY.depthStep,t=mk('text',{class:'genlab'});t.textContent=roman[d]||d+1;
       if(LAY.horiz){t.setAttribute('x',pos+LAY.cw/2-6);t.setAttribute('y',b.y0-30);}
       else{t.setAttribute('x',b.x0-48);t.setAttribute('y',pos+LAY.ch/2+5);}
@@ -1105,7 +1122,7 @@ function render(animate){
       const ln=mk('line',{class:'genline'});
       if(LAY.horiz){ln.setAttribute('x1',pos-go);ln.setAttribute('x2',pos-go);ln.setAttribute('y1',b.y0-18);ln.setAttribute('y2',b.y1+18);}
       else{ln.setAttribute('x1',b.x0-26);ln.setAttribute('x2',b.x1+26);ln.setAttribute('y1',pos-go);ln.setAttribute('y2',pos-go);}
-      GN.appendChild(ln);}}
+      GN.appendChild(ln);});}
   $('#gridRect').style.display=S.grid?'':'none';
   applyClasses();
   const from=new Map();
@@ -1164,8 +1181,8 @@ const vpW=()=>chart.clientWidth-(drawerOpen()&&window.innerWidth>980?Math.min(40
 const vpH=()=>chart.clientHeight-(drawerOpen()&&window.innerWidth<=980?chart.clientHeight*.45:0);
 function setView(tx,ty,k,animate){
   const t={tx,ty,k:clamp(k,.12,2.6)};
-  if(animate===false||reduced){S.tx=t.tx;S.ty=t.ty;S.k=t.k;viewTween=null;applyPositions();return;}
-  viewTween={f:{tx:S.tx,ty:S.ty,k:S.k},t,t0:performance.now(),dur:Math.max(220,S.anim)};loop();}
+  if(animate===false||reduced||S.anim<=0){S.tx=t.tx;S.ty=t.ty;S.k=t.k;viewTween=null;applyPositions();return;}
+  viewTween={f:{tx:S.tx,ty:S.ty,k:S.k},t,t0:performance.now(),dur:S.anim};loop();}
 function fit(animate){if(!LAY)return;const b=LAY.bbox,W=vpW(),H=vpH(),pad=80;
   const k=clamp(Math.min((W-pad*2)/Math.max(1,b.x1-b.x0),(H-pad*2)/Math.max(1,b.y1-b.y0)),.12,1.5);
   setView(W/2-(b.x0+b.x1)/2*k,H/2-(b.y0+b.y1)/2*k,k,animate);}
@@ -1188,7 +1205,7 @@ function drawMini(){if(!LAY)return;const b=LAY.bbox,pad=30,W=196,H=132;
   miniMap={sc,ox:6-(b.x0-pad)*sc,oy:6-(b.y0-pad)*sc};
   let s='';LAY.rects.forEach((r,id)=>{const p=BY.get(id);
     s+=`<rect x="${(r.x*sc+miniMap.ox).toFixed(1)}" y="${(r.y*sc+miniMap.oy).toFixed(1)}" width="${Math.max(2,r.w*sc).toFixed(1)}" height="${Math.max(1.6,r.h*sc).toFixed(1)}" rx="1" fill="${colorOf(p)}" opacity="${p.star?1:.62}"/>`;});
-  s+='<rect id="miniVP" fill="none" stroke="var(--gold)" stroke-width="1.4" rx="2"/>';
+  s+=`<rect id="miniVP" fill="none" stroke="${PAL.gold}" stroke-width="1.4" rx="2"/>`;
   mini.innerHTML=s;miniViewport();}
 function miniViewport(){if(!miniMap)return;const el=mini.querySelector('#miniVP');if(!el)return;
   const {sc,ox,oy}=miniMap;
@@ -1196,6 +1213,7 @@ function miniViewport(){if(!miniMap)return;const el=mini.querySelector('#miniVP'
   el.setAttribute('width',Math.max(3,chart.clientWidth/S.k*sc).toFixed(1));
   el.setAttribute('height',Math.max(3,chart.clientHeight/S.k*sc).toFixed(1));}
 $('#minimap').addEventListener('pointerdown',e=>{
+  e.preventDefault();
   const move=ev=>{if(!miniMap)return;const r=$('#minimap').getBoundingClientRect();
     const wx=((ev.clientX-r.left)/r.width*196-miniMap.ox)/miniMap.sc;
     const wy=((ev.clientY-r.top)/r.height*132-miniMap.oy)/miniMap.sc;
@@ -1205,38 +1223,33 @@ $('#minimap').addEventListener('pointerdown',e=>{
 
 /* ==================================================================
    8. ВЗАИМОДЕЙСТВИЕ
-   Захват указателя включается только при реальном перетаскивании,
-   поэтому клик по кружку ветви попадает точно в него, а не в карточку.
    ================================================================== */
-const ptrs=new Map();let panning=false,moved=false,last=null,pinch=null,downTarget=null,captured=null;
+const ptrs=new Map();let panning=false,moved=false,last=null,origin=null,pinch=null,downTarget=null;
 chart.addEventListener('pointerdown',e=>{
   downTarget=e.target;
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(ptrs.size===1){panning=true;moved=false;last={x:e.clientX,y:e.clientY};}
+  if(ptrs.size===1){panning=true;moved=false;last={x:e.clientX,y:e.clientY};origin={x:e.clientX,y:e.clientY};}
   if(ptrs.size===2){const a=Array.from(ptrs.values());pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),k:S.k};panning=false;moved=true;
-    ptrs.forEach((_,id)=>{try{chart.setPointerCapture(id);}catch(_){}});captured=e.pointerId;}
+    ptrs.forEach((_,id)=>{try{chart.setPointerCapture(id);}catch(_){}});}
   $('#hint').classList.add('hide');});
 chart.addEventListener('pointermove',e=>{
   if(!ptrs.has(e.pointerId))return;
-  const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2&&pinch){const a=Array.from(ptrs.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
     const r=chart.getBoundingClientRect();
     zoomAt((a[0].x+a[1].x)/2-r.left,(a[0].y+a[1].y)/2-r.top,(pinch.k*d/pinch.d)/S.k);moved=true;return;}
-  if(panning&&last){
-    const dx=e.clientX-last.x,dy=e.clientY-last.y;
-    if(!moved&&Math.hypot(e.clientX-(last.x-dx),e.clientY-(last.y-dy))>=0){}
-    if(!moved&&(Math.abs(dx)>2||Math.abs(dy)>2)){
-      moved=true;chart.classList.add('grabbing');
-      try{chart.setPointerCapture(e.pointerId);captured=e.pointerId;}catch(_){}}
-    if(moved){S.tx+=dx;S.ty+=dy;viewTween=null;applyPositions();}
-    last={x:e.clientX,y:e.clientY};}});
+  if(!panning||!last)return;
+  const dx=e.clientX-last.x,dy=e.clientY-last.y;
+  if(!moved&&origin&&Math.hypot(e.clientX-origin.x,e.clientY-origin.y)>3){
+    moved=true;chart.classList.add('grabbing');
+    try{chart.setPointerCapture(e.pointerId);}catch(_){}}
+  if(moved){S.tx+=dx;S.ty+=dy;viewTween=null;applyPositions();}
+  last={x:e.clientX,y:e.clientY};});
 function endPtr(e){ptrs.delete(e.pointerId);
   try{chart.releasePointerCapture(e.pointerId);}catch(_){}
-  if(captured===e.pointerId)captured=null;
   if(ptrs.size<2)pinch=null;
-  if(ptrs.size===0){panning=false;chart.classList.remove('grabbing');last=null;}}
+  if(ptrs.size===0){panning=false;chart.classList.remove('grabbing');last=null;origin=null;}}
 function hitAt(e){
-  /* приоритет — цель, по которой нажали: она не меняется от захвата и :hover */
   let el=downTarget;
   if(!el||!el.closest||!el.closest('.node')){
     let alt=null;try{alt=document.elementFromPoint(e.clientX,e.clientY);}catch(_){}
@@ -1247,7 +1260,7 @@ chart.addEventListener('pointerup',e=>{
   endPtr(e);downTarget=null;
   if(wasMoved||!el)return;
   const badge=el.closest('[data-act="toggle"]');
-  if(badge){toggleBranch(badge.getAttribute('data-node')||badge.closest('.node').dataset.id);return;}
+  if(badge){toggleBranch(badge.getAttribute('data-node')||(badge.closest('.node')||{}).dataset?.id);return;}
   const g=el.closest('.node');if(!g)return;
   selectPerson(g.dataset.id,true);});
 chart.addEventListener('pointercancel',e=>{endPtr(e);downTarget=null;});
@@ -1269,13 +1282,10 @@ function toggleBranch(id){
     else if((GEN[id]||0)+1>=S.depth)S.depth=Math.min(8,(GEN[id]||0)+2);
     else if(!S.collateral)S.opened.add(id);
     else S.collapsed.delete(id);
-  }else{
-    S.collapsed.add(id);S.opened.delete(id);
-  }
+  }else{S.collapsed.add(id);S.opened.delete(id);}
   syncUI();Snd.tick(wasHidden?1400:820);render(true);
   const now=LAY.badges.get(id);
-  toast(wasHidden?('Ветвь раскрыта: '+BY.get(id).n):('Ветвь свёрнута: '+BY.get(id).n+(now&&now.hidden?' · скрыто '+now.hidden:'')));
-}
+  toast(wasHidden?('Ветвь раскрыта: '+BY.get(id).n):('Ветвь свёрнута: '+BY.get(id).n+(now&&now.hidden?' · скрыто '+now.hidden:'')));}
 
 /* ==================================================================
    9. ДОСЬЕ
@@ -1306,7 +1316,7 @@ function selectPerson(id,center){
   S.selected=id;Snd.tick(1700);
   $('#canvas').classList.add('dopen');$('#drawer').classList.add('on');
   $('#dMono').textContent=p.n.split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();
-  $('#dMono').style.background=`linear-gradient(140deg,${colorOf(p)},color-mix(in srgb,${colorOf(p)} 45%, #D93A2B))`;
+  $('#dMono').style.background=`linear-gradient(140deg,${colorOf(p)},${shade(colorOf(p),-60)})`;
   $('#dName').textContent=p.n;
   $('#dLife').textContent=lifeTxt(p)+(p.bp?' · '+p.bp:'')+(p.dp?' → '+p.dp:'');
   let tags=`<span class="tag line" style="background:${colorOf(p)}">${LN[p.ln].n}</span>`+
@@ -1340,10 +1350,14 @@ $('#dClose').addEventListener('click',closeDrawer);
 $('#dBody').addEventListener('click',e=>{const b=e.target.closest('[data-goto]');if(!b)return;
   const id=b.dataset.goto,p=BY.get(id);
   if(p.off){selectPerson(id,false);toast('Персона вне схемы: линия вступившего рода');return;}
-  ancestors(id).forEach(x=>S.collapsed.delete(x));render(true);selectPerson(id,true);});
+  ancestors(id).forEach(x=>S.collapsed.delete(x));
+  if(PATH.indexOf(id)<0)S.collateral=true;
+  syncUI();render(true);selectPerson(id,true);});
 $('#dCenter').addEventListener('click',()=>{if(!S.selected)return;
   if(S.view!=='tree')switchView('tree');
-  ancestors(S.selected).forEach(x=>S.collapsed.delete(x));render(true);
+  ancestors(S.selected).forEach(x=>S.collapsed.delete(x));
+  if(PATH.indexOf(S.selected)<0)S.collateral=true;
+  syncUI();render(true);
   setTimeout(()=>{if(centerOn(S.selected,Math.max(S.k,.9)))pulse(S.selected);},60);});
 $('#dCopy').addEventListener('click',()=>{const p=BY.get(S.selected);if(!p)return;
   const txt=[p.n,lifeTxt(p)+(p.bp?' · '+p.bp:'')+(p.dp?' → '+p.dp:''),p.oc&&p.oc!=='—'?p.oc:'',kinship(p.id),
@@ -1359,29 +1373,36 @@ function drawTimeline(){
   const q=S.query.trim().toLowerCase();
   const px=Math.max(1.6,3.1*S.scale),y0=1700,y1=2005,W=(y1-y0)*px+40,rowH=30,H=rows.length*rowH+16;
   const X=y=>(y-y0)*px+20;
+  const nameW=Math.max(120,$('#tlNames').clientWidth||236);
   const axis=$('#tlAxisSvg');axis.setAttribute('width',W);
-  let a='';for(let y=1700;y<=2000;y+=25)a+=`<line x1="${X(y)}" y1="22" x2="${X(y)}" y2="38" stroke="var(--edge2)"/>`+
-    `<text x="${X(y)+4}" y="16" fill="var(--text3)" font-family="ui-monospace,monospace" font-size="10">${y}</text>`;
+  let a='';for(let y=1700;y<=2000;y+=25)a+=`<line x1="${X(y)}" y1="22" x2="${X(y)}" y2="38" stroke="${PAL.edge}"/>`+
+    `<text x="${X(y)+4}" y="16" fill="${PAL.text3}" font-family="Menlo,Consolas,monospace" font-size="10">${y}</text>`;
   axis.innerHTML=a;
-  const nm=$('#tlNamesSvg');nm.setAttribute('height',H);nm.setAttribute('width',236);
+  const nm=$('#tlNamesSvg');nm.setAttribute('height',H);nm.setAttribute('width',nameW);
   let n='';rows.forEach((p,i)=>{const y=i*rowH+8,hit=q&&p.n.toLowerCase().includes(q);
+    const label=fitLine(p.n,nameW-34,'14px "Cormorant Garamond",Georgia,serif');
+    const sub=fitLine(shortLife(p)+(S.places&&p.bp?' · '+p.bp:''),nameW-34,'9.5px Menlo,Consolas,monospace');
     n+=`<g data-tl="${p.id}" style="cursor:pointer">
-      <rect x="0" y="${y-6}" width="236" height="${rowH-2}" fill="${S.selected===p.id?'color-mix(in srgb,var(--gold) 20%,transparent)':'transparent'}"/>
+      <rect x="0" y="${y-6}" width="${nameW}" height="${rowH-2}" fill="${PAL.gold}" opacity="${S.selected===p.id?.2:0}"/>
       <circle cx="14" cy="${y+9}" r="4" fill="${colorOf(p)}"/>
-      <text x="26" y="${y+8}" fill="${hit?'var(--gold)':'var(--text)'}" font-family="Cormorant Garamond,Georgia,serif" font-size="14">${esc(p.n.length>26?p.n.slice(0,25)+'…':p.n)}</text>
-      <text x="26" y="${y+20}" fill="var(--text3)" font-family="ui-monospace,monospace" font-size="9.5">${esc(shortLife(p))}${S.places&&p.bp?' · '+esc(p.bp):''}</text></g>`;});
+      <text x="26" y="${y+8}" fill="${hit?PAL.gold:PAL.text}" font-family="Cormorant Garamond,Georgia,serif" font-size="14">${esc(label)}</text>
+      <text x="26" y="${y+20}" fill="${PAL.text3}" font-family="Menlo,Consolas,monospace" font-size="9.5">${esc(sub)}</text></g>`;});
   nm.innerHTML=n;
   const sv=$('#tlSvg');sv.setAttribute('width',W);sv.setAttribute('height',H);
-  let s='';for(let y=1700;y<=2000;y+=25)s+=`<line x1="${X(y)}" y1="0" x2="${X(y)}" y2="${H}" stroke="var(--grid)"/>`;
-  [1917,1941].forEach(y=>{s+=`<line x1="${X(y)}" y1="0" x2="${X(y)}" y2="${H}" stroke="var(--wax)" stroke-dasharray="4 4" opacity=".6"/>`;});
-  rows.forEach((p,i)=>{const y=i*rowH+8,b=yr(p.b),d=yr(p.d);
-    const x1=X(b||d),x2=X(d||Math.min(y1,(b||d)+70)),w=Math.max(6,x2-x1);
+  let s='';for(let y=1700;y<=2000;y+=25)s+=`<line x1="${X(y)}" y1="0" x2="${X(y)}" y2="${H}" stroke="${PAL.grid}"/>`;
+  [1917,1941].forEach(y=>{s+=`<line x1="${X(y)}" y1="0" x2="${X(y)}" y2="${H}" stroke="${PAL.wax}" stroke-dasharray="4 4" opacity=".6"/>`;});
+  rows.forEach((p,i)=>{
+    const y=i*rowH+8,b=yr(p.b),d=yr(p.d),col=colorOf(p);
     const dim=q&&!p.n.toLowerCase().includes(q);
-    s+=`<g data-tl="${p.id}" style="cursor:pointer" opacity="${dim?.25:1}">
-      <rect x="${x1}" y="${y}" width="${w}" height="15" rx="7" fill="${colorOf(p)}" opacity="${p.ev==='doc'?.92:.5}"
-        ${p.ev!=='doc'?`stroke="${colorOf(p)}" stroke-dasharray="4 3"`:''}/>
-      ${p.star?`<circle cx="${x1-9}" cy="${y+7.5}" r="5" fill="var(--gold)"/>`:''}
-      <text x="${x2+8}" y="${y+12}" fill="var(--text3)" font-family="Manrope,system-ui,sans-serif" font-size="10">${esc(p.oc&&p.oc!=='—'?p.oc:'')}</text></g>`;});
+    let shape='',xEnd;
+    if(b&&d){const x1=X(b),x2=X(Math.max(d,b+1));xEnd=x2;
+      shape=`<rect x="${x1}" y="${y}" width="${Math.max(6,x2-x1)}" height="15" rx="7" fill="${col}" opacity="${p.ev==='doc'?.92:.55}" ${p.ev!=='doc'?`stroke="${col}" stroke-dasharray="4 3"`:''}/>`;}
+    else if(b){const x1=X(b),x2=X(Math.min(y1,b+72));xEnd=x2;
+      shape=`<rect x="${x1}" y="${y}" width="${Math.max(6,x2-x1)}" height="15" rx="7" fill="${col}" opacity=".26" stroke="${col}" stroke-dasharray="4 3"/>`;}
+    else{xEnd=X(d);shape=`<circle cx="${xEnd}" cy="${y+7.5}" r="6.5" fill="${col}" opacity=".85"/>`;}
+    s+=`<g data-tl="${p.id}" style="cursor:pointer" opacity="${dim?.25:1}">${shape}
+      ${p.star?`<circle cx="${X(b||d)-10}" cy="${y+7.5}" r="5" fill="${PAL.gold}"/>`:''}
+      <text x="${xEnd+10}" y="${y+12}" fill="${PAL.text3}" font-family="Manrope,system-ui,sans-serif" font-size="10">${esc(p.oc&&p.oc!=='—'?p.oc:'')}</text></g>`;});
   sv.innerHTML=s;
   $('#tlBody').onscroll=function(){$('#tlNames').scrollTop=this.scrollTop;$('#tlAxis').scrollLeft=this.scrollLeft;};
   const click=e=>{const g=e.target.closest('[data-tl]');if(g)selectPerson(g.dataset.tl,false);};
@@ -1448,8 +1469,7 @@ function gotoPerson(id){
   const p=BY.get(id);
   if(p.off){selectPerson(id,false);toast('Персона вне схемы — показана в досье');return;}
   ancestors(id).forEach(a=>S.collapsed.delete(a));
-  if(!S.collateral&&PATH.indexOf(id)<0){let c=BY.get(id);
-    while(c){const par=c.fa||c.mo;if(par&&PATH.indexOf(par)>=0)S.opened.add(par);c=par?BY.get(par):null;}}
+  if(PATH.indexOf(id)<0)S.collateral=true;
   if((GEN[id]||0)+1>S.depth)S.depth=Math.min(8,(GEN[id]||0)+1);
   syncUI();
   if(S.view!=='tree')switchView('tree');
@@ -1479,6 +1499,7 @@ function syncUI(){
   const sw={swSpouses:'spouses',swCollateral:'collateral',swLegend:'legendOn',swPath:'pathHL',swGrid:'grid',swPlaces:'places'};
   Object.keys(sw).forEach(id=>$('#'+id).setAttribute('aria-pressed',String(S[sw[id]])));
   document.documentElement.dataset.theme=S.theme;document.documentElement.dataset.grain=S.grain;
+  refreshPal();
   $('#soundBtn').classList.toggle('on',S.sound);$('#soundBtn').setAttribute('aria-pressed',String(S.sound));
   $('#soundIcon').innerHTML=S.sound?'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M16.5 8.5a5 5 0 010 7"/><path d="M19 6a9 9 0 010 12"/>':'<path d="M4 9v6h4l5 4V5L8 9H4z"/><path d="M17 9l5 6M22 9l-5 6"/>';}
 const relayout=a=>{render(a!==false);if(S.view==='time')drawTimeline();};
@@ -1565,10 +1586,6 @@ let rt;window.addEventListener('resize',()=>{clearTimeout(rt);rt=setTimeout(()=>
 /* ==================================================================
    14. ЭКСПОРТ
    ================================================================== */
-function themeVals(){const cs=getComputedStyle(document.documentElement),g=n=>cs.getPropertyValue(n).trim();
-  return {card:g('--card'),cardEdge:g('--cardEdge'),cardInk:g('--cardInk'),cardInk2:g('--cardInk2'),
-    edge:g('--edge2'),grid:g('--grid'),text:g('--text'),text2:g('--text2'),text3:g('--text3'),
-    gold:g('--gold'),wax:g('--wax'),blue:g('--blue'),magenta:g('--magenta'),field:g('--field'),field2:g('--field2')};}
 function exportSVG(){
   settle();
   const T=themeVals(),b=LAY.bbox,pad=70,headH=112,footH=96;
@@ -1583,9 +1600,9 @@ function exportSVG(){
   .node.match .card{stroke:${T.magenta};stroke-width:2.4}
   .node.dim{opacity:.26}
   .nm{fill:${T.cardInk};font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
-  .yr{fill:${T.cardInk2};font-family:ui-monospace,Menlo,Consolas,monospace}
+  .yr{fill:${T.cardInk2};font-family:Menlo,Consolas,monospace}
   .oc{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;opacity:.9}
-  .badge{opacity:.5}
+  .badge{opacity:.62}
   .badge.has-hidden{opacity:1}
   .badge .hit{fill:none;stroke:none}
   .badge .disc{fill:${T.card};stroke:${T.cardEdge};stroke-width:1.2}
@@ -1600,7 +1617,7 @@ function exportSVG(){
   .mlink{stroke:${T.wax};stroke-width:1.6;fill:none;opacity:.8;stroke-linecap:round}
   .mknot{fill:${T.wax}}
   .mchip rect{fill:${T.field2};stroke:${T.wax};stroke-opacity:.5}
-  .mchip text{fill:${T.text2};font-family:ui-monospace,monospace;text-anchor:middle}
+  .mchip text{fill:${T.text2};font-family:Menlo,Consolas,monospace;text-anchor:middle}
   .genlab{fill:${T.text3};font-family:Georgia,serif;font-size:15px;opacity:.55}
   .genline{stroke:${T.grid};stroke-width:1;stroke-dasharray:2 9}
   .ttl{fill:${T.text};font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700}
@@ -1633,11 +1650,12 @@ $('#bPng').addEventListener('click',()=>{
   try{
     const svg=exportSVG(),url=URL.createObjectURL(new Blob([svg],{type:'image/svg+xml;charset=utf-8'})),img=new Image();
     img.onload=()=>{try{
-        const sc=2,c=document.createElement('canvas');
-        c.width=Math.min(9000,img.width*sc);c.height=Math.min(9000,img.height*sc);
+        const sc=Math.min(2,9000/Math.max(1,img.width),9000/Math.max(1,img.height));
+        const c=document.createElement('canvas');
+        c.width=Math.max(1,Math.round(img.width*sc));c.height=Math.max(1,Math.round(img.height*sc));
         const ctx=c.getContext('2d');ctx.fillStyle=themeVals().field;ctx.fillRect(0,0,c.width,c.height);
         ctx.drawImage(img,0,0,c.width,c.height);
-        c.toBlob(bl=>{if(bl){download('maksimovy-belebey@2x.png',bl);Snd.chime();toast('PNG 2× сохранён','ok');}
+        c.toBlob(bl=>{if(bl){download('maksimovy-belebey@2x.png',bl);Snd.chime();toast('PNG сохранён','ok');}
           else{download('maksimovy-belebey.svg',svg,'image/svg+xml');toast('PNG недоступен — сохранён SVG','bad');}},'image/png');
       }catch(err){download('maksimovy-belebey.svg',svg,'image/svg+xml');toast('PNG недоступен — сохранён SVG','bad');}
       URL.revokeObjectURL(url);};
@@ -1650,9 +1668,10 @@ $('#bGed').addEventListener('click',()=>{
     if(!fams.has(key))fams.set(key,{h:p.fa,w:p.mo,c:[]});fams.get(key).c.push(p.id);});
   const famIds=new Map();let i=1;fams.forEach((f,k)=>famIds.set(k,'F'+(i++)));
   const idIdx=new Map(PEOPLE.map((p,ix)=>[p.id,'I'+(ix+1)]));
+  const gedName=n=>{const m=String(n).match(/^(.*)\s(\S+)$/);return m?m[1]+' /'+m[2]+'/':'/'+n+'/';};
   let out='0 HEAD\n1 SOUR Rod Maksimovyh Belebey\n1 GEDC\n2 VERS 5.5.1\n2 FORM LINEAGE-LINKED\n1 CHAR UTF-8\n';
   PEOPLE.forEach((p,idx)=>{
-    out+=`0 @I${idx+1}@ INDI\n1 NAME ${p.n.replace(/ /g,' /')}\n1 SEX ${p.sx==='m'?'M':'F'}\n`;
+    out+=`0 @I${idx+1}@ INDI\n1 NAME ${gedName(p.n)}\n1 SEX ${p.sx==='m'?'M':'F'}\n`;
     if(p.b)out+=`1 BIRT\n2 DATE ${p.b}\n`+(p.bp?`2 PLAC ${p.bp}\n`:'');
     if(p.d)out+=`1 DEAT\n2 DATE ${p.d}\n`+(p.dp?`2 PLAC ${p.dp}\n`:'');
     if(p.oc&&p.oc!=='—')out+=`1 OCCU ${p.oc}\n`;
@@ -1684,7 +1703,7 @@ function init(){
   drawRegistry();drawTimeline();
   setTimeout(()=>pulse(STAR),700);
   setTimeout(()=>$('#hint').classList.add('hide'),11000);
-  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{render(false);settle();});}
+  if(document.fonts&&document.fonts.ready)document.fonts.ready.then(()=>{render(false);settle();if(S.view==='time')drawTimeline();});}
 init();
 })();
 </script>
