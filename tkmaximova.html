@@ -258,44 +258,45 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
 .toast.ok{border-left-color:var(--green)} .toast.bad{border-left-color:var(--wax)}
 @keyframes toastIn{from{transform:translateY(14px);opacity:0}}
 /* ------- SVG CHART ------- */
-.edge{fill:none;stroke:var(--edge2);stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+.edge{fill:none;stroke:var(--edge2);stroke-linecap:round;stroke-linejoin:round;opacity:.9;pointer-events:none}
 .edge.hl{stroke:var(--gold);opacity:1}
 .edge.focus{stroke:var(--blue);opacity:1}
 .edge.hot{stroke:var(--magenta);opacity:1}
-.stub{fill:none;stroke:var(--edge2);stroke-width:1.4;stroke-dasharray:3 4;opacity:.85}
-.mlink{stroke:var(--wax);stroke-width:1.6;fill:none;opacity:.8;stroke-linecap:round}
-.mknot{fill:var(--wax)}
+.stub{fill:none;stroke:var(--edge2);stroke-width:1.4;stroke-dasharray:3 4;opacity:.85;pointer-events:none}
+.mlink{stroke:var(--wax);stroke-width:1.6;fill:none;opacity:.8;stroke-linecap:round;pointer-events:none}
+.mknot{fill:var(--wax);pointer-events:none}
+.mchip{pointer-events:none}
 .mchip rect{fill:var(--field2);stroke:var(--wax);stroke-opacity:.5}
 .mchip text{fill:var(--text2);font-family:var(--f-mono);text-anchor:middle}
-.genlab{fill:var(--text3);font-family:var(--f-display);font-size:15px;opacity:.5;letter-spacing:.08em}
-.genline{stroke:var(--grid);stroke-width:1;stroke-dasharray:2 9;opacity:.9}
+.genlab{fill:var(--text3);font-family:var(--f-display);font-size:15px;opacity:.5;letter-spacing:.08em;pointer-events:none}
+.genline{stroke:var(--grid);stroke-width:1;stroke-dasharray:2 9;opacity:.9;pointer-events:none}
 .node{cursor:pointer}
 .node .card{fill:var(--card);stroke:var(--cardEdge);stroke-width:1;filter:url(#cardShadow)}
 .node.family .card{stroke-dasharray:5 3;stroke:var(--gold)}
 .node.legend .card{stroke-dasharray:4 4;stroke:var(--wax)}
-.node .nm{fill:var(--cardInk);font-family:var(--f-display);font-weight:600}
-.node .yr{fill:var(--cardInk2);font-family:var(--f-mono)}
-.node .oc{fill:var(--cardInk2);font-family:var(--f-ui);opacity:.9}
-.node .jdot{fill:var(--edge2);transition:opacity .16s}
-.node.star .jdot{fill:var(--gold)}
-.node .badge{opacity:0;pointer-events:none;transition:opacity .16s var(--ease);cursor:pointer}
-.node .badge.has-hidden{opacity:1;pointer-events:auto}
-.node .badge circle{fill:var(--card);stroke:var(--cardEdge);stroke-width:1.2}
-.node .badge text{fill:var(--cardInk2);font-family:var(--f-ui);font-weight:700;text-anchor:middle}
-.node .badge.has-hidden circle{fill:var(--gold);stroke:var(--wax)}
-.node .badge.has-hidden text{fill:#20160A}
-.node:hover .badge{opacity:1;pointer-events:auto}
-.node:hover .jdot{opacity:0}
-.node .badge:hover circle{fill:var(--wax);stroke:var(--wax)}
-.node .badge:hover text{fill:#FFE9C9}
+.node .nm{fill:var(--cardInk);font-family:var(--f-display);font-weight:600;pointer-events:none}
+.node .yr{fill:var(--cardInk2);font-family:var(--f-mono);pointer-events:none}
+.node .oc{fill:var(--cardInk2);font-family:var(--f-ui);opacity:.9;pointer-events:none}
+.node .stripe{pointer-events:none}
+/* переключатель ветви: всегда кликабелен, не зависит от :hover */
+.node .badge{opacity:.5;pointer-events:auto;cursor:pointer;transition:opacity .16s var(--ease)}
+.node .badge.has-hidden{opacity:1}
+.node .badge .hit{fill:rgba(0,0,0,0);stroke:none;pointer-events:all}
+.node .badge .disc{fill:var(--card);stroke:var(--cardEdge);stroke-width:1.2;pointer-events:none}
+.node .badge .gly{fill:var(--cardInk2);font-family:var(--f-ui);font-weight:700;text-anchor:middle;pointer-events:none}
+.node .badge.has-hidden .disc{fill:var(--gold);stroke:var(--wax)}
+.node .badge.has-hidden .gly{fill:#20160A}
+.node:hover .badge{opacity:1}
+.node .badge:hover .disc{fill:var(--wax);stroke:var(--wax)}
+.node .badge:hover .gly{fill:#FFE9C9}
 .node:hover .card{stroke:var(--gold);stroke-width:2}
 .node.star .card{stroke:var(--gold);stroke-width:2.4}
 .node.sel .card{stroke:var(--blue);stroke-width:2.6}
 .node.dim{opacity:.26}
 .node.match .card{stroke:var(--magenta);stroke-width:2.4}
-.node .ring{fill:none;stroke:var(--gold);opacity:0}
-.node .seal{fill:var(--wax)}
-.node .sealt{fill:#FFE9C9;font-family:var(--f-ui);font-weight:700;text-anchor:middle}
+.node .ring{fill:none;stroke:var(--gold);opacity:0;pointer-events:none}
+.node .seal{fill:var(--wax);pointer-events:none}
+.node .sealt{fill:#FFE9C9;font-family:var(--f-ui);font-weight:700;text-anchor:middle;pointer-events:none}
 .node.enter{animation:nodeIn .45s var(--ease) both}
 @keyframes nodeIn{from{opacity:0}to{opacity:1}}
 .pulse{fill:none;stroke:var(--gold);pointer-events:none}
@@ -317,8 +318,7 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
   .legend li:nth-child(n+5){display:none}
   .hint{display:none}
   .tl{grid-template-columns:150px 1fr}
-  .node .badge{opacity:1;pointer-events:auto}
-  .node .jdot{opacity:0}
+  .node .badge{opacity:1}
 }
 @media (max-width:720px){
   .top{gap:8px;padding:0 10px}
@@ -457,7 +457,7 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
           <button class="btn" id="bPng"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.5" cy="10" r="1.5"/><path d="M21 16l-5-5-6 8"/></svg>PNG 2×</button>
           <button class="btn" id="bGed"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M9 12h7M9 16h7"/></svg>GEDCOM</button>
         </div>
-        <p class="note">Экспорт сохраняет текущую палитру, детализацию и разворот ветвей — схема уходит в файл ровно такой, как на экране.</p>
+        <p class="note">Кружок на линии потомства: число — раскрыть скрытых, «−» — свернуть ветвь. Экспорт сохраняет текущий вид схемы.</p>
       </div>
     </div>
   </aside>
@@ -478,10 +478,10 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
       <div class="legend">
         <h4>Линии рода</h4>
         <ul id="legendList"></ul>
-        <p>Пунктир — предание или сведения без документа. ★ — Татьяна Константиновна. Кружок с числом на линии — скрытые потомки.</p>
+        <p>Пунктир — предание или сведения без документа. ★ — Татьяна Константиновна. Кружок на линии: число — скрытые потомки, «−» — свернуть.</p>
       </div>
       <div class="minimap" id="minimap"><span class="cap">Обзор</span><svg id="mini" viewBox="0 0 196 132" preserveAspectRatio="none"></svg></div>
-      <div class="hint" id="hint">Перетаскивайте схему · колесо — масштаб · клик по карточке — досье · кружок с числом — раскрыть ветвь</div>
+      <div class="hint" id="hint">Перетаскивайте схему · колесо — масштаб · клик по карточке — досье · кружок на линии — раскрыть или свернуть ветвь</div>
     </div>
 
     <div class="view" id="vTime">
@@ -555,8 +555,8 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
     <h5>Как читать связи</h5>
     <ul>
       <li>Цветная лента слева — линия рода; она повторяет скругление карточки и не выходит за её край.</li>
-      <li>Красная линия между карточками — брак, узелок — точка, от которой вниз идут дети. Год в рамке — дата венчания по метрике.</li>
-      <li>Кружок стоит на линии потомства, а не на карточке: число — сколько людей скрыто, «−» — свернуть раскрытую ветвь.</li>
+      <li>Красная линия между карточками — брак, узелок — точка, от которой идут дети. Год в рамке — дата венчания по метрике.</li>
+      <li>Кружок стоит на линии потомства, а не на карточке: число — сколько людей скрыто (клик раскрывает), «−» — ветвь раскрыта (клик сворачивает).</li>
       <li>Сплошная рамка — документ; золотой пунктир — семейное древо без документа; красный пунктир — предание.</li>
     </ul>
   </div>
@@ -952,8 +952,8 @@ function buildLayout(){
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   rects.forEach(r=>{x0=Math.min(x0,r.x);y0=Math.min(y0,r.y);x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h);});
   badges.forEach(b=>{const r=rects.get(b.pid);if(!r)return;
-    x0=Math.min(x0,r.x+b.lx-b.r);y0=Math.min(y0,r.y+b.ly-b.r);
-    x1=Math.max(x1,r.x+b.lx+b.r);y1=Math.max(y1,r.y+b.ly+b.r);});
+    x0=Math.min(x0,r.x+b.lx-b.r-4);y0=Math.min(y0,r.y+b.ly-b.r-4);
+    x1=Math.max(x1,r.x+b.lx+b.r+4);y1=Math.max(y1,r.y+b.ly+b.r+4);});
   if(!rects.size){x0=y0=0;x1=y1=100;}
   return {rects,links,edges,badges,bbox:{x0,y0,x1,y1},depthStep,cw,ch,gy,sg,horiz};}
 
@@ -1040,12 +1040,16 @@ function nodeInner(p,w,h,badge){
   if(p.star)out+=`<circle class="seal" cx="${w-17*s}" cy="${17*s}" r="${9.5*s}"/>`+
                  `<text class="sealt" x="${w-17*s}" y="${21*s}" font-size="${11*s}">★</text>`;
   if(badge){
-    const label=badge.hidden>0?(badge.collapsed?'+':'')+badge.hidden:'−';
-    const fs=(badge.r*(label.length>2?.86:1.08)).toFixed(1);
-    if(badge.hidden===0)out+=`<circle class="jdot" cx="${badge.lx.toFixed(2)}" cy="${badge.ly.toFixed(2)}" r="${(badge.r*.42).toFixed(2)}"/>`;
-    out+=`<g class="badge${badge.hidden>0?' has-hidden':''}" data-act="toggle" transform="translate(${badge.lx.toFixed(2)},${badge.ly.toFixed(2)})">`+
-         `<circle r="${(badge.r+4).toFixed(2)}" fill="rgba(0,0,0,0)" stroke="none"/>`+
-         `<circle r="${badge.r.toFixed(2)}"/><text y="${(badge.r*.36).toFixed(2)}" font-size="${fs}">${esc(label)}</text></g>`;}
+    const hid=badge.hidden>0;
+    const label=hid?(badge.collapsed?'+':'')+badge.hidden:'−';
+    const fs=(badge.r*(label.length>2?.86:1.1)).toFixed(1);
+    const tip=hid?'Раскрыть ветвь: скрыто '+badge.hidden+' чел.':'Свернуть ветвь';
+    out+=`<g class="badge${hid?' has-hidden':''}" data-act="toggle" data-node="${p.id}" `+
+         `transform="translate(${badge.lx.toFixed(2)},${badge.ly.toFixed(2)})" role="button" tabindex="-1" aria-label="${esc(tip)}">`+
+         `<title>${esc(tip)}</title>`+
+         `<circle class="hit" r="${(badge.r+5).toFixed(2)}"/>`+
+         `<circle class="disc" r="${badge.r.toFixed(2)}"/>`+
+         `<text class="gly" y="${(badge.r*.36).toFixed(2)}" font-size="${fs}">${esc(label)}</text></g>`;}
   return out;}
 
 /* ==================================================================
@@ -1064,7 +1068,7 @@ function defsMarkup(gridColor){
     <path d="M46 0H0V46" fill="none" stroke="${gridColor}" stroke-width="1"/></pattern></defs>`;}
 const chart=$('#chart');
 chart.innerHTML=defsMarkup('var(--grid)')+
-`<rect id="gridRect" x="0" y="0" width="100%" height="100%" fill="url(#gridP)" opacity=".5"/>
+`<rect id="gridRect" x="0" y="0" width="100%" height="100%" fill="url(#gridP)" opacity=".5" pointer-events="none"/>
 <g id="viewport"><g id="gens"></g><g id="edges"></g><g id="nodes"></g><g id="fx"></g></g>`;
 const VP=$('#viewport'),GN=$('#gens'),EN=$('#edges'),NN=$('#nodes'),FX=$('#fx');
 function render(animate){
@@ -1107,7 +1111,8 @@ function render(animate){
   const from=new Map();
   LAY.rects.forEach((r,id)=>{const c=cur.get(id);from.set(id,c?{x:c.x,y:c.y}:{x:r.x,y:r.y});});
   anim={from,to:LAY.rects,t0:performance.now(),dur:(animate===false||reduced)?0:S.anim};
-  loop();drawMini();}
+  loop();drawMini();
+  if(S.selected&&!LAY.rects.has(S.selected))closeDrawer();}
 function applyClasses(){
   const q=S.query.trim().toLowerCase(),selPath=S.selected?ancestors(S.selected):[];
   nodeEls.forEach((g,id)=>{
@@ -1200,39 +1205,50 @@ $('#minimap').addEventListener('pointerdown',e=>{
 
 /* ==================================================================
    8. ВЗАИМОДЕЙСТВИЕ
-   Pointer capture retargets pointerup to the SVG, so hit-testing on
-   release must use elementFromPoint / the saved pointerdown target.
+   Захват указателя включается только при реальном перетаскивании,
+   поэтому клик по кружку ветви попадает точно в него, а не в карточку.
    ================================================================== */
-const ptrs=new Map();let panning=false,moved=false,last=null,pinch=null,downTarget=null;
+const ptrs=new Map();let panning=false,moved=false,last=null,pinch=null,downTarget=null,captured=null;
 chart.addEventListener('pointerdown',e=>{
   downTarget=e.target;
-  try{chart.setPointerCapture(e.pointerId);}catch(_){}
   ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
-  if(ptrs.size===1){panning=true;moved=false;last={x:e.clientX,y:e.clientY};chart.classList.add('grabbing');}
-  if(ptrs.size===2){const a=Array.from(ptrs.values());pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),k:S.k};panning=false;}
+  if(ptrs.size===1){panning=true;moved=false;last={x:e.clientX,y:e.clientY};}
+  if(ptrs.size===2){const a=Array.from(ptrs.values());pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),k:S.k};panning=false;moved=true;
+    ptrs.forEach((_,id)=>{try{chart.setPointerCapture(id);}catch(_){}});captured=e.pointerId;}
   $('#hint').classList.add('hide');});
 chart.addEventListener('pointermove',e=>{
-  if(!ptrs.has(e.pointerId))return;ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  if(!ptrs.has(e.pointerId))return;
+  const prev=ptrs.get(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===2&&pinch){const a=Array.from(ptrs.values()),d=Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y);
     const r=chart.getBoundingClientRect();
     zoomAt((a[0].x+a[1].x)/2-r.left,(a[0].y+a[1].y)/2-r.top,(pinch.k*d/pinch.d)/S.k);moved=true;return;}
-  if(panning&&last){const dx=e.clientX-last.x,dy=e.clientY-last.y;
-    if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
-    S.tx+=dx;S.ty+=dy;last={x:e.clientX,y:e.clientY};viewTween=null;applyPositions();}});
+  if(panning&&last){
+    const dx=e.clientX-last.x,dy=e.clientY-last.y;
+    if(!moved&&Math.hypot(e.clientX-(last.x-dx),e.clientY-(last.y-dy))>=0){}
+    if(!moved&&(Math.abs(dx)>2||Math.abs(dy)>2)){
+      moved=true;chart.classList.add('grabbing');
+      try{chart.setPointerCapture(e.pointerId);captured=e.pointerId;}catch(_){}}
+    if(moved){S.tx+=dx;S.ty+=dy;viewTween=null;applyPositions();}
+    last={x:e.clientX,y:e.clientY};}});
 function endPtr(e){ptrs.delete(e.pointerId);
   try{chart.releasePointerCapture(e.pointerId);}catch(_){}
+  if(captured===e.pointerId)captured=null;
   if(ptrs.size<2)pinch=null;
   if(ptrs.size===0){panning=false;chart.classList.remove('grabbing');last=null;}}
+function hitAt(e){
+  /* приоритет — цель, по которой нажали: она не меняется от захвата и :hover */
+  let el=downTarget;
+  if(!el||!el.closest||!el.closest('.node')){
+    let alt=null;try{alt=document.elementFromPoint(e.clientX,e.clientY);}catch(_){}
+    if(alt&&alt.closest&&alt.closest('.node'))el=alt;}
+  return el&&el.closest?el:null;}
 chart.addEventListener('pointerup',e=>{
-  const wasMoved=moved;endPtr(e);
-  if(wasMoved){downTarget=null;return;}
-  let el=null;
-  try{el=document.elementFromPoint(e.clientX,e.clientY);}catch(_){}
-  if(!el||!el.closest)el=downTarget;
-  downTarget=null;
-  if(!el||!el.closest)return;
+  const wasMoved=moved,el=hitAt(e);
+  endPtr(e);downTarget=null;
+  if(wasMoved||!el)return;
+  const badge=el.closest('[data-act="toggle"]');
+  if(badge){toggleBranch(badge.getAttribute('data-node')||badge.closest('.node').dataset.id);return;}
   const g=el.closest('.node');if(!g)return;
-  if(el.closest('[data-act="toggle"]')){toggleBranch(g.dataset.id);return;}
   selectPerson(g.dataset.id,true);});
 chart.addEventListener('pointercancel',e=>{endPtr(e);downTarget=null;});
 chart.addEventListener('wheel',e=>{e.preventDefault();const r=chart.getBoundingClientRect();
@@ -1245,14 +1261,21 @@ NN.addEventListener('pointerout',e=>{const g=e.target.closest('.node');if(!g)ret
 function zoomAt(cx,cy,f){const k=clamp(S.k*f,.12,2.6),r=k/S.k;
   S.tx=cx-(cx-S.tx)*r;S.ty=cy-(cy-S.ty)*r;S.k=k;viewTween=null;applyPositions();}
 function toggleBranch(id){
+  if(!id||!BY.has(id))return;
   const b=LAY&&LAY.badges.get(id);
-  if(b&&b.hidden>0){
+  const wasHidden=b?b.hidden>0:false;
+  if(wasHidden){
     if(S.collapsed.has(id))S.collapsed.delete(id);
     else if((GEN[id]||0)+1>=S.depth)S.depth=Math.min(8,(GEN[id]||0)+2);
     else if(!S.collateral)S.opened.add(id);
     else S.collapsed.delete(id);
-  }else S.collapsed.add(id);
-  syncUI();Snd.tick(1100);render(true);}
+  }else{
+    S.collapsed.add(id);S.opened.delete(id);
+  }
+  syncUI();Snd.tick(wasHidden?1400:820);render(true);
+  const now=LAY.badges.get(id);
+  toast(wasHidden?('Ветвь раскрыта: '+BY.get(id).n):('Ветвь свёрнута: '+BY.get(id).n+(now&&now.hidden?' · скрыто '+now.hidden:'')));
+}
 
 /* ==================================================================
    9. ДОСЬЕ
@@ -1562,14 +1585,13 @@ function exportSVG(){
   .nm{fill:${T.cardInk};font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
   .yr{fill:${T.cardInk2};font-family:ui-monospace,Menlo,Consolas,monospace}
   .oc{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;opacity:.9}
-  .jdot{fill:${T.edge}}
-  .node.star .jdot{fill:${T.gold}}
-  .badge{opacity:0;pointer-events:none}
-  .badge.has-hidden{opacity:1;pointer-events:auto}
-  .badge circle{fill:${T.card};stroke:${T.cardEdge};stroke-width:1.2}
-  .badge text{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;font-weight:700;text-anchor:middle}
-  .badge.has-hidden circle{fill:${T.gold};stroke:${T.wax}}
-  .badge.has-hidden text{fill:#20160A}
+  .badge{opacity:.5}
+  .badge.has-hidden{opacity:1}
+  .badge .hit{fill:none;stroke:none}
+  .badge .disc{fill:${T.card};stroke:${T.cardEdge};stroke-width:1.2}
+  .badge .gly{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;font-weight:700;text-anchor:middle}
+  .badge.has-hidden .disc{fill:${T.gold};stroke:${T.wax}}
+  .badge.has-hidden .gly{fill:#20160A}
   .ring{fill:none;stroke:${T.gold}}
   .seal{fill:${T.wax}}.sealt{fill:#FFE9C9;font-family:"Manrope",sans-serif;font-weight:700;text-anchor:middle}
   .edge{fill:none;stroke:${T.edge};stroke-linecap:round;stroke-linejoin:round;opacity:.9}
@@ -1599,7 +1621,7 @@ ${defsMarkup(T.grid)}
 <text class="sub" x="${pad}" y="102">★ Татьяна Константиновна Максимова (12.12.1919 — 24.08.1983), заслуженный учитель школы РСФСР, почётный гражданин Белебея</text>
 <g transform="translate(${ox},${oy})">${GN.innerHTML}${EN.innerHTML}${NN.innerHTML}</g>
 ${leg}
-<text class="sub" x="${pad}" y="${H-26}">Красная линия — брак, узелок — точка рождения детей; кружок с числом на линии — скрытые потомки. Пунктир — предание или сведения без документа.</text>
+<text class="sub" x="${pad}" y="${H-26}">Красная линия — брак, узелок — точка рождения детей; кружок с числом на линии — скрытые потомки, «−» — раскрытая ветвь. Пунктир — предание или сведения без документа.</text>
 </svg>`;}
 function download(name,data,type){
   const blob=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'});
