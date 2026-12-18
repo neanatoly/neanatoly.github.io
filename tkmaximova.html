@@ -28,7 +28,7 @@ html[data-theme="archive"]{
 }
 html[data-theme="parchment"]{
   --bg:#EFE2C6; --bg2:#F7EEDC; --field:#F6EEDC; --field2:#EFE3C8;
-  --panel:#FBF4E4; --panel2:#F3E8D0; --edge:#D8C39A; --edge2:#B99C68;
+  --panel:#FBF4E4; --panel2:#F3E8D0; --edge:#D8C39A; --edge2:#A8894F;
   --text:#2A2013; --text2:#6B5A40; --text3:#8C7A5C;
   --card:#FFFBF0; --cardEdge:#C9AE7C; --cardInk:#241A0F; --cardInk2:#6E5C41;
   --grid:#E2D3B0; --scrim:rgba(60,45,25,.42);
@@ -38,7 +38,7 @@ html[data-theme="parchment"]{
 }
 html[data-theme="night"]{
   --bg:#070A10; --bg2:#141B2C; --field:#0A0E17; --field2:#111827;
-  --panel:#0D1220; --panel2:#141C2C; --edge:#232C42; --edge2:#3B4766;
+  --panel:#0D1220; --panel2:#141C2C; --edge:#232C42; --edge2:#44527A;
   --text:#E7ECF5; --text2:#98A5BE; --text3:#6B7793;
   --card:#161F31; --cardEdge:#31405C; --cardInk:#EAF0FA; --cardInk2:#9FAEC8;
   --grid:#151E2E; --scrim:rgba(2,4,9,.78);
@@ -164,7 +164,7 @@ select:focus{border-color:var(--gold)}
 .hud button svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .hud .zoomval{min-width:52px;display:grid;place-items:center;font-family:var(--f-mono);font-size:11px;color:var(--gold)}
 .hud .sep{width:1px;background:var(--edge);margin:4px 2px}
-.legend{position:absolute;left:14px;bottom:14px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--edge2);backdrop-filter:blur(10px);box-shadow:var(--shadow);z-index:12;max-width:250px;transition:.3s var(--ease)}
+.legend{position:absolute;left:14px;bottom:14px;padding:10px 12px;border-radius:12px;background:color-mix(in srgb,var(--panel) 90%,transparent);border:1px solid var(--edge2);backdrop-filter:blur(10px);box-shadow:var(--shadow);z-index:12;max-width:252px;transition:.3s var(--ease)}
 .legend h4{margin:0 0 7px;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--text3);font-weight:700}
 .legend ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
 .legend li{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text2)}
@@ -261,12 +261,13 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
 .edge.hl{stroke:var(--gold);opacity:1}
 .edge.focus{stroke:var(--blue);opacity:1}
 .edge.hot{stroke:var(--magenta);opacity:1}
+.stub{fill:none;stroke:var(--edge2);stroke-width:1.4;stroke-dasharray:3 4;opacity:.85}
 .mlink{stroke:var(--wax);stroke-width:1.6;fill:none;opacity:.8;stroke-linecap:round}
 .mknot{fill:var(--wax)}
 .mchip rect{fill:var(--field2);stroke:var(--wax);stroke-opacity:.5}
 .mchip text{fill:var(--text2);font-family:var(--f-mono);text-anchor:middle}
-.genlab{fill:var(--text3);font-family:var(--f-display);font-size:15px;opacity:.55;letter-spacing:.08em}
-.genline{stroke:var(--grid);stroke-width:1;stroke-dasharray:2 8}
+.genlab{fill:var(--text3);font-family:var(--f-display);font-size:15px;opacity:.5;letter-spacing:.08em}
+.genline{stroke:var(--grid);stroke-width:1;stroke-dasharray:2 9;opacity:.9}
 .node{cursor:pointer}
 .node .card{fill:var(--card);stroke:var(--cardEdge);stroke-width:1;filter:url(#cardShadow)}
 .node.family .card{stroke-dasharray:5 3;stroke:var(--gold)}
@@ -274,9 +275,18 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
 .node .nm{fill:var(--cardInk);font-family:var(--f-display);font-weight:600}
 .node .yr{fill:var(--cardInk2);font-family:var(--f-mono)}
 .node .oc{fill:var(--cardInk2);font-family:var(--f-ui);opacity:.9}
-.node .badge circle{fill:var(--card);stroke:var(--cardEdge)}
+.node .jdot{fill:var(--edge2);transition:opacity .16s}
+.node.star .jdot{fill:var(--gold)}
+.node .badge{opacity:0;transition:opacity .16s var(--ease)}
+.node .badge.has-hidden{opacity:1}
+.node .badge circle{fill:var(--card);stroke:var(--cardEdge);stroke-width:1.2}
 .node .badge text{fill:var(--cardInk2);font-family:var(--f-ui);font-weight:700;text-anchor:middle}
-.node .badge:hover circle{fill:var(--gold);stroke:var(--wax)}
+.node .badge.has-hidden circle{fill:var(--gold);stroke:var(--wax)}
+.node .badge.has-hidden text{fill:#20160A}
+.node:hover .badge{opacity:1}
+.node:hover .jdot{opacity:0}
+.node .badge:hover circle{fill:var(--wax);stroke:var(--wax)}
+.node .badge:hover text{fill:#FFE9C9}
 .node:hover .card{stroke:var(--gold);stroke-width:2}
 .node.star .card{stroke:var(--gold);stroke-width:2.4}
 .node.sel .card{stroke:var(--blue);stroke-width:2.6}
@@ -306,6 +316,8 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
   .legend li:nth-child(n+5){display:none}
   .hint{display:none}
   .tl{grid-template-columns:150px 1fr}
+  .node .badge{opacity:1}
+  .node .jdot{opacity:0}
 }
 @media (max-width:720px){
   .top{gap:8px;padding:0 10px}
@@ -465,7 +477,7 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
       <div class="legend">
         <h4>Линии рода</h4>
         <ul id="legendList"></ul>
-        <p>Пунктир — предание или сведения без архивного подтверждения. ★ — Татьяна Константиновна Максимова.</p>
+        <p>Пунктир — предание или сведения без документа. ★ — Татьяна Константиновна. Кружок с числом на линии — скрытые потомки.</p>
       </div>
       <div class="minimap" id="minimap"><span class="cap">Обзор</span><svg id="mini" viewBox="0 0 196 132" preserveAspectRatio="none"></svg></div>
       <div class="hint" id="hint">Перетаскивайте схему · колесо — масштаб · клик по карточке — досье · кружок с числом — раскрыть ветвь</div>
@@ -541,9 +553,10 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
     </ul>
     <h5>Как читать связи</h5>
     <ul>
-      <li>Красная линия между карточками — брак; узелок на ней — точка, от которой вниз идут дети. Год в рамке — дата венчания по метрике.</li>
-      <li>Второй брак вынесен отдельной дугой над парой, чтобы линия не пересекала карточки.</li>
-      <li>Сплошная рамка карточки — документ; золотой пунктир — семейное древо без документа; красный пунктир — предание.</li>
+      <li>Цветная лента слева — линия рода; она повторяет скругление карточки и не выходит за её край.</li>
+      <li>Красная линия между карточками — брак, узелок — точка, от которой вниз идут дети. Год в рамке — дата венчания по метрике.</li>
+      <li>Кружок стоит на линии потомства, а не на карточке: число — сколько людей скрыто, «−» — свернуть раскрытую ветвь.</li>
+      <li>Сплошная рамка — документ; золотой пунктир — семейное древо без документа; красный пунктир — предание.</li>
     </ul>
   </div>
 </dialog>
@@ -563,7 +576,7 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
       <div><kbd>Enter</kbd> первый результат</div>
       <div><kbd>Esc</kbd> закрыть досье</div>
       <div><kbd>1</kbd><kbd>2</kbd><kbd>3</kbd> режимы просмотра</div>
-      <div><kbd>Клик по кружку</kbd> раскрыть ветвь</div>
+      <div><kbd>Кружок на линии</kbd> ветвь</div>
     </div>
   </div>
 </dialog>
@@ -811,11 +824,14 @@ CH.forEach(a=>a.sort((x,y)=>(yr(x.b)||9999)-(yr(y.b)||9999)));
 const GEN={};
 (function(){const walk=(id,g)=>{if(GEN[id]!==undefined)return;GEN[id]=g;(CH.get(id)||[]).forEach(c=>walk(c.id,g+1));};walk('maksim',0);
  PEOPLE.forEach(p=>{if(GEN[p.id]===undefined){const k=(CH.get(p.id)||[])[0];GEN[p.id]=k&&GEN[k.id]!==undefined?GEN[k.id]-1:(p.sp&&GEN[p.sp[0].id]!==undefined?GEN[p.sp[0].id]:0);}});})();
-function ancestors(id){const out=[];let cur=BY.get(id),guard=0;
-  while(cur&&guard++<40){out.push(cur.id);const nx=cur.fa&&BY.has(cur.fa)?cur.fa:(cur.mo&&BY.has(cur.mo)?cur.mo:null);cur=nx?BY.get(nx):null;}
+function ancestors(id){const out=[];let c=BY.get(id),guard=0;
+  while(c&&guard++<40){out.push(c.id);const nx=c.fa&&BY.has(c.fa)?c.fa:(c.mo&&BY.has(c.mo)?c.mo:null);c=nx?BY.get(nx):null;}
   return out;}
 const STAR='tatyana',PATH=ancestors(STAR);
-function descendants(id,acc){acc=acc||new Set();(CH.get(id)||[]).forEach(c=>{if(!acc.has(c.id)){acc.add(c.id);descendants(c.id,acc);}});return acc;}
+const DESC=new Map();
+function descendants(id){if(DESC.has(id))return DESC.get(id);
+  const acc=new Set();(CH.get(id)||[]).forEach(c=>{if(!acc.has(c.id)){acc.add(c.id);descendants(c.id).forEach(x=>acc.add(x));}});
+  DESC.set(id,acc);return acc;}
 const TEACHERS=PEOPLE.filter(p=>p.teacher).map(p=>p.id);
 const lifeTxt=p=>{const b=p.b?(p.bd?p.bd+' ':'')+p.b:'',d=p.d?(p.dd?p.dd+' ':'')+p.d:'';
   if(!b&&!d)return 'годы неизвестны';return (b||'?')+' — '+(d||(p.b?'…':'?'));};
@@ -826,20 +842,24 @@ const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 const SVGNS='http://www.w3.org/2000/svg';
-const mk=(t,attrs)=>{const e=document.createElementNS(SVGNS,t);if(attrs)for(const k in attrs)e.setAttribute(k,attrs[k]);return e;};
+const mk=(t,a)=>{const e=document.createElementNS(SVGNS,t);if(a)for(const k in a)e.setAttribute(k,a[k]);return e;};
+const shade=(hex,amt)=>{const n=parseInt(hex.slice(1),16);
+  const r=clamp((n>>16)+amt,0,255),g=clamp(((n>>8)&255)+amt,0,255),b=clamp((n&255)+amt,0,255);
+  return '#'+((1<<24)+(r<<16)+(g<<8)+b).toString(16).slice(1);};
 
 /* ==================================================================
    3. СОСТОЯНИЕ
    ================================================================== */
 const DEF={view:'tree',theme:'archive',orient:'v',detail:'full',scale:1,gapX:34,gapY:96,depth:8,curve:'round',
-  stroke:1.8,glow:.6,grain:'high',anim:420,spouses:true,collateral:true,legendOn:true,pathHL:true,grid:true,places:false,
+  stroke:1.8,glow:.6,grain:'high',anim:420,spouses:true,collateral:true,legendOn:true,pathHL:true,grid:true,places:true,
   sound:true,k:.92,tx:0,ty:0,query:'',teacherHL:false,sortKey:'birth',sortDir:1};
 const S=Object.assign({},DEF);
 const DEFAULT_COLLAPSE=['yakov','petr_a','praskovya','pavel_a','vladimir_n','ekaterina','serafima','alexey_k'];
 S.collapsed=new Set(DEFAULT_COLLAPSE);
+S.opened=new Set();
 S.lineFilter=new Set(Object.keys(LN));
 S.selected=null;S.hover=null;
-const cur=new Map();          /* актуальные прямоугольники: x, y, w, h */
+const cur=new Map();
 let LAY=null,nodeEls=new Map(),edgeEls=[],raf=0,anim=null,viewTween=null;
 const rectOf=id=>cur.get(id)||(LAY?LAY.rects.get(id):null);
 
@@ -869,10 +889,14 @@ function wrap(text,maxW,font,maxLines){meas.font=font;const words=String(text).s
   for(const w of words){const t=line?line+' '+w:w;if(meas.measureText(t).width<=maxW||!line)line=t;else{lines.push(line);line=w;if(lines.length===maxLines-1)break;}}
   if(line)lines.push(line);
   if(lines.length>maxLines)lines.length=maxLines;
-  const used=lines.join(' ').split(' ').length;
-  if(words.length>used){let last=lines[lines.length-1];while(meas.measureText(last+'…').width>maxW&&last.length>3)last=last.slice(0,-1);
+  if(words.length>lines.join(' ').split(' ').length){let last=lines[lines.length-1];
+    while(meas.measureText(last+'…').width>maxW&&last.length>3)last=last.slice(0,-1);
     lines[lines.length-1]=last+'…';}
   return lines;}
+function fitLine(text,maxW,font){meas.font=font;let t=String(text);
+  if(meas.measureText(t).width<=maxW)return t;
+  while(t.length>1&&meas.measureText(t+'…').width>maxW)t=t.slice(0,-1);
+  return t.replace(/[\s·]+$/,'')+'…';}
 const cardW=()=>Math.round(212*S.scale);
 const cardH=()=>Math.round((S.detail==='min'?48:S.detail==='life'?68:92)*S.scale);
 const spGap=()=>Math.round(34*S.scale);
@@ -880,7 +904,7 @@ function kidList(p){
   if(S.collapsed.has(p.id))return [];
   if((GEN[p.id]||0)+1>=S.depth)return [];
   let ks=(CH.get(p.id)||[]).filter(k=>!k.off);
-  if(!S.collateral)ks=ks.filter(k=>PATH.indexOf(k.id)>=0);
+  if(!S.collateral&&!S.opened.has(p.id))ks=ks.filter(k=>PATH.indexOf(k.id)>=0);
   return ks;}
 function buildLayout(){
   const cw=cardW(),ch=cardH(),sg=spGap(),gx=S.gapX,gy=S.gapY,horiz=S.orient==='h';
@@ -891,15 +915,16 @@ function buildLayout(){
     sps.forEach(s=>seen.add(s.id));
     const kids=kidList(p).filter(k=>!seen.has(k.id)).map(unit);
     const n=1+sps.length;
-    const blockCross=(horiz?ch:cw)*n+sg*(n-1);
-    return {p,sps,kids,blockCross,depth:GEN[p.id]||0,sub:0,cross:0};}
+    return {p,sps,kids,blockCross:(horiz?ch:cw)*n+sg*(n-1),depth:GEN[p.id]||0,sub:0,cross:0};}
   const root=unit(BY.get(S.legendOn?'maksim':'ivan_v'));
   const crossUnit=horiz?ch:cw;
   (function measure(u){u.kids.forEach(measure);
     const total=u.kids.reduce((a,k)=>a+k.sub,0)+gx*Math.max(0,u.kids.length-1);
     u.sub=Math.max(u.blockCross,total);})(root);
   const depthStep=(horiz?cw:ch)+gy;
-  const rects=new Map(),links=[],edges=[];
+  const rects=new Map(),links=[],edges=[],badges=new Map();
+  const br=clamp(9*S.scale,5.5,Math.min(gy*.13,sg*.42)),bd=br+4;
+  function rendered(u){let n=u.kids.length;u.kids.forEach(k=>n+=rendered(k));return n;}
   (function place(u,start){
     u.cross=start+(u.sub-u.blockCross)/2;
     const total=u.kids.reduce((a,k)=>a+k.sub,0)+gx*Math.max(0,u.kids.length-1);
@@ -909,19 +934,30 @@ function buildLayout(){
       rects.set(m.id,{x:horiz?u.depth*depthStep:off,y:horiz?off:u.depth*depthStep,w:cw,h:ch,main:i===0});});
     u.sps.forEach((s,i)=>{const rec=(u.p.sp||[]).find(x=>x.id===s.id)||{};
       links.push({a:u.p.id,b:s.id,idx:i,year:(String(rec.d||'').match(/\d{4}/)||[''])[0]});});
+    /* кружок ветвления — на линии потомства, вне карточки */
+    if((CH.get(u.p.id)||[]).filter(k=>!k.off).length){
+      const hidden=Math.max(0,descendants(u.p.id).size-rendered(u));
+      const co=u.sps.length?u.sps[0].id:null;
+      let lx,ly;
+      if(horiz){lx=u.sps.length?cw/2+bd:cw+bd;ly=u.sps.length?ch+sg/2:ch/2;}
+      else{lx=u.sps.length?cw+sg/2:cw/2;ly=ch+bd;}
+      badges.set(u.p.id,{pid:u.p.id,lx,ly,r:br,hidden,co,collapsed:S.collapsed.has(u.p.id)});}
     const f=fam++;
     u.kids.forEach(k=>{
-      const co=k.p.fa===u.p.id?k.p.mo:k.p.fa;
-      const coId=u.sps.some(s=>s.id===co)?co:null;
-      edges.push({from:u.p.id,to:k.p.id,co:coId,off:((f%3)-1)*Math.min(7,gy*.13)});
+      const coId=k.p.fa===u.p.id?k.p.mo:k.p.fa;
+      edges.push({from:u.p.id,to:k.p.id,co:u.sps.some(s=>s.id===coId)?coId:null,
+                  off:((f%3)-1)*Math.min(5,gy*.08)});
       place(k,c);c+=k.sub+gx;});
   })(root,0);
   let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;
   rects.forEach(r=>{x0=Math.min(x0,r.x);y0=Math.min(y0,r.y);x1=Math.max(x1,r.x+r.w);y1=Math.max(y1,r.y+r.h);});
+  badges.forEach(b=>{const r=rects.get(b.pid);if(!r)return;
+    x0=Math.min(x0,r.x+b.lx-b.r);y0=Math.min(y0,r.y+b.ly-b.r);
+    x1=Math.max(x1,r.x+b.lx+b.r);y1=Math.max(y1,r.y+b.ly+b.r);});
   if(!rects.size){x0=y0=0;x1=y1=100;}
-  return {rects,links,edges,bbox:{x0,y0,x1,y1},depthStep,cw,ch,gy,horiz};}
+  return {rects,links,edges,badges,bbox:{x0,y0,x1,y1},depthStep,cw,ch,gy,sg,horiz};}
 
-/* ---- геометрия связей: линии идут только по пустым коридорам ---- */
+/* ---- линии идут только по пустым коридорам ---- */
 const stemLen=()=>clamp(LAY.gy*.18,6,16);
 function unionPoint(pid,coId){
   const a=rectOf(pid);if(!a)return null;
@@ -938,8 +974,7 @@ function polyPath(pts,r){
   for(let i=1;i<pts.length-1;i++){
     const p=pts[i],a=pts[i-1],b=pts[i+1];
     const v1x=p.x-a.x,v1y=p.y-a.y,v2x=b.x-p.x,v2y=b.y-p.y;
-    const l1=Math.hypot(v1x,v1y),l2=Math.hypot(v2x,v2y);
-    const rr=Math.min(r,l1/2,l2/2);
+    const l1=Math.hypot(v1x,v1y),l2=Math.hypot(v2x,v2y),rr=Math.min(r,l1/2,l2/2);
     if(!(rr>0.6)){d+=` L${p.x.toFixed(2)},${p.y.toFixed(2)}`;continue;}
     d+=` L${(p.x-v1x/l1*rr).toFixed(2)},${(p.y-v1y/l1*rr).toFixed(2)}`+
        ` Q${p.x.toFixed(2)},${p.y.toFixed(2)} ${(p.x+v2x/l2*rr).toFixed(2)},${(p.y+v2y/l2*rr).toFixed(2)}`;}
@@ -950,19 +985,22 @@ function edgePath(e){
   if(!a||!t||!U)return '';
   if(LAY.horiz){
     const cy=t.y+t.h/2;
-    if(S.curve==='bezier'){
-      const dx=Math.max(24,t.x-U.sx);
+    if(S.curve==='bezier'){const dx=Math.max(24,t.x-U.sx);
       return `M${U.x.toFixed(2)},${U.y.toFixed(2)} L${U.sx.toFixed(2)},${U.sy.toFixed(2)}`+
              ` C${(U.sx+dx*.5).toFixed(2)},${U.sy.toFixed(2)} ${(t.x-dx*.5).toFixed(2)},${cy.toFixed(2)} ${t.x.toFixed(2)},${cy.toFixed(2)}`;}
     const busX=a.x+a.w+LAY.gy*.5+e.off;
     return polyPath([U,{x:busX,y:U.y},{x:busX,y:cy},{x:t.x,y:cy}],S.curve==='round'?14:0);}
   const cx=t.x+t.w/2;
-  if(S.curve==='bezier'){
-    const dy=Math.max(24,t.y-U.sy);
+  if(S.curve==='bezier'){const dy=Math.max(24,t.y-U.sy);
     return `M${U.x.toFixed(2)},${U.y.toFixed(2)} L${U.sx.toFixed(2)},${U.sy.toFixed(2)}`+
            ` C${U.sx.toFixed(2)},${(U.sy+dy*.5).toFixed(2)} ${cx.toFixed(2)},${(t.y-dy*.5).toFixed(2)} ${cx.toFixed(2)},${t.y.toFixed(2)}`;}
   const busY=a.y+a.h+LAY.gy*.5+e.off;
   return polyPath([U,{x:U.x,y:busY},{x:cx,y:busY},{x:cx,y:t.y}],S.curve==='round'?14:0);}
+function stubPath(b){
+  const r=rectOf(b.pid),U=unionPoint(b.pid,b.co);if(!r||!U)return '';
+  const bx=r.x+b.lx,by=r.y+b.ly;
+  return LAY.horiz?`M${U.x.toFixed(2)},${U.y.toFixed(2)} L${(bx-b.r).toFixed(2)},${by.toFixed(2)}`
+                  :`M${U.x.toFixed(2)},${U.y.toFixed(2)} L${bx.toFixed(2)},${(by-b.r).toFixed(2)}`;}
 function linkGeom(l){
   const a=rectOf(l.a),b=rectOf(l.b);if(!a||!b)return null;
   const rail=Math.min(16,LAY.gy*.3);
@@ -973,49 +1011,59 @@ function linkGeom(l){
     const y=a.y+a.h/2;
     return {d:`M${(a.x+a.w).toFixed(2)},${y.toFixed(2)} L${b.x.toFixed(2)},${y.toFixed(2)}`,
             knot:{x:(a.x+a.w+b.x)/2,y},chip:{x:(a.x+a.w+b.x)/2,y:y-14*S.scale}};}
-  if(LAY.horiz){
-    const x=a.x-rail,y1=a.y+a.h*.72,y2=b.y+b.h/2;
-    return {d:polyPath([{x:a.x,y:y1},{x,y:y1},{x,y:y2},{x:b.x,y:y2}],8),
-            knot:null,chip:{x,y:(y1+y2)/2}};}
+  if(LAY.horiz){const x=a.x-rail,y1=a.y+a.h*.72,y2=b.y+b.h/2;
+    return {d:polyPath([{x:a.x,y:y1},{x,y:y1},{x,y:y2},{x:b.x,y:y2}],8),knot:null,chip:{x,y:(y1+y2)/2}};}
   const y=a.y-rail,x1=a.x+a.w*.72,x2=b.x+b.w/2;
-  return {d:polyPath([{x:x1,y:a.y},{x:x1,y},{x:x2,y},{x:x2,y:b.y}],8),
-          knot:null,chip:{x:(x1+x2)/2,y}};}
-function nodeInner(p,w,h){
+  return {d:polyPath([{x:x1,y:a.y},{x:x1,y},{x:x2,y},{x:x2,y:b.y}],8),knot:null,chip:{x:(x1+x2)/2,y}};}
+/* ---- карточка ---- */
+function stripePath(w,h,s){
+  const r=10*s,sw=Math.max(2.6,4*s);
+  const yt=r-Math.sqrt(Math.max(0,r*r-(r-sw)*(r-sw)));
+  return `M0,${r.toFixed(2)} A${r},${r} 0 0 1 ${sw.toFixed(2)},${yt.toFixed(2)}`+
+         ` L${sw.toFixed(2)},${(h-yt).toFixed(2)} A${r},${r} 0 0 1 0,${(h-r).toFixed(2)} Z`;}
+function nodeInner(p,w,h,badge){
   const s=S.scale,pad=Math.round(15*s),fsN=+(15*s).toFixed(1),fsY=+(11*s).toFixed(1),fsO=+(10.5*s).toFixed(1);
-  const lines=wrap(p.n,w-pad-12,`600 ${fsN}px "Cormorant Garamond",Georgia,serif`,2);
+  const inner=w-pad-12;
+  const lines=wrap(p.n,inner,`600 ${fsN}px "Cormorant Garamond",Georgia,serif`,2);
   let out=`<rect class="card" x="0" y="0" width="${w}" height="${h}" rx="${10*s}"/>`+
-          `<rect x="0" y="0" width="${4.5*s}" height="${h}" rx="${2.2*s}" fill="${colorOf(p)}"/>`+
+          `<path class="stripe" d="${stripePath(w,h,s)}" fill="url(#st-${p.ln})"/>`+
           `<rect class="ring" x="${-4*s}" y="${-4*s}" width="${w+8*s}" height="${h+8*s}" rx="${13*s}" stroke-width="${1.4*s}"/>`;
   const top=S.detail==='min'?(h/2-(lines.length-1)*fsN*.56+fsN*.34):20*s;
   lines.forEach((t,i)=>{out+=`<text class="nm" x="${pad}" y="${(top+i*fsN*1.14).toFixed(1)}" font-size="${fsN}">${esc(t)}</text>`;});
   if(S.detail!=='min'){
-    const yrs=shortLife(p)+(S.places&&p.bp?' · '+p.bp:'');
+    const raw=shortLife(p)+(S.places&&p.bp?' · '+p.bp:'');
+    const yrs=fitLine(raw,inner,`${fsY}px Menlo,Consolas,monospace`);
     out+=`<text class="yr" x="${pad}" y="${(h-(S.detail==='full'?31:14)*s).toFixed(1)}" font-size="${fsY}">${esc(yrs)}</text>`;}
   if(S.detail==='full'){
-    const oc=wrap(p.oc==='—'?(p.ln==='legend'?'предание':'—'):p.oc,w-pad-12,`${fsO}px "Manrope",system-ui,sans-serif`,1)[0]||'';
+    const oc=fitLine(p.oc==='—'?(p.ln==='legend'?'предание':'—'):p.oc,inner,`${fsO}px "Manrope",system-ui,sans-serif`);
     out+=`<text class="oc" x="${pad}" y="${(h-13*s).toFixed(1)}" font-size="${fsO}">${esc(oc)}</text>`;}
   if(p.star)out+=`<circle class="seal" cx="${w-17*s}" cy="${17*s}" r="${9.5*s}"/>`+
                  `<text class="sealt" x="${w-17*s}" y="${21*s}" font-size="${11*s}">★</text>`;
-  const hidden=(S.collapsed.has(p.id)||((GEN[p.id]||0)+1>=S.depth))?descendants(p.id).size:0;
-  if(hidden>0&&(CH.get(p.id)||[]).length){
-    const bx=LAY&&LAY.horiz?w:w-16*s, by=LAY&&LAY.horiz?h-16*s:h;
-    out+=`<g class="badge" data-act="toggle" transform="translate(${bx},${by})">`+
-         `<circle r="${10.5*s}" stroke-width="1.3"/><text y="${3.6*s}" font-size="${10*s}">${S.collapsed.has(p.id)?'+':''}${hidden}</text></g>`;}
+  if(badge){
+    const label=badge.hidden>0?(badge.collapsed?'+':'')+badge.hidden:'−';
+    const fs=(badge.r*(label.length>2?.86:1.08)).toFixed(1);
+    if(badge.hidden===0)out+=`<circle class="jdot" cx="${badge.lx.toFixed(2)}" cy="${badge.ly.toFixed(2)}" r="${(badge.r*.42).toFixed(2)}"/>`;
+    out+=`<g class="badge${badge.hidden>0?' has-hidden':''}" data-act="toggle" transform="translate(${badge.lx.toFixed(2)},${badge.ly.toFixed(2)})">`+
+         `<circle r="${badge.r.toFixed(2)}"/><text y="${(badge.r*.36).toFixed(2)}" font-size="${fs}">${esc(label)}</text></g>`;}
   return out;}
 
 /* ==================================================================
    6. РЕНДЕР
    ================================================================== */
-const chart=$('#chart');
-chart.innerHTML=`<defs>
+function defsMarkup(gridColor){
+  let grads='';Object.keys(LN).forEach(k=>{grads+=
+    `<linearGradient id="st-${k}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${LN[k].c}"/>`+
+    `<stop offset="1" stop-color="${shade(LN[k].c,-42)}"/></linearGradient>`;});
+  return `<defs>${grads}
   <filter id="cardShadow" x="-30%" y="-30%" width="170%" height="180%">
     <feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".30"/></filter>
   <filter id="glowF" x="-60%" y="-60%" width="220%" height="220%">
     <feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
   <pattern id="gridP" width="46" height="46" patternUnits="userSpaceOnUse">
-    <path d="M46 0H0V46" fill="none" stroke="var(--grid)" stroke-width="1"/></pattern>
-</defs>
-<rect id="gridRect" x="0" y="0" width="100%" height="100%" fill="url(#gridP)" opacity=".55"/>
+    <path d="M46 0H0V46" fill="none" stroke="${gridColor}" stroke-width="1"/></pattern></defs>`;}
+const chart=$('#chart');
+chart.innerHTML=defsMarkup('var(--grid)')+
+`<rect id="gridRect" x="0" y="0" width="100%" height="100%" fill="url(#gridP)" opacity=".5"/>
 <g id="viewport"><g id="gens"></g><g id="edges"></g><g id="nodes"></g><g id="fx"></g></g>`;
 const VP=$('#viewport'),GN=$('#gens'),EN=$('#edges'),NN=$('#nodes'),FX=$('#fx');
 function render(animate){
@@ -1028,31 +1076,30 @@ function render(animate){
       g.style.animationDelay=Math.min(600,(GEN[id]||0)*55)+'ms';setTimeout(()=>g.classList.remove('enter'),700);}
     else{const c=cur.get(id)||{x:r.x,y:r.y};c.w=r.w;c.h=r.h;cur.set(id,c);}
     g.setAttribute('class','node'+(p.ev==='legend'?' legend':p.ev==='family'?' family':'')+(p.star?' star':''));
-    g.innerHTML=nodeInner(p,r.w,r.h);});
+    g.innerHTML=nodeInner(p,r.w,r.h,r.main?LAY.badges.get(id):null);});
   nodeEls.forEach((g,id)=>{if(!keep.has(id)){g.remove();nodeEls.delete(id);cur.delete(id);}});
   EN.innerHTML='';edgeEls=[];
   LAY.links.forEach(l=>{const el=mk('path',{class:'mlink'});EN.appendChild(el);edgeEls.push({kind:'link',el,l});});
   LAY.edges.forEach(e=>{const el=mk('path',{class:'edge','stroke-width':S.stroke});EN.appendChild(el);edgeEls.push({kind:'edge',el,e});});
+  LAY.badges.forEach(b=>{if(b.hidden>0){const el=mk('path',{class:'stub'});EN.appendChild(el);edgeEls.push({kind:'stub',el,b});}});
   LAY.links.forEach(l=>{
     const g=linkGeom(l);if(!g)return;
     if(g.knot){const c=mk('circle',{class:'mknot',r:2.8*S.scale});EN.appendChild(c);edgeEls.push({kind:'knot',el:c,l});}
     if(l.year&&S.detail!=='min'){
-      const w=Math.round(30*S.scale),h=Math.round(14*S.scale);
-      const chip=mk('g',{class:'mchip'});
+      const w=Math.round(30*S.scale),h=Math.round(14*S.scale),chip=mk('g',{class:'mchip'});
       chip.appendChild(mk('rect',{x:-w/2,y:-h/2,width:w,height:h,rx:h/2,'stroke-width':1}));
       const t=mk('text',{y:3.4*S.scale,'font-size':(9*S.scale).toFixed(1)});t.textContent=l.year;chip.appendChild(t);
       EN.appendChild(chip);edgeEls.push({kind:'chip',el:chip,l});}});
   GN.innerHTML='';
-  if(S.grid){const b=LAY.bbox,roman=['I','II','III','IV','V','VI','VII','VIII'];
+  if(S.grid){const b=LAY.bbox,roman=['I','II','III','IV','V','VI','VII','VIII'],go=LAY.gy*.62;
     for(let d=0;d<S.depth;d++){
-      const pos=d*LAY.depthStep;
-      const t=mk('text',{class:'genlab'});t.textContent=roman[d]||d+1;
-      if(LAY.horiz){t.setAttribute('x',pos+LAY.cw/2-6);t.setAttribute('y',b.y0-26);}
-      else{t.setAttribute('x',b.x0-46);t.setAttribute('y',pos+LAY.ch/2+5);}
+      const pos=d*LAY.depthStep,t=mk('text',{class:'genlab'});t.textContent=roman[d]||d+1;
+      if(LAY.horiz){t.setAttribute('x',pos+LAY.cw/2-6);t.setAttribute('y',b.y0-30);}
+      else{t.setAttribute('x',b.x0-48);t.setAttribute('y',pos+LAY.ch/2+5);}
       GN.appendChild(t);
       const ln=mk('line',{class:'genline'});
-      if(LAY.horiz){ln.setAttribute('x1',pos-14);ln.setAttribute('x2',pos-14);ln.setAttribute('y1',b.y0-16);ln.setAttribute('y2',b.y1+16);}
-      else{ln.setAttribute('x1',b.x0-24);ln.setAttribute('x2',b.x1+24);ln.setAttribute('y1',pos-18);ln.setAttribute('y2',pos-18);}
+      if(LAY.horiz){ln.setAttribute('x1',pos-go);ln.setAttribute('x2',pos-go);ln.setAttribute('y1',b.y0-18);ln.setAttribute('y2',b.y1+18);}
+      else{ln.setAttribute('x1',b.x0-26);ln.setAttribute('x2',b.x1+26);ln.setAttribute('y1',pos-go);ln.setAttribute('y2',pos-go);}
       GN.appendChild(ln);}}
   $('#gridRect').style.display=S.grid?'':'none';
   applyClasses();
@@ -1061,8 +1108,7 @@ function render(animate){
   anim={from,to:LAY.rects,t0:performance.now(),dur:(animate===false||reduced)?0:S.anim};
   loop();drawMini();}
 function applyClasses(){
-  const q=S.query.trim().toLowerCase();
-  const selPath=S.selected?ancestors(S.selected):[];
+  const q=S.query.trim().toLowerCase(),selPath=S.selected?ancestors(S.selected):[];
   nodeEls.forEach((g,id)=>{
     const p=BY.get(id);let cls='node'+(p.ev==='legend'?' legend':p.ev==='family'?' family':'')+(p.star?' star':'');
     if(S.selected===id)cls+=' sel';
@@ -1084,6 +1130,7 @@ function applyPositions(){
   nodeEls.forEach((g,id)=>{const r=cur.get(id);if(r)g.setAttribute('transform',`translate(${r.x.toFixed(2)},${r.y.toFixed(2)})`);});
   edgeEls.forEach(o=>{
     if(o.kind==='edge'){const d=edgePath(o.e);if(d)o.el.setAttribute('d',d);return;}
+    if(o.kind==='stub'){const d=stubPath(o.b);if(d)o.el.setAttribute('d',d);return;}
     const g=linkGeom(o.l);if(!g)return;
     if(o.kind==='link')o.el.setAttribute('d',g.d);
     else if(o.kind==='knot'){o.el.setAttribute('cx',g.knot.x.toFixed(2));o.el.setAttribute('cy',g.knot.y.toFixed(2));}
@@ -1106,7 +1153,6 @@ function frame(now){
 function settle(){if(anim){anim.to.forEach((r,id)=>cur.set(id,{x:r.x,y:r.y,w:r.w,h:r.h}));anim=null;}
   if(viewTween){S.tx=viewTween.t.tx;S.ty=viewTween.t.ty;S.k=viewTween.t.k;viewTween=null;}
   applyPositions();}
-/* --- вид --- */
 const drawerOpen=()=>$('#drawer').classList.contains('on');
 const vpW=()=>chart.clientWidth-(drawerOpen()&&window.innerWidth>980?Math.min(404,chart.clientWidth*.42):0);
 const vpH=()=>chart.clientHeight-(drawerOpen()&&window.innerWidth<=980?chart.clientHeight*.45:0);
@@ -1186,8 +1232,15 @@ NN.addEventListener('pointerout',e=>{const g=e.target.closest('.node');if(!g)ret
   S.hover=null;applyClasses();});
 function zoomAt(cx,cy,f){const k=clamp(S.k*f,.12,2.6),r=k/S.k;
   S.tx=cx-(cx-S.tx)*r;S.ty=cy-(cy-S.ty)*r;S.k=k;viewTween=null;applyPositions();}
-function toggleBranch(id){if(S.collapsed.has(id))S.collapsed.delete(id);else S.collapsed.add(id);
-  Snd.tick(1100);render(true);}
+function toggleBranch(id){
+  const b=LAY&&LAY.badges.get(id);
+  if(b&&b.hidden>0){
+    if(S.collapsed.has(id))S.collapsed.delete(id);
+    else if((GEN[id]||0)+1>=S.depth)S.depth=Math.min(8,(GEN[id]||0)+2);
+    else if(!S.collateral)S.opened.add(id);
+    else S.collapsed.delete(id);
+  }else S.collapsed.add(id);
+  syncUI();Snd.tick(1100);render(true);}
 
 /* ==================================================================
    9. ДОСЬЕ
@@ -1281,7 +1334,7 @@ function drawTimeline(){
       <rect x="0" y="${y-6}" width="236" height="${rowH-2}" fill="${S.selected===p.id?'color-mix(in srgb,var(--gold) 20%,transparent)':'transparent'}"/>
       <circle cx="14" cy="${y+9}" r="4" fill="${colorOf(p)}"/>
       <text x="26" y="${y+8}" fill="${hit?'var(--gold)':'var(--text)'}" font-family="Cormorant Garamond,Georgia,serif" font-size="14">${esc(p.n.length>26?p.n.slice(0,25)+'…':p.n)}</text>
-      <text x="26" y="${y+20}" fill="var(--text3)" font-family="ui-monospace,monospace" font-size="9.5">${esc(shortLife(p))}</text></g>`;});
+      <text x="26" y="${y+20}" fill="var(--text3)" font-family="ui-monospace,monospace" font-size="9.5">${esc(shortLife(p))}${S.places&&p.bp?' · '+esc(p.bp):''}</text></g>`;});
   nm.innerHTML=n;
   const sv=$('#tlSvg');sv.setAttribute('width',W);sv.setAttribute('height',H);
   let s='';for(let y=1700;y<=2000;y+=25)s+=`<line x1="${X(y)}" y1="0" x2="${X(y)}" y2="${H}" stroke="var(--grid)"/>`;
@@ -1360,7 +1413,8 @@ function gotoPerson(id){
   const p=BY.get(id);
   if(p.off){selectPerson(id,false);toast('Персона вне схемы — показана в досье');return;}
   ancestors(id).forEach(a=>S.collapsed.delete(a));
-  if(!S.collateral&&PATH.indexOf(id)<0)S.collateral=true;
+  if(!S.collateral&&PATH.indexOf(id)<0){let c=BY.get(id);
+    while(c){const par=c.fa||c.mo;if(par&&PATH.indexOf(par)>=0)S.opened.add(par);c=par?BY.get(par):null;}}
   if((GEN[id]||0)+1>S.depth)S.depth=Math.min(8,(GEN[id]||0)+1);
   syncUI();
   if(S.view!=='tree')switchView('tree');
@@ -1416,7 +1470,7 @@ $$('#segTheme button').forEach(b=>b.addEventListener('click',()=>{S.theme=b.data
   drawMini();if(S.view==='time')drawTimeline();toast('Палитра: '+b.textContent);}));
 const switches={swSpouses:'spouses',swCollateral:'collateral',swLegend:'legendOn',swPath:'pathHL',swGrid:'grid',swPlaces:'places'};
 Object.keys(switches).forEach(id=>$('#'+id).addEventListener('click',()=>{
-  const k=switches[id];S[k]=!S[k];syncUI();Snd.tick(S[k]?1400:900);
+  const k=switches[id];S[k]=!S[k];if(k==='collateral'&&S[k])S.opened.clear();syncUI();Snd.tick(S[k]?1400:900);
   if(k==='pathHL')applyClasses();else if(k==='grid')render(false);else relayout();}));
 $('#soundBtn').addEventListener('click',()=>{S.sound=!S.sound;syncUI();if(S.sound){Snd.ensure();Snd.chime();}
   toast(S.sound?'Звук интерфейса включён':'Звук выключен');});
@@ -1427,27 +1481,28 @@ $('#hStar').addEventListener('click',focusStar);
 $('#hOrient').addEventListener('click',()=>{S.orient=S.orient==='v'?'h':'v';syncUI();relayout();setTimeout(()=>fit(true),60);});
 function focusStar(){
   ancestors(STAR).forEach(a=>S.collapsed.delete(a));
-  S.collateral=true;if(S.depth<8)S.depth=8;syncUI();
+  S.collateral=true;S.opened.clear();if(S.depth<8)S.depth=8;syncUI();
   if(S.view!=='tree')switchView('tree');
   render(true);setTimeout(()=>{centerOn(STAR,Math.max(.9,S.k),.6);selectPerson(STAR,false);pulse(STAR);Snd.chime();},70);}
-$('#bExpand').addEventListener('click',()=>{S.collapsed.clear();S.depth=8;syncUI();relayout();setTimeout(()=>fit(true),80);toast('Все ветви развёрнуты');});
-$('#bCollapse').addEventListener('click',()=>{
+$('#bExpand').addEventListener('click',()=>{S.collapsed.clear();S.opened.clear();S.collateral=true;S.depth=8;syncUI();
+  relayout();setTimeout(()=>fit(true),80);toast('Все ветви развёрнуты');});
+$('#bCollapse').addEventListener('click',()=>{S.opened.clear();
   S.collapsed=new Set(PEOPLE.filter(p=>(CH.get(p.id)||[]).length&&(GEN[p.id]||0)>=3&&PATH.indexOf(p.id)<0).map(p=>p.id));
   relayout();setTimeout(()=>fit(true),80);toast('Боковые ветви свёрнуты');});
 $('#bRandom').addEventListener('click',()=>{const pool=PEOPLE.filter(p=>!p.off);
   const p=pool[Math.floor(Math.random()*pool.length)];gotoPerson(p.id);toast('Случайная персона: '+p.n);});
 $('#bReset').addEventListener('click',()=>{
   const sound=S.sound;Object.assign(S,DEF);S.sound=sound;
-  S.collapsed=new Set(DEFAULT_COLLAPSE);S.lineFilter=new Set(Object.keys(LN));
+  S.collapsed=new Set(DEFAULT_COLLAPSE);S.opened=new Set();S.lineFilter=new Set(Object.keys(LN));
   S.selected=null;S.teacherHL=false;S.hover=null;S.query='';$('#q').value='';
   closeDrawer();syncUI();searchUpdate();drawFilters();drawRegistry();render(true);
   setTimeout(()=>centerOn(STAR,.92,.62),90);Snd.chime();toast('Настройки сброшены','ok');});
 $$('[data-preset]').forEach(b=>b.addEventListener('click',()=>{
   const p=b.dataset.preset;
-  if(p==='line'){S.collateral=false;S.collapsed.clear();S.depth=8;S.teacherHL=false;syncUI();relayout();setTimeout(()=>fit(true),80);
-    toast('Прямая линия: 7 поколений к Татьяне Константиновне');}
-  if(p==='all'){S.collateral=true;S.collapsed.clear();S.depth=8;S.teacherHL=false;syncUI();relayout();setTimeout(()=>fit(true),80);
-    toast('Показаны все ветви рода');}
+  if(p==='line'){S.collateral=false;S.collapsed.clear();S.opened.clear();S.depth=8;S.teacherHL=false;syncUI();relayout();
+    setTimeout(()=>fit(true),80);toast('Прямая линия: 7 поколений к Татьяне Константиновне');}
+  if(p==='all'){S.collateral=true;S.collapsed.clear();S.opened.clear();S.depth=8;S.teacherHL=false;syncUI();relayout();
+    setTimeout(()=>fit(true),80);toast('Показаны все ветви рода');}
   if(p==='teachers'){S.teacherHL=!S.teacherHL;S.collapsed.clear();S.collateral=true;S.depth=8;syncUI();relayout();
     toast(S.teacherHL?'Учительская династия: '+TEACHERS.length+' педагогов с 1839 года':'Подсветка педагогов снята');}
   if(p==='star')focusStar();}));
@@ -1462,7 +1517,7 @@ window.addEventListener('keydown',e=>{
   if(k==='f')fit(true);
   if(k==='t')focusStar();
   if(k==='r'){S.orient=S.orient==='v'?'h':'v';syncUI();relayout();setTimeout(()=>fit(true),60);}
-  if(k==='e'){S.collapsed.clear();S.depth=8;syncUI();relayout();setTimeout(()=>fit(true),60);}
+  if(k==='e'){S.collapsed.clear();S.opened.clear();S.collateral=true;S.depth=8;syncUI();relayout();setTimeout(()=>fit(true),60);}
   if(k==='+'||k==='=')zoomAt(vpW()/2,vpH()/2,1.2);
   if(k==='-')zoomAt(vpW()/2,vpH()/2,1/1.2);
   if(k==='escape')closeDrawer();
@@ -1481,9 +1536,9 @@ function themeVals(){const cs=getComputedStyle(document.documentElement),g=n=>cs
     gold:g('--gold'),wax:g('--wax'),blue:g('--blue'),magenta:g('--magenta'),field:g('--field'),field2:g('--field2')};}
 function exportSVG(){
   settle();
-  const T=themeVals(),b=LAY.bbox,pad=70,headH=112,footH=92;
-  const W=Math.ceil(b.x1-b.x0+pad*2+80),H=Math.ceil(b.y1-b.y0+pad*2+headH+footH);
-  const ox=pad+50-b.x0,oy=pad+headH-b.y0;
+  const T=themeVals(),b=LAY.bbox,pad=70,headH=112,footH=96;
+  const W=Math.ceil(b.x1-b.x0+pad*2+90),H=Math.ceil(b.y1-b.y0+pad*2+headH+footH);
+  const ox=pad+56-b.x0,oy=pad+headH-b.y0;
   const css=`
   .card{fill:${T.card};stroke:${T.cardEdge};stroke-width:1}
   .node.family .card{stroke-dasharray:5 3;stroke:${T.gold}}
@@ -1495,40 +1550,44 @@ function exportSVG(){
   .nm{fill:${T.cardInk};font-family:"Cormorant Garamond",Georgia,serif;font-weight:600}
   .yr{fill:${T.cardInk2};font-family:ui-monospace,Menlo,Consolas,monospace}
   .oc{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;opacity:.9}
-  .badge circle{fill:${T.card};stroke:${T.cardEdge}}
+  .jdot{fill:${T.edge}}
+  .node.star .jdot{fill:${T.gold}}
+  .badge{opacity:0}
+  .badge.has-hidden{opacity:1}
+  .badge circle{fill:${T.card};stroke:${T.cardEdge};stroke-width:1.2}
   .badge text{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;font-weight:700;text-anchor:middle}
+  .badge.has-hidden circle{fill:${T.gold};stroke:${T.wax}}
+  .badge.has-hidden text{fill:#20160A}
   .ring{fill:none;stroke:${T.gold}}
   .seal{fill:${T.wax}}.sealt{fill:#FFE9C9;font-family:"Manrope",sans-serif;font-weight:700;text-anchor:middle}
   .edge{fill:none;stroke:${T.edge};stroke-linecap:round;stroke-linejoin:round;opacity:.9}
   .edge.hl{stroke:${T.gold};opacity:1}.edge.focus{stroke:${T.blue};opacity:1}.edge.hot{stroke:${T.magenta};opacity:1}
+  .stub{fill:none;stroke:${T.edge};stroke-width:1.4;stroke-dasharray:3 4;opacity:.85}
   .mlink{stroke:${T.wax};stroke-width:1.6;fill:none;opacity:.8;stroke-linecap:round}
   .mknot{fill:${T.wax}}
   .mchip rect{fill:${T.field2};stroke:${T.wax};stroke-opacity:.5}
   .mchip text{fill:${T.text2};font-family:ui-monospace,monospace;text-anchor:middle}
-  .genlab{fill:${T.text3};font-family:Georgia,serif;font-size:15px;opacity:.6}
-  .genline{stroke:${T.grid};stroke-width:1;stroke-dasharray:2 8}
+  .genlab{fill:${T.text3};font-family:Georgia,serif;font-size:15px;opacity:.55}
+  .genline{stroke:${T.grid};stroke-width:1;stroke-dasharray:2 9}
   .ttl{fill:${T.text};font-family:"Cormorant Garamond",Georgia,serif;font-size:30px;font-weight:700}
   .sub{fill:${T.text3};font-family:"Manrope",system-ui,sans-serif;font-size:12px}
   .lg{fill:${T.text2};font-family:"Manrope",system-ui,sans-serif;font-size:11px}`;
   let leg='',lx=pad;
-  Object.keys(LN).forEach(k=>{leg+=`<rect x="${lx}" y="${H-52}" width="11" height="11" rx="3" fill="${LN[k].c}"/>`+
-    `<text class="lg" x="${lx+17}" y="${H-43}">${esc(LN[k].n)}</text>`;lx+=Math.max(100,LN[k].n.length*8+50);});
+  Object.keys(LN).forEach(k=>{leg+=`<rect x="${lx}" y="${H-54}" width="11" height="11" rx="3" fill="${LN[k].c}"/>`+
+    `<text class="lg" x="${lx+17}" y="${H-45}">${esc(LN[k].n)}</text>`;lx+=Math.max(100,LN[k].n.length*8+50);});
   return `<?xml version="1.0" encoding="UTF-8"?>
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
-<defs>
- <linearGradient id="bgG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${T.field}"/><stop offset="1" stop-color="${T.field2}"/></linearGradient>
- <filter id="cardShadow" x="-30%" y="-30%" width="170%" height="180%"><feDropShadow dx="0" dy="3" stdDeviation="4" flood-color="#000" flood-opacity=".30"/></filter>
- <filter id="glowF" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="5" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-</defs>
+${defsMarkup(T.grid)}
 <style>${css}</style>
-<rect width="${W}" height="${H}" fill="url(#bgG)"/>
+<rect width="${W}" height="${H}" fill="${T.field}"/>
+<rect width="${W}" height="${H}" fill="url(#gridP)" opacity=".35"/>
 <rect x="18" y="18" width="${W-36}" height="${H-36}" fill="none" stroke="${T.gold}" stroke-opacity=".35"/>
 <text class="ttl" x="${pad}" y="62">Род Максимовых · Белебей</text>
 <text class="sub" x="${pad}" y="84">${S.collateral?'Все ветви':'Прямая линия'} · поколений: ${S.depth} · персон на схеме: ${LAY.rects.size} · палитра «${S.theme==='archive'?'Архив':S.theme==='parchment'?'Пергамент':'Ночь'}»</text>
 <text class="sub" x="${pad}" y="102">★ Татьяна Константиновна Максимова (12.12.1919 — 24.08.1983), заслуженный учитель школы РСФСР, почётный гражданин Белебея</text>
 <g transform="translate(${ox},${oy})">${GN.innerHTML}${EN.innerHTML}${NN.innerHTML}</g>
 ${leg}
-<text class="sub" x="${pad}" y="${H-24}">Красная линия — брак, узелок — точка рождения детей. Пунктир — предание или сведения без документа. Источники: НА РБ ф. И-294; НА РТ ф. 4; ЦГИА СПб; древо Н. К. Максимова.</text>
+<text class="sub" x="${pad}" y="${H-26}">Красная линия — брак, узелок — точка рождения детей; кружок с числом на линии — скрытые потомки. Пунктир — предание или сведения без документа.</text>
 </svg>`;}
 function download(name,data,type){
   const blob=data instanceof Blob?data:new Blob([data],{type:type||'text/plain;charset=utf-8'});
@@ -1544,7 +1603,7 @@ $('#bPng').addEventListener('click',()=>{
         c.width=Math.min(9000,img.width*sc);c.height=Math.min(9000,img.height*sc);
         const ctx=c.getContext('2d');ctx.fillStyle=themeVals().field;ctx.fillRect(0,0,c.width,c.height);
         ctx.drawImage(img,0,0,c.width,c.height);
-        c.toBlob(b=>{if(b){download('maksimovy-belebey@2x.png',b);Snd.chime();toast('PNG 2× сохранён','ok');}
+        c.toBlob(bl=>{if(bl){download('maksimovy-belebey@2x.png',bl);Snd.chime();toast('PNG 2× сохранён','ok');}
           else{download('maksimovy-belebey.svg',svg,'image/svg+xml');toast('PNG недоступен — сохранён SVG','bad');}},'image/png');
       }catch(err){download('maksimovy-belebey.svg',svg,'image/svg+xml');toast('PNG недоступен — сохранён SVG','bad');}
       URL.revokeObjectURL(url);};
