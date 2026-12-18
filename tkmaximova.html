@@ -151,7 +151,8 @@ select:focus{border-color:var(--gold)}
 .canvas{position:relative;flex:1;min-width:0;overflow:hidden}
 .view{position:absolute;inset:0;display:none}
 .view.on{display:block}
-#chart{width:100%;height:100%;display:block;cursor:grab;touch-action:none;background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--field2) 90%,transparent),transparent 70%),linear-gradient(180deg,var(--field),var(--field2))}
+#chart{width:100%;height:100%;display:block;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;
+  background:radial-gradient(90% 70% at 50% 0%,color-mix(in srgb,var(--field2) 90%,transparent),transparent 70%),linear-gradient(180deg,var(--field),var(--field2))}
 #chart.grabbing{cursor:grabbing}
 .corner{position:absolute;width:26px;height:26px;border:1px solid color-mix(in srgb,var(--gold) 42%,transparent);pointer-events:none;opacity:.6}
 .corner.tl{top:12px;left:12px;border-right:0;border-bottom:0}
@@ -277,13 +278,13 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
 .node .oc{fill:var(--cardInk2);font-family:var(--f-ui);opacity:.9}
 .node .jdot{fill:var(--edge2);transition:opacity .16s}
 .node.star .jdot{fill:var(--gold)}
-.node .badge{opacity:0;transition:opacity .16s var(--ease)}
-.node .badge.has-hidden{opacity:1}
+.node .badge{opacity:0;pointer-events:none;transition:opacity .16s var(--ease);cursor:pointer}
+.node .badge.has-hidden{opacity:1;pointer-events:auto}
 .node .badge circle{fill:var(--card);stroke:var(--cardEdge);stroke-width:1.2}
 .node .badge text{fill:var(--cardInk2);font-family:var(--f-ui);font-weight:700;text-anchor:middle}
 .node .badge.has-hidden circle{fill:var(--gold);stroke:var(--wax)}
 .node .badge.has-hidden text{fill:#20160A}
-.node:hover .badge{opacity:1}
+.node:hover .badge{opacity:1;pointer-events:auto}
 .node:hover .jdot{opacity:0}
 .node .badge:hover circle{fill:var(--wax);stroke:var(--wax)}
 .node .badge:hover text{fill:#FFE9C9}
@@ -316,7 +317,7 @@ kbd{font-family:var(--f-mono);font-size:10.5px;background:var(--field);border:1p
   .legend li:nth-child(n+5){display:none}
   .hint{display:none}
   .tl{grid-template-columns:150px 1fr}
-  .node .badge{opacity:1}
+  .node .badge{opacity:1;pointer-events:auto}
   .node .jdot{opacity:0}
 }
 @media (max-width:720px){
@@ -934,7 +935,6 @@ function buildLayout(){
       rects.set(m.id,{x:horiz?u.depth*depthStep:off,y:horiz?off:u.depth*depthStep,w:cw,h:ch,main:i===0});});
     u.sps.forEach((s,i)=>{const rec=(u.p.sp||[]).find(x=>x.id===s.id)||{};
       links.push({a:u.p.id,b:s.id,idx:i,year:(String(rec.d||'').match(/\d{4}/)||[''])[0]});});
-    /* кружок ветвления — на линии потомства, вне карточки */
     if((CH.get(u.p.id)||[]).filter(k=>!k.off).length){
       const hidden=Math.max(0,descendants(u.p.id).size-rendered(u));
       const co=u.sps.length?u.sps[0].id:null;
@@ -1044,6 +1044,7 @@ function nodeInner(p,w,h,badge){
     const fs=(badge.r*(label.length>2?.86:1.08)).toFixed(1);
     if(badge.hidden===0)out+=`<circle class="jdot" cx="${badge.lx.toFixed(2)}" cy="${badge.ly.toFixed(2)}" r="${(badge.r*.42).toFixed(2)}"/>`;
     out+=`<g class="badge${badge.hidden>0?' has-hidden':''}" data-act="toggle" transform="translate(${badge.lx.toFixed(2)},${badge.ly.toFixed(2)})">`+
+         `<circle r="${(badge.r+4).toFixed(2)}" fill="rgba(0,0,0,0)" stroke="none"/>`+
          `<circle r="${badge.r.toFixed(2)}"/><text y="${(badge.r*.36).toFixed(2)}" font-size="${fs}">${esc(label)}</text></g>`;}
   return out;}
 
@@ -1199,10 +1200,14 @@ $('#minimap').addEventListener('pointerdown',e=>{
 
 /* ==================================================================
    8. ВЗАИМОДЕЙСТВИЕ
+   Pointer capture retargets pointerup to the SVG, so hit-testing on
+   release must use elementFromPoint / the saved pointerdown target.
    ================================================================== */
-const ptrs=new Map();let panning=false,moved=false,last=null,pinch=null;
+const ptrs=new Map();let panning=false,moved=false,last=null,pinch=null,downTarget=null;
 chart.addEventListener('pointerdown',e=>{
-  chart.setPointerCapture(e.pointerId);ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
+  downTarget=e.target;
+  try{chart.setPointerCapture(e.pointerId);}catch(_){}
+  ptrs.set(e.pointerId,{x:e.clientX,y:e.clientY});
   if(ptrs.size===1){panning=true;moved=false;last={x:e.clientX,y:e.clientY};chart.classList.add('grabbing');}
   if(ptrs.size===2){const a=Array.from(ptrs.values());pinch={d:Math.hypot(a[0].x-a[1].x,a[0].y-a[1].y),k:S.k};panning=false;}
   $('#hint').classList.add('hide');});
@@ -1214,15 +1219,22 @@ chart.addEventListener('pointermove',e=>{
   if(panning&&last){const dx=e.clientX-last.x,dy=e.clientY-last.y;
     if(Math.abs(dx)+Math.abs(dy)>3)moved=true;
     S.tx+=dx;S.ty+=dy;last={x:e.clientX,y:e.clientY};viewTween=null;applyPositions();}});
-function endPtr(e){ptrs.delete(e.pointerId);if(ptrs.size<2)pinch=null;
+function endPtr(e){ptrs.delete(e.pointerId);
+  try{chart.releasePointerCapture(e.pointerId);}catch(_){}
+  if(ptrs.size<2)pinch=null;
   if(ptrs.size===0){panning=false;chart.classList.remove('grabbing');last=null;}}
 chart.addEventListener('pointerup',e=>{
   const wasMoved=moved;endPtr(e);
-  if(wasMoved)return;
-  const g=e.target.closest?e.target.closest('.node'):null;if(!g)return;
-  if(e.target.closest('[data-act="toggle"]')){toggleBranch(g.dataset.id);return;}
+  if(wasMoved){downTarget=null;return;}
+  let el=null;
+  try{el=document.elementFromPoint(e.clientX,e.clientY);}catch(_){}
+  if(!el||!el.closest)el=downTarget;
+  downTarget=null;
+  if(!el||!el.closest)return;
+  const g=el.closest('.node');if(!g)return;
+  if(el.closest('[data-act="toggle"]')){toggleBranch(g.dataset.id);return;}
   selectPerson(g.dataset.id,true);});
-chart.addEventListener('pointercancel',endPtr);
+chart.addEventListener('pointercancel',e=>{endPtr(e);downTarget=null;});
 chart.addEventListener('wheel',e=>{e.preventDefault();const r=chart.getBoundingClientRect();
   zoomAt(e.clientX-r.left,e.clientY-r.top,Math.exp(-e.deltaY*.0016));$('#hint').classList.add('hide');},{passive:false});
 NN.addEventListener('pointerover',e=>{const g=e.target.closest('.node');if(!g||S.hover===g.dataset.id)return;
@@ -1552,8 +1564,8 @@ function exportSVG(){
   .oc{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;opacity:.9}
   .jdot{fill:${T.edge}}
   .node.star .jdot{fill:${T.gold}}
-  .badge{opacity:0}
-  .badge.has-hidden{opacity:1}
+  .badge{opacity:0;pointer-events:none}
+  .badge.has-hidden{opacity:1;pointer-events:auto}
   .badge circle{fill:${T.card};stroke:${T.cardEdge};stroke-width:1.2}
   .badge text{fill:${T.cardInk2};font-family:"Manrope",system-ui,sans-serif;font-weight:700;text-anchor:middle}
   .badge.has-hidden circle{fill:${T.gold};stroke:${T.wax}}
